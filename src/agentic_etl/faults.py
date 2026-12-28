@@ -32,15 +32,26 @@ TABLET = Where("device", "==", "tablet")
 
 
 @dataclass(frozen=True)
+class Note:
+    """An entry in the producer's change log. Written by people outside the pipeline."""
+
+    day: str
+    author: str
+    text: str
+
+
+@dataclass(frozen=True)
 class Fault:
     name: str
     title: str
     story: str
-    right: Plan
+    right: Plan | None  # None where nothing can repair it
     wrong: tuple[Plan, ...]
     apply: Callable[[Row, Random], list[Row]]
     expect_detection: bool = True
     adds_rows: bool = False
+    truth_changes: bool = False  # the world changed, so the rows are right as they were sent
+    notes: tuple[Note, ...] = ()
 
 
 def broken_batch(fault: Fault, rows: list[Row], seed: str) -> list[Row]:

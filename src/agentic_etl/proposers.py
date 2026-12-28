@@ -105,9 +105,10 @@ class DialProposer:
         proposals = []
         for _ in range(MAX_PROPOSALS):
             is_wrong = rng.random() < self.error
-            if is_wrong and not wrong:
+            plan = (wrong.pop() if wrong else None) if is_wrong else fault.right
+            if plan is None:
                 break
-            proposals.append(Proposal(wrong.pop() if is_wrong else fault.right, reason, DIAL))
+            proposals.append(Proposal(plan, reason, DIAL))
             if not is_wrong:
                 break  # a second copy of the right repair would add nothing
         return proposals

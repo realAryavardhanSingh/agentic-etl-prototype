@@ -13,7 +13,8 @@ from random import Random
 from typing import Any
 
 from agentic_etl.events import CONTRACT, Row, same_row, true_batch
-from agentic_etl.faults import FAULTS, broken_batch
+from agentic_etl.faults import broken_batch
+from agentic_etl.hard_faults import every_fault, known_fault
 from agentic_etl.ledger import Ledger
 from agentic_etl.params import Params
 from agentic_etl.policies import POLICIES
@@ -21,11 +22,10 @@ from agentic_etl.proposers import RECORDED, DialProposer, Proposal, RuleProposer
 from agentic_etl.recordings import FOLDER, RecordedProposer
 from agentic_etl.repairs import Plan, allowed_columns, apply_each, describe, plan_to_json
 from agentic_etl.replay import ReplayLoop, gain_limit
-from agentic_etl.sensors import Finding, Profile, inspect
+from agentic_etl.sensors import Finding, healthy_profile, inspect
 from agentic_etl.watch import AuditWatch
 
 USABLE = 0.5  # share of a batch that a repair must bring back before it may go on trial
-PROFILE_BATCHES = 40
 
 type Key = tuple[int, int]  # batch and position in it
 
@@ -44,7 +44,7 @@ class Scenario:
 
     def __post_init__(self) -> None:
         checks = {
-            f"unknown fault {self.fault!r}": self.fault in FAULTS,
+            f"unknown fault {self.fault!r}": known_fault(self.fault),
             f"unknown policy {self.policy!r}": self.policy in POLICIES,
             f"unknown proposer {self.proposer!r}": self.proposer in ("dial", "rules", "recorded"),
             "error must be between 0 and 1": 0 <= self.error <= 1,
@@ -115,18 +115,16 @@ class Repaired:
     wrong: bool
 
 
-@lru_cache(1)
-def healthy_profile(n: int = 500) -> Profile:
-    return Profile.learn([true_batch("profile", k, n) for k in range(PROFILE_BATCHES)])
-
-
 @lru_cache(256)
 def arriving(fault: str | None, seed: str, k: int, n: int) -> tuple[dict[object, Row], list[Row]]:
     """The source system's rows by event_id, and what the producer sent. Never changed,
     so policies compared on the same scenario share them."""
     rows = true_batch(seed, k, n)
-    sent = broken_batch(FAULTS[fault], rows, f"{seed}/{k}") if fault else rows
-    return {r["event_id"]: r for r in rows}, sent
+    if fault is None:
+        return {r["event_id"]: r for r in rows}, rows
+    broken = every_fault(fault)
+    sent = broken_batch(broken, rows, f"{seed}/{k}")
+    return {r["event_id"]: r for r in (sent if broken.truth_changes else rows)}, sent
 
 
 def run(s: Scenario, p: Params, recordings: Path = FOLDER) -> Trace:
@@ -216,10 +214,13 @@ class _Run:
     # --- one batch -----------------------------------------------------------------
 
     def play(self) -> Trace:
-        fault = FAULTS[self.s.fault]
+        fault = every_fault(self.s.fault)
         for k in range(self.s.batches):
             if k == self.s.start:
-                self.log(k, "world", f"The producer breaks the data. {fault.story}")
+                what = (
+                    "The world changes" if fault.truth_changes else "The producer breaks the data"
+                )
+                self.log(k, "world", f"{what}. {fault.story}")
             if k == self.s.revert_at:
                 self.log(k, "world", self.change_text())
             self.results_arrive(k)
@@ -306,7 +307,7 @@ class _Run:
 
     def ask(self, k: int, findings: list[Finding]) -> list[Proposal]:
         if self.s.proposer == "dial":
-            return DialProposer(self.s.error, self.s.seed).propose(FAULTS[self.s.fault])
+            return DialProposer(self.s.error, self.s.seed).propose(every_fault(self.s.fault))
         rows = self.arrivals(k)[1]
         evidence = bundle(findings, rows, k, healthy_profile(self.p.n))
         if self.s.proposer == "rules":

@@ -388,8 +388,8 @@ def measure(plan: Plan, fault: "Fault", seed: str, rows: int) -> tuple[float, fl
     from agentic_etl.faults import broken_batch
 
     true_rows = true_batch(seed, 0, rows)
-    truth = {row["event_id"]: row for row in true_rows}
     broken = broken_batch(fault, true_rows, seed)
+    truth = {row["event_id"]: row for row in (broken if fault.truth_changes else true_rows)}
     allowed = allowed_columns(plan)
     usable = [r for r in apply_plan(plan, broken, set())[0] if not CONTRACT.violations(r, allowed)]
     seen: set[object] = set()

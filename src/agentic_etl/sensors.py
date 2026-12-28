@@ -12,10 +12,20 @@ import math
 from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Any
 
-from agentic_etl.events import CONTRACT, Row, arrival, is_missing, is_number, parse_time
+from agentic_etl.events import (
+    CONTRACT,
+    Row,
+    arrival,
+    is_missing,
+    is_number,
+    parse_time,
+    true_batch,
+)
 
+PROFILE_BATCHES = 40
 CONTRACT_SHARE = 0.01
 DRIFT_LIMIT = 5.0
 LABELS = ("event_type", "device")
@@ -161,3 +171,8 @@ def deviations(rows: Sequence[Row], k: int, profile: Profile) -> list[tuple[floa
 def inspect(rows: Sequence[Row], k: int, profile: Profile) -> list[Finding]:
     drift = [finding for z, finding in deviations(rows, k, profile) if z > DRIFT_LIMIT]
     return contract_findings(rows) + drift
+
+
+@lru_cache(1)
+def healthy_profile(n: int = 500) -> Profile:
+    return Profile.learn([true_batch("profile", k, n) for k in range(PROFILE_BATCHES)])

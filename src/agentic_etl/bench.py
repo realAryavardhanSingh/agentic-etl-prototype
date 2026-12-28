@@ -41,6 +41,7 @@ def repair_truth() -> dict[str, Any]:
     """For each fault, how wrong its right repair and its wrong ones are."""
     out: dict[str, Any] = {"seed": "repair-truth", "rows": 5000, "faults": {}}
     for name, fault in FAULTS.items():
+        assert fault.right is not None
         rows = []
         for role, plan in [("right", fault.right), *(("wrong", w) for w in fault.wrong)]:
             usable, wrong = measure(plan, fault, "repair-truth", 5000)
