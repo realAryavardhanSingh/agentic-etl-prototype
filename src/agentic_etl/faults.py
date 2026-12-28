@@ -40,6 +40,7 @@ class Fault:
     wrong: tuple[Plan, ...]
     apply: Callable[[Row, Random], list[Row]]
     expect_detection: bool = True
+    adds_rows: bool = False
 
 
 def broken_batch(fault: Fault, rows: list[Row], seed: str) -> list[Row]:
@@ -227,6 +228,7 @@ _ALL = (
             (FillMissing("amount", AVERAGE),),
         ),
         _twice,
+        adds_rows=True,
     ),
     Fault(
         "missing_amounts",

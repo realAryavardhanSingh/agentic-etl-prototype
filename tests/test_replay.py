@@ -1,4 +1,5 @@
 import math
+from itertools import pairwise
 
 import pytest
 
@@ -37,8 +38,8 @@ def test_a_large_backlog_clears_calmly(d, spare):
     assert loop.backlog == 0
     assert sum(releases) == 10_000
     assert max(releases) <= spare
-    moves = [b - a for a, b in zip(releases, releases[1:], strict=False) if b != a]
-    turns = sum(a * b < 0 for a, b in zip(moves, moves[1:], strict=False))
+    moves = [b - a for a, b in pairwise(releases) if b != a]
+    turns = sum(a * b < 0 for a, b in pairwise(moves))
     assert turns <= 2
 
 

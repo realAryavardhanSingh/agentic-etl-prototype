@@ -264,7 +264,7 @@ def allowed_columns(plan: Plan) -> frozenset[str]:
     return frozenset(a.col for a in plan if isinstance(a, AddColumn))
 
 
-def apply_each(plan: Plan, rows: Iterable[Row], seen_ids: Collection[str]) -> list[Row | None]:
+def apply_each(plan: Plan, rows: Iterable[Row], seen_ids: Collection[object]) -> list[Row | None]:
     """The repaired form of each row, or None where a precondition failed."""
     seen: dict[int, set[object]] = {
         i: set(seen_ids) if a.key == "event_id" else set()
@@ -293,7 +293,7 @@ def _hashable(value: object) -> object:
 
 
 def apply_plan(
-    plan: Plan, rows: list[Row], seen_ids: Collection[str]
+    plan: Plan, rows: list[Row], seen_ids: Collection[object]
 ) -> tuple[list[Row], list[Row]]:
     """Repaired rows, and the untouched originals of those that go to quarantine."""
     each = apply_each(plan, rows, seen_ids)

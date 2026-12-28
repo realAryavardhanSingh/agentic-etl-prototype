@@ -3,24 +3,19 @@
 import math
 from collections.abc import Callable, Iterable
 from concurrent.futures import ProcessPoolExecutor
-from functools import lru_cache
 from typing import Any
 
+from agentic_etl.engine import healthy_profile
 from agentic_etl.events import true_batch
 from agentic_etl.faults import FAULTS, broken_batch
 from agentic_etl.proposers import RuleProposer, bundle
 from agentic_etl.repairs import describe, measure, plan_to_json
-from agentic_etl.sensors import DRIFT_LIMIT, Profile, contract_findings, deviations, inspect
+from agentic_etl.sensors import DRIFT_LIMIT, contract_findings, deviations, inspect
 
 SEEDS = 20
 HEALTHY_BATCHES = 200
 QUIET_BATCHES = 60
 ROWS = 500
-
-
-@lru_cache(1)
-def healthy_profile() -> Profile:
-    return Profile.learn([true_batch("profile", k, ROWS) for k in range(40)])
 
 
 def in_parallel(work: Callable[[Any], Any], items: Iterable[Any]) -> list[Any]:

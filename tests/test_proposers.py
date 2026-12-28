@@ -2,7 +2,8 @@ import json
 
 import pytest
 
-from agentic_etl.bench import healthy_profile, is_good, rules_score
+from agentic_etl.bench import is_good, rules_score
+from agentic_etl.engine import healthy_profile
 from agentic_etl.events import true_batch
 from agentic_etl.faults import FAULTS, broken_batch
 from agentic_etl.proposers import DialProposer, RuleProposer, bundle

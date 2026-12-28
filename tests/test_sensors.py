@@ -1,6 +1,7 @@
 import pytest
 
-from agentic_etl.bench import detection, healthy_profile
+from agentic_etl.bench import detection
+from agentic_etl.engine import healthy_profile
 from agentic_etl.events import true_batch
 from agentic_etl.faults import FAULTS, broken_batch
 from agentic_etl.params import Params
