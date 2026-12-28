@@ -69,6 +69,8 @@ class Suspect:
 
 @dataclass(frozen=True)
 class Test:
+    __test__ = False  # not one for pytest
+
     id: str
     probe: Probe
     found: dict[str, Any]
