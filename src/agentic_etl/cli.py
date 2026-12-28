@@ -13,7 +13,7 @@ from agentic_etl.faults import FAULTS
 from agentic_etl.params import Params
 from agentic_etl.policies import POLICIES
 from agentic_etl.recordings import FOLDER, RUNS, SEED, save_answer, to_text
-from agentic_etl.report import results_readme
+from agentic_etl.report import fill_front_page, front_page_parts, results_readme
 from agentic_etl.web_api import handle
 
 ROOT = Path.cwd()
@@ -55,6 +55,12 @@ def bench_command(args: argparse.Namespace) -> None:
     write_json(out / "benchmark.json", data)
     (out / "README.md").write_text(results_readme(data, args.incidents), encoding="utf-8")
     print(f"wrote {out / 'README.md'}")
+    if out == ROOT / "results":
+        recorded = json.loads((out / "recorded_agent.json").read_text(encoding="utf-8"))
+        page = ROOT / "README.md"
+        parts = front_page_parts(data, recorded)
+        page.write_text(fill_front_page(page.read_text(encoding="utf-8"), parts), encoding="utf-8")
+        print(f"updated {page}")
 
 
 def trace_command(args: argparse.Namespace) -> None:

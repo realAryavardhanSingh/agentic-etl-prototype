@@ -21,8 +21,8 @@
 <header class="intro">
   <h1>What if the AI’s repair is wrong?</h1>
   <p class="lead">A shop’s data breaks overnight and an AI proposes a repair. Nobody knows yet if the
-  repair is right. So this pipeline gives it a <strong>harm budget</strong>: it tests the repair on
-  real rows and aims to let no more than {{budget}} wrong ones out before it knows.</p>
+  repair is right. So this pipeline gives it a <strong>harm budget</strong>: it lets a few
+  repaired rows through at a time, checks them, and aims to stop before {{budget}} wrong ones are out.</p>
 </header>
 
 <div class="stage">

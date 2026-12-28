@@ -96,8 +96,8 @@ def losing_results(data: dict[str, Any]) -> list[str]:
         f"through on average ({strict:.1f} against {ours:.1f}). Its rare misses are large: up to "
         f"{strict_worst:,} rows at once. With repairs that are only 1.5% to 5% wrong the averages "
         f"are {subtle_strict:.1f} against {subtle_ours:.1f}.",
-        "In the runs on real rows, with an agent that is always wrong, the strict test lets "
-        f"{rows_strict:.1f} wrong rows through on average and the harm budget {rows_ours:.1f}.",
+        "In the runs that repair generated rows one by one, with an agent that is always wrong, "
+        f"the strict test lets {rows_strict:.1f} wrong rows through on average and the harm budget {rows_ours:.1f}.",
         "Shadow only lets no wrong row through while a repair is on trial. The price is "
         f"{shadow_held / budget_held:.1f} times as many held rows when the agent is right.",
         "If the producer changes the data again in the middle of a trial, the budget no longer "
@@ -112,6 +112,78 @@ def losing_results(data: dict[str, Any]) -> list[str]:
         f"{percent(fine['promoted'])} of such repairs are promoted within "
         f"{data['params']['horizon']} batches.",
     ]
+
+
+def short_table(data: dict[str, Any], error: float) -> str:
+    """The table on the front page. The strict test, which beats us on average, comes third."""
+    order = (
+        "harm_budget",
+        "copy_test",
+        "strict_test",
+        "fixed_canary",
+        "apply_at_once",
+        "shadow_only",
+    )
+    head = [
+        "How repairs are handled",
+        "Wrong rows let through, average",
+        "Worst incident",
+        "Incidents where a wrong repair was accepted",
+        "Batches until a good repair reaches every row",
+    ]
+    rows = []
+    for policy in order:
+        r = cell(data, "mixed", error, policy)
+        name = f"**{LABELS[policy]}**" if policy == "harm_budget" else LABELS[policy]
+        batches = cell(data, "mixed", 0.0, policy)["median_batches_to_full"]
+        rows.append(
+            [
+                name,
+                f"{r['mean_wrong']:.1f}",
+                f"{r['max_wrong']:,}",
+                percent(r["wrong_promoted"]),
+                batches,
+            ]
+        )
+    return table(head, rows)
+
+
+def front_page_parts(data: dict[str, Any], recorded: dict[str, Any]) -> dict[str, str]:
+    """The parts of the repository's README that hold numbers."""
+    error = 0.5
+    ours, strict = (cell(data, "mixed", error, n) for n in ("harm_budget", "strict_test"))
+    limit = max(r["trials_over_budget"] for r in data["adversary"])
+    grid = max(r["trials_over_budget"] for r in data["settings_grid"])
+    results = f"""
+An agent that is wrong half of the time, {ours["incidents"]:,} incidents of up to \
+{data["params"]["n"] * data["params"]["horizon"]:,} rows, the same ones for every line:
+
+{short_table(data, error)}
+
+The strict test does slightly better on average. Its problem is the rare miss: when it lets a \
+wrong repair through, up to {strict["max_wrong"]:,} wrong rows follow. The harm budget's worst \
+incident was {ours["max_wrong"]:,}.
+
+The promise is that at most {200 * data["params"]["alpha"]:.0f}% of trials let more than \
+{data["params"]["b"]} wrong rows out, as long as the fault stays the same. The highest share \
+measured was {percent(limit, 2)}, and {percent(grid, 2)} over {len(data["settings_grid"])} other \
+settings. Every number comes from generated data, and `{data["command"]}` makes them again.
+"""
+    return {
+        "results": results,
+        "losing": "\n" + "\n".join(f"- {line}" for line in losing_results(data)) + "\n",
+        "recorded": f"Its top proposal was right in {recorded['first_right']} of "
+        f"{recorded['answers']} answers. The evidence made that easy, and "
+        f"{len(recorded['faults'])} faults are far too few to rate a model.",
+    }
+
+
+def fill_front_page(text: str, parts: dict[str, str]) -> str:
+    for name, part in parts.items():
+        start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+        before, rest = text.split(start)
+        text = before + start + part + end + rest.split(end)[1]
+    return text
 
 
 def results_readme(data: dict[str, Any], incidents: int) -> str:
@@ -197,7 +269,7 @@ highest share measured was {percent(adversary, 2)}. Over {others} it was
 
 {worst_case}
 
-## The same picture on real rows
+## The same picture on generated rows
 
 The runs above only count. These repair generated rows, for the 12 faults the sensors can see.
 
