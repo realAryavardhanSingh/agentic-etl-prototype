@@ -65,3 +65,12 @@ def test_the_committed_benchmark_supports_the_promise():
 
 def test_the_committed_repair_truth_is_current():
     assert committed("repair_truth.json") == json.loads(json.dumps(repair_truth()))
+
+
+def test_the_worst_moment_to_switch_back_is_reported():
+    data = committed("benchmark.json")
+    worst = max(data["revert_times"], key=lambda r: r["mean_wrong_in_trial"])
+    assert worst["trials_over_budget"] > 0.9
+    text = " ".join(losing_results(data))
+    assert f"at batch {worst['revert_at']}" in text
+    assert f"{worst['max_wrong_in_trial']:,}" in text

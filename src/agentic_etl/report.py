@@ -82,6 +82,7 @@ def losing_results(data: dict[str, Any]) -> list[str]:
     )
     reverts = [r for r in data["revert"] if r["policy"] == "harm_budget"]
     shares = [r["trials_over_budget"] for r in reverts if r["error"] > 0]
+    worst = max(data["revert_times"], key=lambda r: r["mean_wrong_in_trial"])
     after = of("revert", 0.0, "harm_budget", "mean_wrong")
     fine = next(r for r in data["adversary"] if r["rows_wrong"] == 0.005)
     order = "fewer" if strict < ours else "more"
@@ -99,8 +100,11 @@ def losing_results(data: dict[str, Any]) -> list[str]:
         "Shadow only lets no wrong row through while a repair is on trial. The price is "
         f"{shadow_held / budget_held:.1f} times as many held rows when the agent is right.",
         "If the producer changes the data again in the middle of a trial, the budget no longer "
-        f"holds: {percent(min(shares))} to {percent(max(shares))} of trials go over 100 wrong "
-        f"rows, and up to {max(r['max_wrong_in_trial'] for r in reverts)} get out.",
+        "holds. The worst moment is late in the trial of a right repair, when many rows already "
+        f"flow: at batch {worst['revert_at']}, {percent(worst['trials_over_budget'], 0)} of trials "
+        f"go over 100 wrong rows, with {worst['mean_wrong_in_trial']:,.0f} on average and up to "
+        f"{worst['max_wrong_in_trial']:,}. At batch {data['revert_at']}, with an agent that is "
+        f"wrong at least sometimes, {percent(min(shares))} to {percent(max(shares))} go over.",
         "If the change comes after a good repair was promoted, about "
         f"{after:,.0f} wrong rows go out before the audit watch stops them. That holds for "
         "every policy here.",

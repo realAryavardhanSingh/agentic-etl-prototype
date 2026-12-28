@@ -28,6 +28,7 @@ ERRORS = (0.0, 0.1, 0.25, 0.5, 0.75, 1.0)
 ROW_ERRORS = (0.0, 0.5, 1.0)
 ADVERSARY = (0.005, 0.01, 0.015, 0.02, 0.03, 0.05, 0.1, 0.2, 0.5, 1.0)
 REVERT_AT = 30
+REVERT_TIMES = range(1, 27)  # a right repair is promoted at batch 24
 VISIBLE = tuple(name for name, fault in FAULTS.items() if fault.expect_detection)
 
 
@@ -156,6 +157,25 @@ def _adversary(job: tuple[Params, float, int]) -> dict[str, Any]:
     }
 
 
+def _revert_time(job: tuple[int, int]) -> dict[str, Any]:
+    """A right repair is on trial, and the producer goes back to normal at batch `revert_at`."""
+    revert_at, incidents = job
+    p = Params()
+    make = POLICIES["harm_budget"]
+    out = [
+        simulate(make(p), [0.0] * p.candidates, f"revert/{i}", p, revert_at)
+        for i in range(incidents)
+    ]
+    wrong = [o.wrong_in_trial for o in out]
+    return {
+        "revert_at": revert_at,
+        "trials": incidents,
+        "trials_over_budget": round(sum(w > p.b for w in wrong) / incidents, 4),
+        "mean_wrong_in_trial": round(sum(wrong) / incidents, 1),
+        "max_wrong_in_trial": max(wrong),
+    }
+
+
 def _row_runs(job: tuple[str, str, float, int]) -> dict[str, Any]:
     fault, policy, error, seeds = job
     traces = [
@@ -255,6 +275,7 @@ def benchmark(incidents: int, rows: list[dict[str, Any]]) -> dict[str, Any]:
         "params": dataclasses.asdict(p) | {"prior": list(p.prior)},
         "revert_at": REVERT_AT,
         **parts,
+        "revert_times": in_parallel(_revert_time, [(k, few) for k in REVERT_TIMES]),
         "adversary": in_parallel(_adversary, [(p, t, incidents) for t in ADVERSARY]),
         "settings_grid": settings,
         "rows": _summarise_rows(rows),
