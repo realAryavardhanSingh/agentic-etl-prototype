@@ -97,7 +97,8 @@ def losing_results(data: dict[str, Any]) -> list[str]:
         f"{strict_worst:,} rows at once. With repairs that are only 1.5% to 5% wrong the averages "
         f"are {subtle_strict:.1f} against {subtle_ours:.1f}.",
         "In the runs that repair generated rows one by one, with an agent that is always wrong, "
-        f"the strict test lets {rows_strict:.1f} wrong rows through on average and the harm budget {rows_ours:.1f}.",
+        f"the strict test lets {rows_strict:.1f} wrong rows through on average and the "
+        f"harm budget {rows_ours:.1f}.",
         "Shadow only lets no wrong row through while a repair is on trial. The price is "
         f"{shadow_held / budget_held:.1f} times as many held rows when the agent is right.",
         "If the producer changes the data again in the middle of a trial, the budget no longer "
