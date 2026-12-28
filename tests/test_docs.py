@@ -33,15 +33,20 @@ def test_the_results_table_matches_the_benchmark():
     shown = {line.split("|")[1].strip(" *"): line.split("|")[2:5] for line in table}
     assert len(shown) == len(cells) == 6
     ours, strict = shown["Harm budget"], shown["One strict test on a copy"]
-    assert float(ours[0]) == round(cells["harm_budget"]["mean_wrong"], 1)
-    assert int(ours[1]) == cells["harm_budget"]["max_wrong"]
-    assert float(strict[0]) == round(cells["strict_test"]["mean_wrong"], 1)
+    for policy, line in (("harm_budget", ours), ("strict_test", strict)):
+        assert float(line[0]) == round(cells[policy]["mean_wrong"], 1)
+        assert int(line[1].replace(",", "")) == cells[policy]["p95_wrong"]
 
 
-def test_a_losing_result_is_in_the_first_five_rows():
+def test_what_the_text_says_about_the_strict_test_is_true():
+    ours, strict = (
+        next(r for r in read("results/benchmark.json")["mixed"] if (r["error"], r["policy"]) == c)
+        for c in ((0.5, "harm_budget"), (0.5, "strict_test"))
+    )
+    assert strict["p95_wrong"] < ours["p95_wrong"]
+    assert strict["max_wrong"] > 3 * ours["max_wrong"]
     table = README.split("| How repairs are handled")[1].split("\n\n")[0].splitlines()[2:7]
-    average = [float(line.split("|")[2]) for line in table]
-    assert min(average[1:]) < average[0]
+    assert any("strict test" in line for line in table), "a losing result belongs near the top"
 
 
 def test_the_picture_is_described_with_the_numbers_of_its_run():

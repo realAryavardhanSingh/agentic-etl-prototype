@@ -142,7 +142,7 @@ function show(answer) {
   const { lanes, budget } = answer;
   const most = Math.max(500, ...lanes.flatMap((l) => l.steps.k.map((_, i) => l.steps.released[i] + l.steps.replayed[i])));
   const views = lanes.map((lane, i) => laneView($(`lane-${i}`).querySelector(".lane-body"), lane, budget, answer.planned, most));
-  shown = { answer, lanes, views, k: 0 };
+  shown = { id: newest, answer, lanes, views, k: 0 };
   $("log-1-name").textContent = lanes[1].label;
   $("batch").max = lanes[0].steps.k.length - 1;
   $("source").textContent = `${answer.recorded ? "Recorded run" : "Live run in your browser"}: ${answer.fault.title.toLowerCase()}, ` +
@@ -179,8 +179,8 @@ function verdict() {
 
 function log(list, entries, k) {
   const visible = entries.filter((e) => e.data.k <= k);
-  if (list.dataset.run === String(newest) && Number(list.dataset.count) === visible.length) return;
-  list.dataset.run = newest;
+  if (list.dataset.run === String(shown.id) && Number(list.dataset.count) === visible.length) return;
+  list.dataset.run = shown.id;
   list.dataset.count = visible.length;
   list.replaceChildren(
     ...visible.map((e) => {
@@ -220,6 +220,7 @@ function describe() {
   const { proposer } = asked();
   $("agent-label").textContent = LABEL[proposer];
   $("dial").disabled = proposer !== "dial";
+  $("again").disabled = proposer !== "dial"; // a recorded answer belongs to one set of rows
   $("dial-value").textContent = proposer === "dial" ? `${$("dial").value}%` : "as recorded";
 }
 

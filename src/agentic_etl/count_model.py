@@ -1,9 +1,11 @@
 """A fast model of one incident that counts wrong rows without building any.
 
 Each candidate repair has a share of wrong rows, `theta`. All policies get the same
-candidates and the same audit results for the same incident.
+candidates and the same audit results for the same incident. As in the engine, the rows held
+during a trial go out after a repair is accepted, a few at a time, and count as well.
 """
 
+from collections import deque
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from random import Random
@@ -11,6 +13,7 @@ from typing import Any
 
 from agentic_etl.params import Params
 from agentic_etl.policies import POLICIES, Policy
+from agentic_etl.replay import ReplayLoop, gain_limit
 from agentic_etl.watch import AuditWatch
 
 MIXED = (1.0, 0.3, 0.1, 0.05, 0.02)  # wrong rows left by a wrong repair
@@ -21,7 +24,8 @@ SUBTLE = (0.015, 0.02, 0.03, 0.05)
 class Outcome:
     wrong_in_trial: int = 0
     wrong_after: int = 0
-    released: int = 0
+    released: int = 0  # rows that went out in the batch they came in
+    replayed: int = 0  # held rows that went out later
     held: int = 0
     batches_to_full: int | None = None
     wrong_promoted: bool = False
@@ -44,6 +48,13 @@ def simulate(
     audit_rng = [Random(f"{seed}/audit/{c}") for c in range(len(thetas))]
     watch = AuditWatch(p)
     waiting: list[tuple[int, int]] = []
+    late = Random(f"{seed}/replay/{policy.name}")
+    loop = ReplayLoop(gain_limit(p.d) / 2, p.d, p.n)
+    backlog: deque[tuple[int, float]] = deque()  # rows and their share of wrong ones
+    kept: list[tuple[int, int, int]] = []  # for each batch: repair, rows released, wrong audits
+
+    def share(c: int, k: int) -> float:
+        return thetas[c] if revert_at is None or k < revert_at else 1.0
 
     for k in range(p.horizon):
         if k >= p.d and k - p.d < len(waiting):
@@ -57,23 +68,60 @@ def simulate(
             out.held += p.n * (p.horizon - k)
             break
         c = policy.candidate
-        theta = thetas[c] if revert_at is None or k < revert_at else 1.0
+        theta = share(c, k)
         full = policy.state == "promoted"
+        fresh = 0
         if full and out.batches_to_full is None:
             out.batches_to_full = k
             out.wrong_promoted = thetas[c] > p.theta_ok
+            for batch, (repair, gone, bad) in enumerate(kept):
+                backlog.append(_held(p, share(c, batch), repair == c, gone, bad, late))
+            fresh = sum(rows for rows, _ in backlog)
         released = policy.release(p.n)
         wrong = releases.binomialvariate(released, theta)
         out.released += released
         out.held += p.n - released
         if full:
             out.wrong_after += wrong
+            count = loop.step(fresh)
+            out.replayed += count
+            out.wrong_after += _replayed(backlog, count, late)
         else:
             out.wrong_in_trial += wrong
         found = audit_rng[c].binomialvariate(p.m, theta)
         out.audits.setdefault(c, []).append(found)
         waiting.append((c, found))
+        kept.append((c, released, found))
     return out
+
+
+def _held(
+    p: Params, theta: float, audited: bool, gone: int, bad: int, rng: Random
+) -> tuple[int, float]:
+    """What is left of one batch when a repair is accepted. If the audits were about this
+    repair, the held rows they found wrong stay behind, and the others are known to be right.
+    Rows that went out under a rejected repair were taken back, so the whole batch is left."""
+    if not audited:
+        return p.n, theta
+    held = p.n - gone
+    known_wrong = rng.binomialvariate(bad, held / p.n)
+    known_right = rng.binomialvariate(p.m - bad, held / p.n)
+    left = max(0, held - known_wrong)
+    unknown = max(0, left - known_right)
+    return left, theta * unknown / left if left else 0.0
+
+
+def _replayed(backlog: deque[tuple[int, float]], count: int, rng: Random) -> int:
+    """Take the oldest rows from the backlog and say how many of them are wrong."""
+    wrong = 0
+    while count:
+        rows, theta = backlog.popleft()
+        taken = min(rows, count)
+        wrong += rng.binomialvariate(taken, theta)
+        count -= taken
+        if rows > taken:
+            backlog.appendleft((rows - taken, theta))
+    return wrong
 
 
 def quantile(values: Sequence[float], share: float) -> float:

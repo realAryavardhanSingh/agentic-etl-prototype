@@ -33,7 +33,7 @@ def read_answer(raw: str, bundle: dict[str, Any]) -> list[dict[str, Any]]:
         text = text.split("\n", 1)[-1].rsplit("```", 1)[0]
     try:
         given = json.loads(text)["proposals"]
-    except (ValueError, KeyError, TypeError):
+    except (ValueError, KeyError, TypeError, RecursionError):
         return []
     if not isinstance(given, list):
         return []

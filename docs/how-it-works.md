@@ -21,7 +21,7 @@ A repair is a list of actions from [`repairs.py`](../src/agentic_etl/repairs.py)
 
 For the repair on trial, let
 
-- θ be the unknown share of wrong rows it leaves,
+- θ be the unknown share of wrong rows it leaves, among the rows that meet the contract afterwards,
 - R the rows released under it so far,
 - U the highest value of θ that the checks still allow.
 
@@ -62,7 +62,7 @@ The benchmark tries to break this with repairs of the worst possible share of wr
 - Released and checked rows are random picks from the same stream.
 - The checks are correct.
 
-It says nothing about wrong rows that went out before the sensors noticed, or after a repair was accepted. After that, an alarm (a CUSUM test of 1% wrong against 10% wrong, in [`watch.py`](../src/agentic_etl/watch.py)) stops the stream and takes the rows back.
+It says nothing about wrong rows that went out before the sensors noticed, or after a repair was accepted. After that, the contract and drift sensors no longer decide anything. Only an alarm (a CUSUM test of 1% wrong against 10% wrong, in [`watch.py`](../src/agentic_etl/watch.py)) can stop the stream and take the rows back.
 
 If the producer goes back to normal in the middle of a trial, θ jumps, and the first assumption is gone. The results page lists what that costs.
 
@@ -89,11 +89,11 @@ All of them meet the same faults, the same proposals and the same checks.
 
 ## Two models
 
-- The **count model** ([`count_model.py`](../src/agentic_etl/count_model.py)) only counts rows, so it can run thousands of incidents. The big tables come from it.
+- The **count model** ([`count_model.py`](../src/agentic_etl/count_model.py)) only counts rows, so it can run thousands of incidents. Held rows that go out after a repair is accepted count too. The big tables come from it.
 - The **row model** ([`engine.py`](../src/agentic_etl/engine.py)) breaks and repairs actual generated rows. The website and `etl run` use it.
 
 Both use the same controller. The website runs it in the browser through Pyodide, and a test compares its decisions with ordinary Python.
 
 ## The log
 
-Every decision is an entry with its reason, the numbers behind it and a label that says who proposed the repair. Each entry holds the hash of the one before, so a changed entry is noticed.
+Every decision is an entry with its reason, the numbers behind it and a label that says who proposed the repair. Each entry holds the hash of the one before, so a changed entry is noticed. Entries cut off at the end are not, unless you kept the last hash somewhere else.

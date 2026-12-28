@@ -60,6 +60,7 @@ def test_a_ring_comes_with_its_limit():
         json.dumps(RUN | {"seed": 3}),
         json.dumps(RUN | {"seed": "x" * 100}),
         json.dumps(RUN | {"revert_at": "soon"}),
+        json.dumps(RUN | {"revert_at": 3}),
         json.dumps(RUN | {"proposer": "live"}),
         '{"op": "ring", "gain": 0.2}',
         '{"op": "ring", "gain": "x", "d": 3}',

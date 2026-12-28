@@ -21,7 +21,7 @@ class Params:
         checks = {
             "n must be positive": self.n > 0,
             "m must be between 1 and n": 0 < self.m <= self.n,
-            "d must not be negative": self.d >= 0,
+            "d must be positive": self.d > 0,
             "horizon must be positive": self.horizon > 0,
             "b_inner must be positive and below b": 0 < self.b_inner < self.b,
             "alpha must be between 0 and 1": 0 < self.alpha < 1,

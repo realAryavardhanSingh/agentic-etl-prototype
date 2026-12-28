@@ -315,7 +315,9 @@ def measure(plan: Plan, fault: "Fault", seed: str, rows: int) -> tuple[float, fl
     seen: set[object] = set()
     wrong = 0
     for row in usable:
-        wrong += row["event_id"] in seen or not same_row(row, truth[row["event_id"]])
+        wrong += row["event_id"] in seen or not (
+            row["event_id"] in truth and same_row(row, truth[row["event_id"]])
+        )
         seen.add(row["event_id"])
     return len(usable) / len(broken), wrong / len(usable) if usable else 0.0
 

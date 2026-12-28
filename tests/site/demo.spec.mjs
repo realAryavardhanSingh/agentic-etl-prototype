@@ -64,6 +64,7 @@ test("every decision carries one of the four labels", async ({ page }) => {
   for (const [choice, label] of [["wrong on purpose", LABELS[2]], ["recorded answers", LABELS[0]]]) {
     await page.getByLabel(choice).check();
     await expect(page.locator("#agent-label")).toHaveText(label);
+    await expect(page.locator("#again")).toBeEnabled({ enabled: label === LABELS[2] });
     await page.getByRole("button", { name: "Break the pipeline" }).click();
     await expect(page.locator("#log-0 .proposal .tag").first()).toHaveText(label);
     const decisions = page.locator(".log li:not(.world, .sensor, .replayed, .escalated)");
@@ -86,6 +87,47 @@ test("a second press replaces the first run", async ({ page }) => {
   expect(log).not.toContain("in cents");
   expect(log.match(/The producer breaks the data/g)).toHaveLength(1);
   await expect(page.locator("#source")).toContainText("a column gets a new name");
+});
+
+test("a run that was waiting for the engine never replaces a newer one", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  let release;
+  const held = new Promise((resolve) => (release = resolve));
+  await page.route("**/engine/package.zip", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/");
+  const go = page.getByRole("button", { name: "Break the pipeline" });
+  await page.getByLabel("undoes its change").check();
+  await go.click();
+  await expect(page.locator("#engine")).toContainText("needs the live engine");
+  await page.getByLabel("undoes its change").uncheck();
+  await page.getByLabel("What goes wrong").selectOption("amount_renamed");
+  await go.click();
+  await expect(page.locator("#source")).toContainText("a column gets a new name");
+  await expect(page.locator("#log-0")).toContainText("renames amount to total_amount");
+  release();
+  await live(page);
+  await page.waitForTimeout(3000); // long enough for the first request to come back
+  await expect(page.locator("#source")).toContainText("a column gets a new name");
+  await expect(page.locator("#log-0")).not.toContainText("in cents");
+});
+
+test("the log never tells the story of an earlier run", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await live(page);
+  await page.getByLabel("What goes wrong").selectOption("clock_shift");
+  await page.evaluate(() => {
+    document.getElementById("go").click();
+    const batch = document.getElementById("batch"); // moved while the new run is computed
+    batch.value = 59;
+    batch.dispatchEvent(new Event("input"));
+  });
+  await expect(page.locator("#source")).toContainText("the clock is five hours ahead");
+  await expect(page.locator("#log-0")).toContainText("changes its time zone");
+  await expect(page.locator("#log-0")).not.toContainText("in cents");
 });
 
 test("the shop undoing its change breaks the budget, and the page says so", async ({ page }) => {

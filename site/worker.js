@@ -23,5 +23,12 @@ const started = start().then(
 started.then((ready) => postMessage({ ready }));
 
 onmessage = async ({ data }) => {
-  if (await started) postMessage({ id: data.id, answer: handle(data.request) });
+  if (!(await started)) return;
+  let answer;
+  try {
+    answer = handle(data.request);
+  } catch (problem) {
+    answer = JSON.stringify({ error: String(problem) });
+  }
+  postMessage({ id: data.id, answer });
 };

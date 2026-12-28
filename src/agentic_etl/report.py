@@ -72,10 +72,11 @@ def losing_results(data: dict[str, Any]) -> list[str]:
     slow, fast = (
         of("mixed", 0.0, name, "median_batches_to_full") for name in ("harm_budget", "copy_test")
     )
-    strict, ours = (of("mixed", 1.0, n, "mean_wrong") for n in ("strict_test", "harm_budget"))
-    strict_worst = of("mixed", 1.0, "strict_test", "max_wrong")
-    subtle_strict, subtle_ours = (
-        of("subtle", 1.0, n, "mean_wrong") for n in ("strict_test", "harm_budget")
+    strict_most, our_most = (
+        of("mixed", 0.5, n, "p95_wrong") for n in ("strict_test", "harm_budget")
+    )
+    strict_worst, our_worst = (
+        of("mixed", 0.5, n, "max_wrong") for n in ("strict_test", "harm_budget")
     )
     budget_held, shadow_held = (
         of("mixed", 0.0, n, "rows_held") for n in ("harm_budget", "shadow_only")
@@ -86,16 +87,15 @@ def losing_results(data: dict[str, Any]) -> list[str]:
     most = max(r["max_wrong_in_trial"] for r in data["revert_times"])
     after = of("revert", 0.0, "harm_budget", "mean_wrong")
     fine = next(r for r in data["adversary"] if r["rows_wrong"] == 0.005)
-    order = "fewer" if strict < ours else "more"
     rows_strict, rows_ours = (
         of("rows", 1.0, n, "mean_wrong") for n in ("strict_test", "harm_budget")
     )
     return [
         f"A good repair takes {slow} batches to reach every row. One test on a copy needs {fast}.",
-        f"When the agent is always wrong, the strict test on a copy lets {order} wrong rows "
-        f"through on average ({strict:.1f} against {ours:.1f}). Its rare misses are large: up to "
-        f"{strict_worst:,} rows at once. With repairs that are only 1.5% to 5% wrong the averages "
-        f"are {subtle_strict:.1f} against {subtle_ours:.1f}.",
+        "In an ordinary incident the strict test on a copy is cleaner. With an agent that is "
+        f"wrong half of the time, 95 of 100 incidents end with at most {strict_most:,} wrong rows, "
+        f"against {our_most:,} with the harm budget. The rare miss is what costs: its worst "
+        f"incident has {strict_worst:,} against {our_worst:,}.",
         "In the runs that repair generated rows one by one, with an agent that is always wrong, "
         f"the strict test lets {rows_strict:.1f} wrong rows through on average and the "
         f"harm budget {rows_ours:.1f}.",
@@ -116,11 +116,11 @@ def losing_results(data: dict[str, Any]) -> list[str]:
 
 
 def short_table(data: dict[str, Any], error: float) -> str:
-    """The table on the front page. The strict test, which beats us on average, comes third."""
+    """The table on the front page. The strict test, cleaner in most incidents, is second."""
     order = (
         "harm_budget",
-        "copy_test",
         "strict_test",
+        "copy_test",
         "fixed_canary",
         "apply_at_once",
         "shadow_only",
@@ -128,6 +128,7 @@ def short_table(data: dict[str, Any], error: float) -> str:
     head = [
         "How repairs are handled",
         "Wrong rows let through, average",
+        "95 of 100 incidents stay at or below",
         "Worst incident",
         "Incidents where a wrong repair was accepted",
         "Batches until a good repair reaches every row",
@@ -141,6 +142,7 @@ def short_table(data: dict[str, Any], error: float) -> str:
             [
                 name,
                 f"{r['mean_wrong']:.1f}",
+                f"{r['p95_wrong']:,}",
                 f"{r['max_wrong']:,}",
                 percent(r["wrong_promoted"]),
                 batches,
@@ -161,14 +163,16 @@ An agent that is wrong half of the time, {ours["incidents"]:,} incidents of up t
 
 {short_table(data, error)}
 
-The strict test does slightly better on average. Its problem is the rare miss: when it lets a \
-wrong repair through, up to {strict["max_wrong"]:,} wrong rows follow. The harm budget's worst \
-incident was {ours["max_wrong"]:,}.
+In most incidents the strict test lets fewer wrong rows through than the harm budget, which \
+always spends a little to learn. Its problem is the rare miss: when it accepts a wrong repair, up \
+to {strict["max_wrong"]:,} wrong rows follow. The harm budget's worst incident was \
+{ours["max_wrong"]:,}.
 
 The promise is that at most {200 * data["params"]["alpha"]:.0f}% of trials let more than \
 {data["params"]["b"]} wrong rows out, as long as the fault stays the same. The highest share \
-measured was {percent(limit, 2)}, and {percent(grid, 2)} over {len(data["settings_grid"])} other \
-settings. Every number comes from generated data, and `{data["command"]}` makes them again.
+measured was {percent(limit, 2)}, and {percent(grid, 2)} over a grid of \
+{len(data["settings_grid"])} settings. Every number comes from generated data, and \
+`{data["command"]}` makes them again.
 """
     return {
         "results": results,
@@ -227,7 +231,7 @@ def results_readme(data: dict[str, Any], incidents: int) -> str:
         ],
     )
     rows_each = data["params"]["n"] * data["params"]["horizon"]
-    others = f"{len(data['settings_grid'])} other settings"
+    others = f"a grid of {len(data['settings_grid'])} settings"
     losing = "\n".join(f"- {line}" for line in losing_results(data))
     return f"""# Results
 
@@ -237,9 +241,10 @@ This file is written by the benchmark. Don't edit it by hand.
 {data["command"]}
 ```
 
-Every number comes from generated data with fixed seeds, so the command gives the same files
+Every number comes from generated data with fixed seeds, so the command gives the same numbers
 again. The seeds are the strings `sweep/0`, `sweep/1` and so on for the count model, `adversary/...`
-for the worst case, and `rows/0`, `rows/1` and so on for the runs on rows.
+for the worst case, and `rows/0`, `rows/1` and so on for the runs on rows. The scores of the
+recorded answers come from `uv run etl record --score`.
 
 ## What speaks against the harm budget
 
@@ -272,7 +277,7 @@ highest share measured was {percent(adversary, 2)}. Over {others} it was
 
 ## The same picture on generated rows
 
-The runs above only count. These repair generated rows, for the 12 faults the sensors can see.
+The runs above only count rows. These repair generated rows, for the 12 faults the sensors can see.
 
 {table(row_head, row_rows)}
 
@@ -282,7 +287,9 @@ Mean wrong rows with an agent that is wrong half of the time.
 
 {table(["Policy", "Prototype", "Now"], before)}
 
-Three things changed. The prototype charged the tests on a copy and the canary one batch more than
+Four things changed. The prototype left out the rows that were held during a trial. They go out
+after a repair is accepted, so an accepted wrong repair now costs more.
+The prototype charged the tests on a copy and the canary one batch more than
 the harm budget for the same audit delay, so they now decide after 12 batches instead of 13.
 Audits that are still on their way when a repair is promoted now count for the audit watch, which
 stops bad repairs sooner. And all policies now get the same audit results, not only the same

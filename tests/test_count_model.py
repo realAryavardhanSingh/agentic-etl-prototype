@@ -1,6 +1,7 @@
 import pytest
 
 from agentic_etl.count_model import MIXED, incident, simulate, sweep
+from agentic_etl.engine import Scenario, run
 from agentic_etl.params import Params
 from agentic_etl.policies import POLICIES
 
@@ -17,9 +18,9 @@ def test_every_policy_faces_the_same_candidates_and_the_same_audits():
     assert thetas == incident("i", 0.5, MIXED, P)
     runs = {n: simulate(make(P), [0.05] * 3, "s", P) for n, make in POLICIES.items()}
     first = runs["shadow_only"].audits[0]
-    for run in runs.values():
-        shared = min(len(first), len(run.audits[0]))
-        assert run.audits[0][:shared] == first[:shared]
+    for other in runs.values():
+        shared = min(len(first), len(other.audits[0]))
+        assert other.audits[0][:shared] == first[:shared]
 
 
 def test_a_right_agent_costs_no_wrong_rows_and_these_many_batches():
@@ -60,3 +61,23 @@ def test_every_row_is_released_or_held():
     for make in POLICIES.values():
         out = simulate(make(P), [0.05, 0.0, 0.0], "rows", P)
         assert out.released + out.held == P.n * P.horizon
+
+
+def test_held_rows_go_out_after_a_repair_is_accepted_and_count():
+    # 2% wrong passes the copy test, and is too little for the audit watch to fire
+    for i in range(20):
+        out = simulate(POLICIES["copy_test"](P), [0.02] * 3, f"replay/{i}", P)
+        if out.alarm is not None:
+            continue
+        assert out.batches_to_full == 12
+        # every row but the few that the audits found wrong is out in the end
+        assert P.n * P.horizon - 30 <= out.released + out.replayed <= P.n * P.horizon
+        assert 0.01 < out.wrong_after / (P.n * P.horizon) < 0.03
+
+
+def test_the_count_model_and_the_engine_agree_on_a_right_repair():
+    trace = run(Scenario("cents", "harm_budget", "dial", 0.0, "same"), P)
+    out = simulate(POLICIES["harm_budget"](P), [0.0] * 3, "same", P)
+    assert (out.released + out.replayed, out.wrong_after) == (P.n * P.horizon, 0)
+    assert trace.totals.released == P.n * P.horizon
+    assert out.batches_to_full == trace.totals.batches_to_full

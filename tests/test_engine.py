@@ -1,10 +1,13 @@
 import pytest
 
+from agentic_etl import engine
 from agentic_etl.bench import in_parallel
 from agentic_etl.engine import Scenario, run
 from agentic_etl.faults import FAULTS
 from agentic_etl.params import Params
 from agentic_etl.policies import POLICIES
+from agentic_etl.proposers import Proposal
+from agentic_etl.repairs import BadPlan, measure, plan_from_json
 
 P = Params()
 DETECTED = [n for n, f in FAULTS.items() if f.expect_detection]
@@ -142,3 +145,23 @@ def test_impossible_scenarios_are_refused(bad):
     given = {"fault": "cents", "policy": "harm_budget", "proposer": "dial", "error": 0.0}
     with pytest.raises(ValueError):
         run(Scenario(**(given | {"seed": "s"} | bad)), P)
+
+
+@pytest.mark.parametrize("fault", ["cents", "amount_renamed", "duplicates"])
+def test_no_valid_plan_can_crash_the_engine(fault, monkeypatch):
+    columns = ["event_id", "event_timestamp", "device", "amount", "user_id"]
+    plans = [[{"action": "RenameColumn", "old": a, "new": b}] for a in columns for b in columns]
+    plans += [[{"action": "SwapColumns", "a": a, "b": b}] for a in columns for b in columns]
+    tried = 0
+    for data in plans:
+        try:
+            plan = plan_from_json(data)
+        except BadPlan:
+            continue
+        tried += 1
+        proposals = [Proposal(plan, "odd but valid", "Simulated agent")]
+        monkeypatch.setattr(engine.DialProposer, "propose", lambda self, f, p=proposals: p)
+        scenario = Scenario(fault, "apply_at_once", "dial", 1.0, "odd", batches=8)
+        assert run(scenario, Params()).ledger.verify()
+        measure(plan, FAULTS[fault], "odd", 50)
+    assert tried > 10

@@ -50,6 +50,8 @@ class Scenario:
             "error must be between 0 and 1": 0 <= self.error <= 1,
             "batches must be between 1 and 200": 1 <= self.batches <= 200,
             "start must not be negative": self.start >= 0,
+            "revert_at must come after start": self.revert_at is None
+            or self.revert_at > self.start,
         }
         for message, holds in checks.items():
             if not holds:
@@ -141,7 +143,7 @@ class _Run:
         self.current: Proposal | None = None  # the repair on trial or in use
         self.next = 0  # number of the current repair, from 1; 0 before the incident
         self.detected_at: int | None = None
-        self.versions: dict[Key, int] = {}  # which repair released a row
+        self.versions: dict[Key, tuple[int, object]] = {}  # the repair that released a row, its id
         self.ids: dict[object, int] = {}  # event_ids in the table, with their count
         self.audits: dict[int, tuple[int, list[Repaired]]] = {}
         self.watch = AuditWatch(p)
@@ -172,7 +174,7 @@ class _Run:
         for i, row in zip(positions, repaired, strict=True):
             if row is None:
                 continue
-            name = row["event_id"]
+            name = row.get("event_id")
             source = truth.get(name)
             same = source is not None and same_row(row, source)
             # source rows meet the contract, so a row equal to one can only have extra columns
@@ -189,8 +191,8 @@ class _Run:
         for r in rows:
             t.quarantined.discard(r.key)
             t.released.add(r.key)
-            self.versions[r.key] = self.next
             name = r.row["event_id"]
+            self.versions[r.key] = self.next, name
             self.ids[name] = self.ids.get(name, 0) + 1
             if r.wrong:
                 wrong += 1
@@ -200,10 +202,9 @@ class _Run:
     def recall(self) -> int:
         """Take the rows of the current repair back out. They still count as released."""
         t = self.trace
-        keys = [key for key, version in self.versions.items() if version == self.next]
+        keys = [key for key, (version, _) in self.versions.items() if version == self.next]
         for key in keys:
-            del self.versions[key]
-            name = self.arrivals(key[0])[1][key[1]].get("event_id")
+            _, name = self.versions.pop(key)
             self.ids[name] -= 1
             if not self.ids[name]:
                 del self.ids[name]

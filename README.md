@@ -108,7 +108,7 @@ uv sync                          # set up Python
 uv run etl run                   # break the pipeline once, in the terminal
 uv run etl run --fault clock_shift --agent recorded
 uv run pytest                    # the tests
-uv run etl bench                 # make every number in results/ again (a few minutes)
+uv run etl bench                 # measure everything again (a few minutes)
 
 npm ci                           # for the website
 uv run python scripts/build_site.py --out dist

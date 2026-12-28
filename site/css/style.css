@@ -44,6 +44,7 @@ select + .hint { margin-top: 0.5rem; }
 select, button { font: inherit; color: inherit; min-height: 44px; border: 1px solid var(--soft); border-radius: 5px; background: var(--field); }
 select { width: 100%; padding: 0 0.6rem; margin-top: 0.35rem; }
 button { padding: 0 1.1rem; cursor: pointer; touch-action: manipulation; }
+button:disabled { opacity: 0.55; cursor: default; }
 button:hover { border-color: var(--ink); }
 .primary { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 650; }
 .primary:hover { background: var(--soft); }
