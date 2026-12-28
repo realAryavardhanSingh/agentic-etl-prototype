@@ -56,6 +56,7 @@ def _run(asked: dict[str, Any]) -> dict[str, Any]:
         "error_rate": error,
         "revert_at": revert_at,
         "budget": Params().b,
+        "planned": Params().b_inner,
         "lanes": [lane(run(s, Params())) for s in scenarios],
     }
 

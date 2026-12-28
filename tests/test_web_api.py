@@ -1,9 +1,13 @@
 import json
+from pathlib import Path
 
 import pytest
 
+from agentic_etl.bench import VISIBLE
+from agentic_etl.cli import trace_requests
 from agentic_etl.engine import Scenario, run
 from agentic_etl.params import Params
+from agentic_etl.policies import POLICIES
 from agentic_etl.replay import gain_limit
 from agentic_etl.web_api import handle
 
@@ -75,3 +79,13 @@ def test_a_good_answer_has_no_error_field():
     answer = ask(RUN)
     assert "error" not in answer
     assert answer["error_rate"] == 1
+
+
+@pytest.mark.parametrize("fault", VISIBLE)
+def test_the_recorded_runs_of_the_website_are_up_to_date(fault):
+    folder = Path(__file__).parent.parent / "site" / "traces"
+    for name, request in trace_requests(fault).items():
+        lanes = json.loads((folder / f"{name}.json").read_text(encoding="utf-8"))["lanes"]
+        assert [lane["policy"] for lane in lanes] == list(POLICIES)
+        again = ask(request | {"policies": ["harm_budget"]})["lanes"][0]
+        assert lanes[list(POLICIES).index("harm_budget")] == again

@@ -14,6 +14,7 @@ from agentic_etl.params import Params
 from agentic_etl.policies import POLICIES
 from agentic_etl.recordings import FOLDER, RUNS, SEED, save_answer, to_text
 from agentic_etl.report import results_readme
+from agentic_etl.web_api import handle
 
 ROOT = Path.cwd()
 
@@ -56,6 +57,24 @@ def bench_command(args: argparse.Namespace) -> None:
     print(f"wrote {out / 'README.md'}")
 
 
+def trace_command(args: argparse.Namespace) -> None:
+    """The recorded runs of the website, which play while the live engine loads."""
+    args.out.mkdir(parents=True, exist_ok=True)
+    for fault in bench.VISIBLE:
+        for name, request in trace_requests(fault).items():
+            path = args.out / f"{name}.json"
+            path.write_text(handle(json.dumps(request)) + "\n", encoding="utf-8")
+    print(f"wrote {2 * len(bench.VISIBLE)} runs to {args.out}")
+
+
+def trace_requests(fault: str) -> dict[str, dict[str, Any]]:
+    same = {"op": "run", "fault": fault, "policies": list(POLICIES), "seed": "demo"}
+    return {
+        f"{fault}-dial": same | {"proposer": "dial", "error": 1},
+        f"{fault}-recorded": same | {"proposer": "recorded"},
+    }
+
+
 def record_command(args: argparse.Namespace) -> None:
     if args.bundles:
         for fault in bench.VISIBLE:
@@ -88,6 +107,10 @@ def parser() -> argparse.ArgumentParser:
     many.add_argument("--row-seeds", type=int, default=5)
     many.add_argument("--out", type=Path, default=ROOT / "results")
     many.set_defaults(do=bench_command)
+
+    trace = commands.add_parser("trace", help="make the recorded runs of the website again")
+    trace.add_argument("--out", type=Path, default=ROOT / "site" / "traces")
+    trace.set_defaults(do=trace_command)
 
     record = commands.add_parser("record", help="write evidence bundles, store raw answers")
     record.add_argument("--bundles", action="store_true", help="write recordings/bundles")

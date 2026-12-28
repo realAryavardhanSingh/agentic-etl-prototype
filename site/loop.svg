@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 430" font-family="system-ui,sans-serif" font-size="15">
+<style>
+.l{stroke:#4a5f69;stroke-width:1.75;fill:none}.h{fill:#4a5f69}.t{fill:#12232b}.s{fill:#4a5f69;font-size:13px}.b{fill:#fff;stroke:#4a5f69;stroke-width:1.5}.g{stroke:#12232b;stroke-width:5}
+@media (prefers-color-scheme:dark){.l,.b{stroke:#9db3bd}.h,.s{fill:#9db3bd}.t{fill:#e8f0f3}.b{fill:#1b3039}.g{stroke:#e8f0f3}}
+</style>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="h" d="M0 0l8 4-8 4z"/></marker></defs>
+<text class="t" x="180" y="22" text-anchor="middle">Rows from the shop</text>
+<path class="l" d="M180 32v28" marker-end="url(#a)"/>
+<rect class="b" x="110" y="62" width="140" height="42" rx="4"/><text class="t" x="180" y="88" text-anchor="middle">Sensors</text>
+<path class="l" d="M110 83H70v43" marker-end="url(#a)"/><text class="s" x="8" y="50">Something is off</text>
+<rect class="b" x="10" y="128" width="120" height="42" rx="4"/><text class="t" x="70" y="154" text-anchor="middle">Agent</text>
+<path class="l" d="M70 170v30h76v24" marker-end="url(#a)"/><text class="s" x="8" y="218">Proposed repair</text>
+<path class="l" d="M205 104v120" marker-end="url(#a)"/>
+<path class="g" d="M110 228h140"/><text class="t" x="260" y="233">Gate</text>
+<path class="l" d="M180 232v68" marker-end="url(#a)"/><text class="s" x="190" y="270">A few rows, then all</text>
+<rect fill="#1a6fb5" x="110" y="302" width="140" height="42" rx="4"/><text fill="#fff" x="180" y="328" text-anchor="middle">Readers</text>
+<path class="l" d="M225 222v-70h50" marker-end="url(#a)"/><rect class="b" x="277" y="131" width="78" height="42" rx="4"/><text class="t" x="316" y="157" text-anchor="middle">Held</text>
+<path class="l" d="M316 173v55h-20" marker-end="url(#a)"/>
+<path class="l" d="M110 323H60v62h50" marker-end="url(#a)"/>
+<rect class="b" x="112" y="364" width="136" height="42" rx="4"/><text class="t" x="180" y="390" text-anchor="middle">Checks</text>
+<path class="l" d="M248 385h122V245H200V237" marker-end="url(#a)"/><text class="s" x="256" y="404">How far to open</text>
+</svg>

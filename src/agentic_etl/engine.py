@@ -267,7 +267,7 @@ class _Run:
             self.log(
                 k,
                 "rejected",
-                f"Rejected: the audits show too many wrong rows. {back} rows are taken back out.",
+                f"Rejected: the audits show too many wrong rows. {back:,} rows are taken back out.",
                 taken_back=back,
             )
             self.next_trial(k)
@@ -277,7 +277,7 @@ class _Run:
         self.log(
             k,
             "rejected",
-            f"Time is up and the audits have not settled it. {back} rows are taken back out.",
+            f"Time is up and the audits have not settled it. {back:,} rows are taken back out.",
             taken_back=back,
         )
         self.escalate(k)
@@ -290,7 +290,7 @@ class _Run:
         self.log(
             k,
             "alarm",
-            f"The audit watch fires: released rows are wrong. {back} rows are taken back out.",
+            f"The audit watch fires: released rows are wrong. {back:,} rows are taken back out.",
             taken_back=back,
         )
         self.escalate(k)
@@ -440,14 +440,14 @@ class _Run:
         if out == 0 or out < 2 * self.widest:
             return
         self.widest = out
-        self.log(k, "widened", f"{out} rows of this batch go out, the rest stay held.", rows=out)
+        self.log(k, "widened", f"{out:,} rows of this batch go out, the rest stay held.", rows=out)
 
     def replay_some(self, k: int) -> tuple[int, int]:
         fresh = 0
         if self.state == "promoted":
             self.state = "replaying"
             fresh = len(self.backlog)
-            self.log(k, "replaying", f"{fresh} held rows go through the repair, a few at a time.")
+            self.log(k, "replaying", f"{fresh:,} held rows go through the repair, a few at a time.")
         count = self.replay.step(fresh)
         batch, self.backlog = self.backlog[:count], self.backlog[count:]
         batch = [r for r in batch if r.key not in self.trace.known_wrong]
