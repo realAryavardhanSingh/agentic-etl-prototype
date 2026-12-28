@@ -14,6 +14,7 @@ EVENT_TYPES = {"view": 0.70, "click": 0.25, "purchase": 0.05}
 DEVICES = {"mobile": 0.60, "desktop": 0.30, "tablet": 0.10}
 LOG_MEAN, LOG_SPREAD, LOWEST, HIGHEST = 3.5, 0.6, 5.0, 1000.0
 COLUMNS = ("event_id", "event_timestamp", "event_type", "user_id", "amount", "device")
+_EXPECTED = frozenset(COLUMNS)
 
 
 def arrival(k: int) -> datetime:
@@ -23,24 +24,31 @@ def arrival(k: int) -> datetime:
 def true_batch(seed: str, k: int, n: int) -> list[Row]:
     """The rows the producer meant to send in batch k."""
     rng = Random(f"{seed}/true/{k}")
+    uniform = rng.random
     at = arrival(k)
-    types, type_weights = list(EVENT_TYPES), list(EVENT_TYPES.values())
-    devices, device_weights = list(DEVICES), list(DEVICES.values())
     rows: list[Row] = []
     for _ in range(n):
-        sent = at - timedelta(milliseconds=rng.randrange(60_000))
-        amount = rng.lognormvariate(LOG_MEAN, LOG_SPREAD)
+        sent = at - timedelta(milliseconds=int(uniform() * 60_000))
+        amount = math.exp(rng.gauss(LOG_MEAN, LOG_SPREAD))
         rows.append(
             {
                 "event_id": f"{rng.getrandbits(64):016x}",
                 "event_timestamp": sent.isoformat(timespec="milliseconds"),
-                "event_type": rng.choices(types, type_weights)[0],
-                "user_id": rng.randint(1000, 9999),
+                "event_type": _pick(EVENT_TYPES, uniform()),
+                "user_id": 1000 + int(uniform() * 9000),
                 "amount": round(min(max(amount, LOWEST), HIGHEST), 2),
-                "device": rng.choices(devices, device_weights)[0],
+                "device": _pick(DEVICES, uniform()),
             }
         )
     return rows
+
+
+def _pick(shares: dict[str, float], at: float) -> str:
+    for name, share in shares.items():
+        at -= share
+        if at < 0:
+            return name
+    return next(reversed(shares))
 
 
 def is_number(value: object) -> bool:
@@ -73,9 +81,10 @@ class Contract:
     columns: tuple[str, ...] = COLUMNS
 
     def violations(self, row: Row, allowed: Collection[str] = ()) -> list[str]:
-        found = [
-            f"{c}: unexpected column" for c in row if c not in self.columns and c not in allowed
-        ]
+        found = []
+        if len(row) > len(self.columns) or row.keys() != _EXPECTED:
+            extra = [c for c in row if c not in self.columns and c not in allowed]
+            found = [f"{c}: unexpected column" for c in extra]
         for column in self.columns:
             value = row.get(column)
             if is_missing(value):
