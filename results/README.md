@@ -16,7 +16,7 @@ for the worst case, and `rows/0`, `rows/1` and so on for the runs on rows.
 - When the agent is always wrong, the strict test on a copy lets fewer wrong rows through on average (30.6 against 31.2). Its rare misses are large: up to 545 rows at once. With repairs that are only 1.5% to 5% wrong the averages are 106.7 against 38.4.
 - In the runs on real rows, with an agent that is always wrong, the strict test lets 9.5 wrong rows through on average and the harm budget 21.9.
 - Shadow only lets no wrong row through while a repair is on trial. The price is 2.5 times as many held rows when the agent is right.
-- If the producer changes the data again in the middle of a trial, the budget no longer holds: 1.4% to 12.8% of trials go over 100 wrong rows, and up to 476 get out.
+- If the producer changes the data again in the middle of a trial, the budget no longer holds. When a right repair is on trial, many rows already flow: a change in batches 1 to 23 sent more than 100 wrong rows out in every trial, up to 1,100. When the agent is wrong at least sometimes and the change comes at batch 30, 1.4% to 12.8% of trials do.
 - If the change comes after a good repair was promoted, about 1,500 wrong rows go out before the audit watch stops them. That holds for every policy here.
 - A repair that is 0.5% wrong would be acceptable, but only 14.1% of such repairs are promoted within 60 batches.
 

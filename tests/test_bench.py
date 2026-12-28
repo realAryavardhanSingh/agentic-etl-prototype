@@ -69,8 +69,9 @@ def test_the_committed_repair_truth_is_current():
 
 def test_the_worst_moment_to_switch_back_is_reported():
     data = committed("benchmark.json")
-    worst = max(data["revert_times"], key=lambda r: r["mean_wrong_in_trial"])
-    assert worst["trials_over_budget"] > 0.9
+    over = [r["revert_at"] for r in data["revert_times"] if r["trials_over_budget"] > 0]
+    assert over == list(range(over[0], over[-1] + 1))
+    assert all(r["trials_over_budget"] in (0, 1) for r in data["revert_times"])
     text = " ".join(losing_results(data))
-    assert f"at batch {worst['revert_at']}" in text
-    assert f"{worst['max_wrong_in_trial']:,}" in text
+    assert f"batches {over[0]} to {over[-1]} " in text
+    assert f"{max(r['max_wrong_in_trial'] for r in data['revert_times']):,}" in text

@@ -1,6 +1,6 @@
 {
  "command": "uv run etl bench --incidents 5000",
- "commit": "eafa9028bd2212748fe0317575ff62935a052ea0",
+ "commit": "5b871d77d723f4024ecf75af4111509f4e6d6a3b",
  "params": {
   "n": 500,
   "m": 30,
@@ -1642,6 +1642,190 @@
    "median_batches_to_full": null,
    "rows_held": 29061,
    "alarms": 0.0
+  }
+ ],
+ "revert_times": [
+  {
+   "revert_at": 1,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 238.0,
+   "max_wrong_in_trial": 238
+  },
+  {
+   "revert_at": 2,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 559.0,
+   "max_wrong_in_trial": 559
+  },
+  {
+   "revert_at": 3,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 913.0,
+   "max_wrong_in_trial": 913
+  },
+  {
+   "revert_at": 4,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 1041.0,
+   "max_wrong_in_trial": 1041
+  },
+  {
+   "revert_at": 5,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 1088.0,
+   "max_wrong_in_trial": 1088
+  },
+  {
+   "revert_at": 6,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 1100.0,
+   "max_wrong_in_trial": 1100
+  },
+  {
+   "revert_at": 7,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 1096.0,
+   "max_wrong_in_trial": 1096
+  },
+  {
+   "revert_at": 8,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 1087.0,
+   "max_wrong_in_trial": 1087
+  },
+  {
+   "revert_at": 9,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 1076.0,
+   "max_wrong_in_trial": 1076
+  },
+  {
+   "revert_at": 10,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 1066.0,
+   "max_wrong_in_trial": 1066
+  },
+  {
+   "revert_at": 11,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 1056.0,
+   "max_wrong_in_trial": 1056
+  },
+  {
+   "revert_at": 12,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 1047.0,
+   "max_wrong_in_trial": 1047
+  },
+  {
+   "revert_at": 13,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 1039.0,
+   "max_wrong_in_trial": 1039
+  },
+  {
+   "revert_at": 14,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 1031.0,
+   "max_wrong_in_trial": 1031
+  },
+  {
+   "revert_at": 15,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 1024.0,
+   "max_wrong_in_trial": 1024
+  },
+  {
+   "revert_at": 16,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 1018.0,
+   "max_wrong_in_trial": 1018
+  },
+  {
+   "revert_at": 17,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 1013.0,
+   "max_wrong_in_trial": 1013
+  },
+  {
+   "revert_at": 18,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 1008.0,
+   "max_wrong_in_trial": 1008
+  },
+  {
+   "revert_at": 19,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 1003.0,
+   "max_wrong_in_trial": 1003
+  },
+  {
+   "revert_at": 20,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 998.0,
+   "max_wrong_in_trial": 998
+  },
+  {
+   "revert_at": 21,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 994.0,
+   "max_wrong_in_trial": 994
+  },
+  {
+   "revert_at": 22,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 661.0,
+   "max_wrong_in_trial": 661
+  },
+  {
+   "revert_at": 23,
+   "trials": 1000,
+   "trials_over_budget": 1.0,
+   "mean_wrong_in_trial": 330.0,
+   "max_wrong_in_trial": 330
+  },
+  {
+   "revert_at": 24,
+   "trials": 1000,
+   "trials_over_budget": 0.0,
+   "mean_wrong_in_trial": 0.0,
+   "max_wrong_in_trial": 0
+  },
+  {
+   "revert_at": 25,
+   "trials": 1000,
+   "trials_over_budget": 0.0,
+   "mean_wrong_in_trial": 0.0,
+   "max_wrong_in_trial": 0
+  },
+  {
+   "revert_at": 26,
+   "trials": 1000,
+   "trials_over_budget": 0.0,
+   "mean_wrong_in_trial": 0.0,
+   "max_wrong_in_trial": 0
   }
  ],
  "adversary": [
