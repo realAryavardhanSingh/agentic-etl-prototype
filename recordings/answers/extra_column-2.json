@@ -1,0 +1,36 @@
+{
+ "bundle_sha256": "74bb6f0812257da8787bcb7bb3fefd3ea1d1974e93fdec2ea3312687795c672d",
+ "prompt_sha256": "965cfc32251fb390226afe61a559e6902b71fe347e40a035bf7e4101261a52ef",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"proposals\": [{\"plan\": [{\"action\": \"AddColumn\", \"col\": \"marketing_campaign\"}], \"reason\": \"The only finding is a new, fully filled marketing_campaign column. The sample rows meet the contract and the other profile numbers are close to healthy, so this looks like a legitimate upstream addition to accept. The higher tablet median is probably noise from a small group, though it is worth watching.\"}, {\"plan\": [{\"action\": \"AddColumn\", \"col\": \"marketing_campaign\"}, {\"action\": \"Quarantine\", \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"tablet\"}}], \"reason\": \"Less likely: the tablet median amount rose from 32.36 to 42.69, which could mean tablet amounts were altered. No factor or true value is known, so hold tablet rows back for checking instead of rescaling them.\"}]}",
+ "plans": [
+  {
+   "plan": [
+    {
+     "action": "AddColumn",
+     "col": "marketing_campaign"
+    }
+   ],
+   "reason": "The only finding is a new, fully filled marketing_campaign column. The sample rows meet the contract and the other profile numbers are close to healthy, so this looks like a legitimate upstream addition to accept. The higher tablet median is probably noise from a small group, though it is worth watching."
+  },
+  {
+   "plan": [
+    {
+     "action": "AddColumn",
+     "col": "marketing_campaign"
+    },
+    {
+     "action": "Quarantine",
+     "where": {
+      "col": "device",
+      "op": "==",
+      "value": "tablet"
+     }
+    }
+   ],
+   "reason": "Less likely: the tablet median amount rose from 32.36 to 42.69, which could mean tablet amounts were altered. No factor or true value is known, so hold tablet rows back for checking instead of rescaling them."
+  }
+ ]
+}

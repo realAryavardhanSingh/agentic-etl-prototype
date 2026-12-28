@@ -8,6 +8,7 @@ import dataclasses
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from functools import lru_cache
+from pathlib import Path
 from random import Random
 from typing import Any
 
@@ -16,7 +17,8 @@ from agentic_etl.faults import FAULTS, broken_batch
 from agentic_etl.ledger import Ledger
 from agentic_etl.params import Params
 from agentic_etl.policies import POLICIES
-from agentic_etl.proposers import DialProposer, Proposal, RuleProposer, bundle
+from agentic_etl.proposers import RECORDED, DialProposer, Proposal, RuleProposer, bundle
+from agentic_etl.recordings import FOLDER, RecordedProposer
 from agentic_etl.repairs import Plan, allowed_columns, apply_each, describe, plan_to_json
 from agentic_etl.replay import ReplayLoop, gain_limit
 from agentic_etl.sensors import Finding, Profile, inspect
@@ -32,18 +34,19 @@ type Key = tuple[int, int]  # batch and position in it
 class Scenario:
     fault: str
     policy: str
-    proposer: str  # "dial" or "rules"
+    proposer: str  # "dial", "rules" or "recorded"
     error: float
     seed: str
     start: int = 5
     revert_at: int | None = None
     batches: int = 60
+    recording: int = 1  # which of the recorded answers
 
     def __post_init__(self) -> None:
         checks = {
             f"unknown fault {self.fault!r}": self.fault in FAULTS,
             f"unknown policy {self.policy!r}": self.policy in POLICIES,
-            f"unknown proposer {self.proposer!r}": self.proposer in ("dial", "rules"),
+            f"unknown proposer {self.proposer!r}": self.proposer in ("dial", "rules", "recorded"),
             "error must be between 0 and 1": 0 <= self.error <= 1,
             "batches must be between 1 and 200": 1 <= self.batches <= 200,
             "start must not be negative": self.start >= 0,
@@ -124,13 +127,13 @@ def arriving(fault: str | None, seed: str, k: int, n: int) -> tuple[dict[object,
     return {r["event_id"]: r for r in rows}, sent
 
 
-def run(s: Scenario, p: Params) -> Trace:
-    return _Run(s, p).play()
+def run(s: Scenario, p: Params, recordings: Path = FOLDER) -> Trace:
+    return _Run(s, p, recordings).play()
 
 
 class _Run:
-    def __init__(self, s: Scenario, p: Params) -> None:
-        self.s, self.p = s, p
+    def __init__(self, s: Scenario, p: Params, recordings: Path) -> None:
+        self.s, self.p, self.recordings = s, p, recordings
         self.trace = Trace(s)
         self.policy = POLICIES[s.policy](p)
         self.state = "healthy"
@@ -304,7 +307,14 @@ class _Run:
         if self.s.proposer == "dial":
             return DialProposer(self.s.error, self.s.seed).propose(FAULTS[self.s.fault])
         rows = self.arrivals(k)[1]
-        return RuleProposer().propose(bundle(findings, rows, k, healthy_profile(self.p.n)))
+        evidence = bundle(findings, rows, k, healthy_profile(self.p.n))
+        if self.s.proposer == "rules":
+            return RuleProposer().propose(evidence)
+        proposals = RecordedProposer(self.recordings, self.s.recording).propose(evidence)
+        if not proposals:
+            text = "The answer holds no valid proposal."
+            self.trace.ledger.add("refused", text, {"k": k}, RECORDED)
+        return proposals
 
     def next_trial(self, k: int) -> None:
         """Take the next proposal that survives a check on a copy, or call a person."""

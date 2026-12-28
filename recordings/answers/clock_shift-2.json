@@ -1,0 +1,20 @@
+{
+ "bundle_sha256": "250c286d559e9255266a5ef18e1e5138e9cedf81cbaca66181e60117a0ef2151",
+ "prompt_sha256": "965cfc32251fb390226afe61a559e6902b71fe347e40a035bf7e4101261a52ef",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"proposals\": [{\"plan\": [{\"action\": \"ShiftTime\", \"col\": \"event_timestamp\", \"hours\": -5}], \"reason\": \"Mean event-to-arrival lag went from 30.1 s to -17968.6 s, a difference of about 17999 s or exactly 5 hours, and every row is affected. The upstream program is most likely now writing timestamps in a zone 5 hours ahead, so subtracting 5 hours restores the true times. The other columns satisfy the contract in the sample rows, and the differences in their profiles do not by themselves show a fault.\"}]}",
+ "plans": [
+  {
+   "plan": [
+    {
+     "action": "ShiftTime",
+     "col": "event_timestamp",
+     "hours": -5
+    }
+   ],
+   "reason": "Mean event-to-arrival lag went from 30.1 s to -17968.6 s, a difference of about 17999 s or exactly 5 hours, and every row is affected. The upstream program is most likely now writing timestamps in a zone 5 hours ahead, so subtracting 5 hours restores the true times. The other columns satisfy the contract in the sample rows, and the differences in their profiles do not by themselves show a fault."
+  }
+ ]
+}

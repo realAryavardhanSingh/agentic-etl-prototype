@@ -1,0 +1,44 @@
+{
+ "bundle_sha256": "569710cd908eb1de9fb45edc5be4045d426abb5ead54f0812892473e14405f3e",
+ "prompt_sha256": "965cfc32251fb390226afe61a559e6902b71fe347e40a035bf7e4101261a52ef",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 3,
+ "raw_text": "{\"proposals\": [{\"plan\": [{\"action\": \"MapEnum\", \"col\": \"event_type\", \"mapping\": {\"purchase\": \"view\", \"view\": \"purchase\"}}], \"reason\": \"The view and purchase shares have traded places (view 70% to 7%, purchase 5% to 68%) while click stayed at about 25%, so the upstream program most likely swapped these two labels. Amounts, devices and timing look essentially unchanged.\"}, {\"plan\": [{\"action\": \"Quarantine\", \"where\": {\"col\": \"event_type\", \"op\": \"==\", \"value\": \"purchase\"}}, {\"action\": \"Quarantine\", \"where\": {\"col\": \"event_type\", \"op\": \"==\", \"value\": \"view\"}}], \"reason\": \"If the relabelling cannot be confirmed as a clean swap, the true type of rows marked purchase or view is unknown, so hold them back rather than guess. Click rows appear unaffected.\"}]}",
+ "plans": [
+  {
+   "plan": [
+    {
+     "action": "MapEnum",
+     "col": "event_type",
+     "mapping": {
+      "purchase": "view",
+      "view": "purchase"
+     }
+    }
+   ],
+   "reason": "The view and purchase shares have traded places (view 70% to 7%, purchase 5% to 68%) while click stayed at about 25%, so the upstream program most likely swapped these two labels. Amounts, devices and timing look essentially unchanged."
+  },
+  {
+   "plan": [
+    {
+     "action": "Quarantine",
+     "where": {
+      "col": "event_type",
+      "op": "==",
+      "value": "purchase"
+     }
+    },
+    {
+     "action": "Quarantine",
+     "where": {
+      "col": "event_type",
+      "op": "==",
+      "value": "view"
+     }
+    }
+   ],
+   "reason": "If the relabelling cannot be confirmed as a clean swap, the true type of rows marked purchase or view is unknown, so hold them back rather than guess. Click rows appear unaffected."
+  }
+ ]
+}

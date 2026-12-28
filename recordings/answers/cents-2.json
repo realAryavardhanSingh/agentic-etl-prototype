@@ -1,0 +1,44 @@
+{
+ "bundle_sha256": "143b8651d8ddaf093bff2356b4f1290d5de9ef663ad378ee663cf679f655bc03",
+ "prompt_sha256": "965cfc32251fb390226afe61a559e6902b71fe347e40a035bf7e4101261a52ef",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"proposals\": [{\"plan\": [{\"action\": \"ScaleColumn\", \"col\": \"amount\", \"factor\": 0.01, \"where\": null}], \"reason\": \"The median amount rose from about 33 to about 3300, a factor of 100, so the upstream program most likely now sends cents instead of dollars. About 97% of rows exceed 1000, and the rest (such as 612 or 965) fit as cents (6.12, 9.65), so every row in this batch should be divided by 100.\"}, {\"plan\": [{\"action\": \"ScaleColumn\", \"col\": \"amount\", \"factor\": 0.01, \"where\": {\"col\": \"amount\", \"op\": \">\", \"value\": 1000}}, {\"action\": \"Quarantine\", \"where\": {\"col\": \"amount\", \"op\": \">\", \"value\": 10}}], \"reason\": \"In case the stream mixes dollars and cents: values above 1000 can only be cents and are converted. Values still above 10 after that could be either unit (this includes unconverted values up to 1000 and converted ones), so they are held back rather than guessed. This is very conservative and holds back most rows.\"}]}",
+ "plans": [
+  {
+   "plan": [
+    {
+     "action": "ScaleColumn",
+     "col": "amount",
+     "factor": 0.01,
+     "where": null
+    }
+   ],
+   "reason": "The median amount rose from about 33 to about 3300, a factor of 100, so the upstream program most likely now sends cents instead of dollars. About 97% of rows exceed 1000, and the rest (such as 612 or 965) fit as cents (6.12, 9.65), so every row in this batch should be divided by 100."
+  },
+  {
+   "plan": [
+    {
+     "action": "ScaleColumn",
+     "col": "amount",
+     "factor": 0.01,
+     "where": {
+      "col": "amount",
+      "op": ">",
+      "value": 1000
+     }
+    },
+    {
+     "action": "Quarantine",
+     "where": {
+      "col": "amount",
+      "op": ">",
+      "value": 10
+     }
+    }
+   ],
+   "reason": "In case the stream mixes dollars and cents: values above 1000 can only be cents and are converted. Values still above 10 after that could be either unit (this includes unconverted values up to 1000 and converted ones), so they are held back rather than guessed. This is very conservative and holds back most rows."
+  }
+ ]
+}

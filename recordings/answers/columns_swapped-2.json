@@ -1,0 +1,20 @@
+{
+ "bundle_sha256": "c1f0457ac11ec93e141ece48a2ac3645365e1e0ad6b61d48da466ca058cf0318",
+ "prompt_sha256": "965cfc32251fb390226afe61a559e6902b71fe347e40a035bf7e4101261a52ef",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"proposals\": [{\"plan\": [{\"action\": \"SwapColumns\", \"a\": \"user_id\", \"b\": \"amount\"}], \"reason\": \"The upstream program appears to have exchanged user_id and amount. The current user_id median (32.81) matches the healthy amount median (33.29), and the current amount median (5325) is close to the healthy user_id median (5494). All sample rows fit this: user_id holds dollar-like decimals and amount holds four-digit whole numbers. Swapping them restores both columns with no values lost or guessed, and nothing else shows a comparable change.\"}]}",
+ "plans": [
+  {
+   "plan": [
+    {
+     "action": "SwapColumns",
+     "a": "user_id",
+     "b": "amount"
+    }
+   ],
+   "reason": "The upstream program appears to have exchanged user_id and amount. The current user_id median (32.81) matches the healthy amount median (33.29), and the current amount median (5325) is close to the healthy user_id median (5494). All sample rows fit this: user_id holds dollar-like decimals and amount holds four-digit whole numbers. Swapping them restores both columns with no values lost or guessed, and nothing else shows a comparable change."
+  }
+ ]
+}

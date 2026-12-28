@@ -1,0 +1,20 @@
+{
+ "bundle_sha256": "250c286d559e9255266a5ef18e1e5138e9cedf81cbaca66181e60117a0ef2151",
+ "prompt_sha256": "965cfc32251fb390226afe61a559e6902b71fe347e40a035bf7e4101261a52ef",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"proposals\": [{\"plan\": [{\"action\": \"ShiftTime\", \"col\": \"event_timestamp\", \"hours\": -5}], \"reason\": \"Every row arrives 5.0 hours before it happens (mean delay -17968.6 s, about 30 s minus 18000 s), so the upstream program is most likely writing timestamps 5 hours ahead of the expected zone. Subtracting 5 hours restores the usual delay of about 30 s. The other columns stay close to the healthy profile; the higher tablet median amount and slightly higher purchase share have no sensor finding and do not justify changing values.\"}]}",
+ "plans": [
+  {
+   "plan": [
+    {
+     "action": "ShiftTime",
+     "col": "event_timestamp",
+     "hours": -5
+    }
+   ],
+   "reason": "Every row arrives 5.0 hours before it happens (mean delay -17968.6 s, about 30 s minus 18000 s), so the upstream program is most likely writing timestamps 5 hours ahead of the expected zone. Subtracting 5 hours restores the usual delay of about 30 s. The other columns stay close to the healthy profile; the higher tablet median amount and slightly higher purchase share have no sensor finding and do not justify changing values."
+  }
+ ]
+}

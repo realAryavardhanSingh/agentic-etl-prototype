@@ -1,0 +1,19 @@
+{
+ "bundle_sha256": "aed5556948f7596ffc049b26375af33435379e86ee21f7f48f8adaea15286f4f",
+ "prompt_sha256": "965cfc32251fb390226afe61a559e6902b71fe347e40a035bf7e4101261a52ef",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"proposals\": [{\"plan\": [{\"action\": \"Dedup\", \"key\": \"event_id\"}], \"reason\": \"The only sensor finding is that 4.2% of rows repeat an event_id, which must be unique; this looks like the upstream program sending some events more than once. Fill rates, value formats in the sample and arrival delay show no other clear fault, so keeping one row per event_id restores the contract. The shifts in tablet share, tablet median amount and purchase share are not explained by anything known here, so no values are changed; compare them again after deduplication, and check that the repeated rows are true copies rather than different events sharing an id.\"}]}",
+ "plans": [
+  {
+   "plan": [
+    {
+     "action": "Dedup",
+     "key": "event_id"
+    }
+   ],
+   "reason": "The only sensor finding is that 4.2% of rows repeat an event_id, which must be unique; this looks like the upstream program sending some events more than once. Fill rates, value formats in the sample and arrival delay show no other clear fault, so keeping one row per event_id restores the contract. The shifts in tablet share, tablet median amount and purchase share are not explained by anything known here, so no values are changed; compare them again after deduplication, and check that the repeated rows are true copies rather than different events sharing an id."
+  }
+ ]
+}

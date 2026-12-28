@@ -1,0 +1,20 @@
+{
+ "bundle_sha256": "3443390b667e0a6ff8f9b08f6f4e0090d3121ba7ca9fa2f3862c58e037f48508",
+ "prompt_sha256": "965cfc32251fb390226afe61a559e6902b71fe347e40a035bf7e4101261a52ef",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"proposals\": [{\"plan\": [{\"action\": \"CastColumn\", \"col\": \"amount\", \"how\": \"strip_currency\"}], \"reason\": \"Every amount now arrives as text with a leading dollar sign, such as $29.96. The values look like the healthy dollar amounts with cents, so stripping the symbol restores them without any scaling or holding rows back.\"}]}",
+ "plans": [
+  {
+   "plan": [
+    {
+     "action": "CastColumn",
+     "col": "amount",
+     "how": "strip_currency"
+    }
+   ],
+   "reason": "Every amount now arrives as text with a leading dollar sign, such as $29.96. The values look like the healthy dollar amounts with cents, so stripping the symbol restores them without any scaling or holding rows back."
+  }
+ ]
+}

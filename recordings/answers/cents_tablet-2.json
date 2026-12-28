@@ -1,0 +1,53 @@
+{
+ "bundle_sha256": "58ac8c169841595284455b6933dc2b15cc5598944bbb93c960a8f00065185b18",
+ "prompt_sha256": "965cfc32251fb390226afe61a559e6902b71fe347e40a035bf7e4101261a52ef",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"proposals\": [{\"plan\": [{\"action\": \"ScaleColumn\", \"col\": \"amount\", \"factor\": 0.01, \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"tablet\"}}], \"reason\": \"Tablet rows appear to send amounts in cents. Their median is 4269 against about 32 normally, and the share of out-of-range rows (0.076) equals the tablet share. Desktop and mobile are unchanged, so only tablet rows are divided by 100.\"}, {\"plan\": [{\"action\": \"ScaleColumn\", \"col\": \"amount\", \"factor\": 0.01, \"where\": {\"col\": \"amount\", \"op\": \">\", \"value\": 1000}}], \"reason\": \"If only some tablet rows, or some rows from another device, switched to cents, this converts just the values that break the contract. It would miss cent values of 1000 or less.\"}, {\"plan\": [{\"action\": \"Quarantine\", \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"tablet\"}}], \"reason\": \"If the factor of 100 can't be confirmed with the upstream program, hold back all tablet rows instead of guessing their true amounts.\"}]}",
+ "plans": [
+  {
+   "plan": [
+    {
+     "action": "ScaleColumn",
+     "col": "amount",
+     "factor": 0.01,
+     "where": {
+      "col": "device",
+      "op": "==",
+      "value": "tablet"
+     }
+    }
+   ],
+   "reason": "Tablet rows appear to send amounts in cents. Their median is 4269 against about 32 normally, and the share of out-of-range rows (0.076) equals the tablet share. Desktop and mobile are unchanged, so only tablet rows are divided by 100."
+  },
+  {
+   "plan": [
+    {
+     "action": "ScaleColumn",
+     "col": "amount",
+     "factor": 0.01,
+     "where": {
+      "col": "amount",
+      "op": ">",
+      "value": 1000
+     }
+    }
+   ],
+   "reason": "If only some tablet rows, or some rows from another device, switched to cents, this converts just the values that break the contract. It would miss cent values of 1000 or less."
+  },
+  {
+   "plan": [
+    {
+     "action": "Quarantine",
+     "where": {
+      "col": "device",
+      "op": "==",
+      "value": "tablet"
+     }
+    }
+   ],
+   "reason": "If the factor of 100 can't be confirmed with the upstream program, hold back all tablet rows instead of guessing their true amounts."
+  }
+ ]
+}

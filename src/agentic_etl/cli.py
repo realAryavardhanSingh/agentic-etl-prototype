@@ -12,6 +12,7 @@ from agentic_etl.engine import Scenario, run
 from agentic_etl.faults import FAULTS
 from agentic_etl.params import Params
 from agentic_etl.policies import POLICIES
+from agentic_etl.recordings import FOLDER, RUNS, SEED, save_answer, to_text
 from agentic_etl.report import results_readme
 
 ROOT = Path.cwd()
@@ -24,8 +25,9 @@ def write_json(path: Path, data: Any) -> None:
 
 
 def run_command(args: argparse.Namespace) -> None:
+    seed = args.seed or (SEED if args.agent == "recorded" else "demo")
     scenario = Scenario(
-        args.fault, args.policy, args.agent, args.error, args.seed, revert_at=args.revert_at
+        args.fault, args.policy, args.agent, args.error, seed, revert_at=args.revert_at
     )
     trace = run(scenario, Params())
     print(f"{FAULTS[args.fault].title}. {FAULTS[args.fault].story}\n")
@@ -54,6 +56,20 @@ def bench_command(args: argparse.Namespace) -> None:
     print(f"wrote {out / 'README.md'}")
 
 
+def record_command(args: argparse.Namespace) -> None:
+    if args.bundles:
+        for fault in bench.VISIBLE:
+            path = FOLDER / "bundles" / f"{fault}.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(to_text(bench.recorded_bundle(fault)), encoding="utf-8")
+            print(f"wrote {path}")
+    if args.answer:
+        raw = args.answer.read_text(encoding="utf-8")
+        save_answer(FOLDER, args.fault, args.run, raw, args.date)
+    if args.score:
+        write_json(ROOT / "results" / "recorded_agent.json", bench.recorded_score())
+
+
 def parser() -> argparse.ArgumentParser:
     top = argparse.ArgumentParser(prog="etl", description=__doc__)
     commands = top.add_subparsers(required=True, metavar="command")
@@ -61,9 +77,9 @@ def parser() -> argparse.ArgumentParser:
     one = commands.add_parser("run", help="break the pipeline once and watch it")
     one.add_argument("--fault", choices=FAULTS, default="cents")
     one.add_argument("--policy", choices=POLICIES, default="harm_budget")
-    one.add_argument("--agent", choices=("dial", "rules"), default="dial")
+    one.add_argument("--agent", choices=("dial", "rules", "recorded"), default="dial")
     one.add_argument("--error", type=float, default=0.5, help="how often the dial agent is wrong")
-    one.add_argument("--seed", default="demo")
+    one.add_argument("--seed")
     one.add_argument("--revert-at", type=int, help="batch where the producer goes back to normal")
     one.set_defaults(do=run_command)
 
@@ -72,6 +88,15 @@ def parser() -> argparse.ArgumentParser:
     many.add_argument("--row-seeds", type=int, default=5)
     many.add_argument("--out", type=Path, default=ROOT / "results")
     many.set_defaults(do=bench_command)
+
+    record = commands.add_parser("record", help="write evidence bundles, store raw answers")
+    record.add_argument("--bundles", action="store_true", help="write recordings/bundles")
+    record.add_argument("--answer", type=Path, help="file with one raw answer")
+    record.add_argument("--fault", choices=bench.VISIBLE)
+    record.add_argument("--run", type=int, choices=range(1, RUNS + 1))
+    record.add_argument("--date", help="day of the recording, YYYY-MM-DD")
+    record.add_argument("--score", action="store_true", help="write results/recorded_agent.json")
+    record.set_defaults(do=record_command)
     return top
 
 

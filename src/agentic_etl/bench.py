@@ -2,6 +2,7 @@
 
 import dataclasses
 import itertools
+import json
 import math
 import subprocess
 from collections.abc import Callable, Iterable
@@ -9,13 +10,14 @@ from concurrent.futures import ProcessPoolExecutor
 from typing import Any
 
 from agentic_etl.count_model import MIXED, SUBTLE, quantile, simulate, sweep
-from agentic_etl.engine import Scenario, healthy_profile, run
+from agentic_etl.engine import Scenario, arriving, healthy_profile, run
 from agentic_etl.events import true_batch
 from agentic_etl.faults import FAULTS, broken_batch
 from agentic_etl.params import Params
 from agentic_etl.policies import POLICIES
 from agentic_etl.proposers import RuleProposer, bundle
-from agentic_etl.repairs import describe, measure, plan_to_json
+from agentic_etl.recordings import FOLDER, RUNS, SEED
+from agentic_etl.repairs import describe, measure, plan_from_json, plan_to_json
 from agentic_etl.sensors import DRIFT_LIMIT, contract_findings, deviations, inspect
 
 SEEDS = 20
@@ -256,4 +258,35 @@ def benchmark(incidents: int, rows: list[dict[str, Any]]) -> dict[str, Any]:
         "adversary": in_parallel(_adversary, [(p, t, incidents) for t in ADVERSARY]),
         "settings_grid": settings,
         "rows": _summarise_rows(rows),
+    }
+
+
+def recorded_bundle(fault: str) -> dict[str, Any]:
+    """The evidence at the moment the sensors stop the stream in a recorded run."""
+    start = Scenario.start
+    rows = arriving(fault, SEED, start, ROWS)[1]
+    findings = inspect(rows, start, healthy_profile())
+    return bundle(findings, rows, start, healthy_profile())
+
+
+def recorded_score() -> dict[str, Any]:
+    """How good the recorded answers are, by the same measure as the rules."""
+    faults = {}
+    for name in VISIBLE:
+        first = any_of_three = 0
+        for number in range(1, RUNS + 1):
+            path = FOLDER / "answers" / f"{name}-{number}.json"
+            plans = json.loads(path.read_text(encoding="utf-8"))["plans"]
+            good = [is_good(plan_from_json(p["plan"]), name) for p in plans]
+            first += bool(good) and good[0]
+            any_of_three += any(good)
+        faults[name] = {"first_right": first, "any_right": any_of_three, "runs": RUNS}
+    answers = RUNS * len(faults)
+    return {
+        "note": f"{len(faults)} faults are far too few to rate a language model. These numbers "
+        "only describe the committed answers.",
+        "answers": answers,
+        "first_right": sum(f["first_right"] for f in faults.values()),
+        "any_right": sum(f["any_right"] for f in faults.values()),
+        "faults": faults,
     }
