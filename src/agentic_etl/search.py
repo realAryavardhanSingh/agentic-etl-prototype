@@ -78,7 +78,7 @@ class SearchInvestigator:
         checked = [row for f in failed for row in f.rows]
         extra = numbers_in_notes(desk) if self.use_notes else []
         search = _Search(desk, extra, exact_factors(checked))
-        remembered = search.remembered()
+        remembered = search.remembered([f.plan for f in failed])
         if remembered:
             found = [remembered]
         else:
@@ -131,9 +131,11 @@ class _Search:
         )
         return misfit + HELD * (1 - found.usable) + ACTION * len(plan)
 
-    def remembered(self) -> Scored | None:
+    def remembered(self, failed: Sequence[Plan]) -> Scored | None:
         """The repair of a similar incident, if the held rows look healthy after it."""
         for case in self.desk.cases.recall(self.desk.findings) if self.desk.cases else ():
+            if case.plan in failed:
+                continue
             scored = self.score(case.plan)
             d = self.desk
             if look(case.plan, d.rows, d.k, d.profile, d.ids).clean:
@@ -287,7 +289,7 @@ def fit_rows(rows: Sequence[CheckedRow]) -> Plan | None:
     """The shortest plan of at most two actions that turns every checked row into the row at
     the source. None if there is none."""
     first: Plan = (Dedup("event_id"),) if any(row.again for row in rows) else ()
-    rows = [row for row in rows if not row.again]
+    rows = [row for row in rows if row.source and not row.again]
     if len(rows) < 2:
         return None
     front: list[Plan] = [()]

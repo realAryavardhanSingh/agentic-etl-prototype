@@ -7,7 +7,7 @@ from agentic_etl.engine import arriving
 from agentic_etl.faults import FAULTS
 from agentic_etl.hard_faults import HARD, PLANTED
 from agentic_etl.memory import MOST_CASES, BadCaseFile, CaseFile
-from agentic_etl.repairs import MapEnum, Quarantine, ScaleColumn, Where
+from agentic_etl.repairs import MapEnum, Quarantine, RenameColumn, ScaleColumn, Where
 from agentic_etl.search import SearchInvestigator
 from agentic_etl.sensors import Finding, healthy_profile, inspect
 
@@ -79,6 +79,13 @@ def test_saved_and_loaded(tmp_path):
     file = CaseFile().learn(AMOUNT, HARD["pesos_old_accounts"].right, "trial").blame(1)
     file.save(tmp_path / "cases.json")
     assert CaseFile.load(tmp_path / "cases.json") == file
+
+
+def test_a_repair_of_a_new_column_survives_the_file(tmp_path):
+    plan = (RenameColumn("customer", "user_id"),)
+    file = CaseFile().learn(AMOUNT, plan, "trial")
+    file.save(tmp_path / "cases.json")
+    assert CaseFile.load(tmp_path / "cases.json").cases[0].plan == plan
 
 
 GOOD = {"number": 1, "signature": ["drift:amount"], "plan": [], "confirmed_by": "trial"}

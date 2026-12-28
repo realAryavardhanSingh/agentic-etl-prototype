@@ -7,6 +7,7 @@ free text is stored, so there is little room for planted text.
 
 import dataclasses
 import json
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -21,7 +22,7 @@ MOST_RECALLED = 3
 MOST_MISSES = 2
 ALIKE = 0.5
 LONGEST_LABEL = 40
-CONFIRMED_BY = ("trial",)
+CONFIRMED_BY = ("trial", "trial of a person's repair")
 
 
 class BadCaseFile(ValueError):
@@ -124,4 +125,7 @@ def _case(item: dict[str, Any]) -> Case:
         raise ValueError("a number is out of range")
     if item["confirmed_by"] not in CONFIRMED_BY:
         raise ValueError("nothing confirms it")
-    return Case(number, tuple(names), plan_from_json(item["plan"]), item["confirmed_by"], misled)
+    # any short name may be a column, because the producer can invent new ones
+    columns = set(re.findall(rf'"(\w{{1,{LONGEST_LABEL}}})"', json.dumps(item["plan"])))
+    plan = plan_from_json(item["plan"], columns)
+    return Case(number, tuple(names), plan, item["confirmed_by"], misled)

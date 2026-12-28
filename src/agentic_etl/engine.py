@@ -12,20 +12,39 @@ from pathlib import Path
 from random import Random
 from typing import Any
 
+from agentic_etl.desk import Desk
 from agentic_etl.events import CONTRACT, Row, same_row, true_batch
 from agentic_etl.faults import broken_batch
+from agentic_etl.handoff import (
+    EXAMPLES,
+    PERSON,
+    Decision,
+    Handoff,
+    Tried,
+    open_question,
+    ruled_out,
+)
 from agentic_etl.hard_faults import every_fault, known_fault
+from agentic_etl.investigation import FEEDBACK_ROWS, CheckedRow, Failed, Investigation, Investigator
 from agentic_etl.ledger import Ledger
+from agentic_etl.memory import CaseFile
 from agentic_etl.params import Params
 from agentic_etl.policies import POLICIES
-from agentic_etl.proposers import RECORDED, DialProposer, Proposal, RuleProposer, bundle
+from agentic_etl.proposers import RECORDED, RULES, DialProposer, Proposal, RuleProposer, bundle
 from agentic_etl.recordings import FOLDER, RecordedProposer
 from agentic_etl.repairs import Plan, allowed_columns, apply_each, describe, plan_to_json
 from agentic_etl.replay import ReplayLoop, gain_limit
+from agentic_etl.search import SearchInvestigator, fit_rows
 from agentic_etl.sensors import Finding, healthy_profile, inspect
 from agentic_etl.watch import AuditWatch
 
 USABLE = 0.5  # share of a batch that a repair must bring back before it may go on trial
+
+PROPOSERS = ("dial", "rules", "recorded", "search")
+MOST_BATCHES = 200
+AFTER_DECISION = 60  # batches that a person's decision adds
+NO_CASES = CaseFile()
+FITTED_ROWS = 100  # checked rows behind a suggestion for the person
 
 type Key = tuple[int, int]  # batch and position in it
 
@@ -34,21 +53,24 @@ type Key = tuple[int, int]  # batch and position in it
 class Scenario:
     fault: str
     policy: str
-    proposer: str  # "dial", "rules" or "recorded"
+    proposer: str  # one of PROPOSERS
     error: float
     seed: str
     start: int = 5
     revert_at: int | None = None
     batches: int = 60
     recording: int = 1  # which of the recorded answers
+    learn: bool = False  # after a rejection, the agent sees rows the audits have checked
+    cases: CaseFile = NO_CASES
+    decision: Decision | None = None  # what a person does with a handoff
 
     def __post_init__(self) -> None:
         checks = {
             f"unknown fault {self.fault!r}": known_fault(self.fault),
             f"unknown policy {self.policy!r}": self.policy in POLICIES,
-            f"unknown proposer {self.proposer!r}": self.proposer in ("dial", "rules", "recorded"),
+            f"unknown proposer {self.proposer!r}": self.proposer in PROPOSERS,
             "error must be between 0 and 1": 0 <= self.error <= 1,
-            "batches must be between 1 and 200": 1 <= self.batches <= 200,
+            f"batches must be between 1 and {MOST_BATCHES}": 1 <= self.batches <= MOST_BATCHES,
             "start must not be negative": self.start >= 0,
             "revert_at must come after start": self.revert_at is None
             or self.revert_at > self.start,
@@ -98,10 +120,18 @@ class Trace:
     # current repair found them wrong
 
     in_use: Plan | None = None  # the repair that went to every row
+    investigations: list[Investigation] = field(default_factory=list)
+    handoff: Handoff | None = None
+    cases: CaseFile = NO_CASES  # after the run
+    wrong_in_budget: list[int] = field(default_factory=lambda: [0])  # a decision opens a second
 
     def to_json(self) -> dict[str, Any]:
         return {
-            "scenario": dataclasses.asdict(self.scenario),
+            "scenario": {
+                f.name: getattr(self.scenario, f.name)
+                for f in dataclasses.fields(self.scenario)
+                if f.name not in ("cases", "decision")
+            },
             "steps": [dataclasses.asdict(s) for s in self.steps],
             "entries": [dataclasses.asdict(e) for e in self.ledger.entries],
             "totals": dataclasses.asdict(self.totals) | {"rows_in": self.rows_in},
@@ -127,6 +157,10 @@ def arriving(fault: str | None, seed: str, k: int, n: int) -> tuple[dict[object,
     return {r["event_id"]: r for r in (sent if broken.truth_changes else rows)}, sent
 
 
+def _many(count: int, what: str) -> str:
+    return f"{count} {what}{'' if count == 1 else 's'}"
+
+
 def run(s: Scenario, p: Params, recordings: Path = FOLDER) -> Trace:
     return _Run(s, p, recordings).play()
 
@@ -134,7 +168,8 @@ def run(s: Scenario, p: Params, recordings: Path = FOLDER) -> Trace:
 class _Run:
     def __init__(self, s: Scenario, p: Params, recordings: Path) -> None:
         self.s, self.p, self.recordings = s, p, recordings
-        self.trace = Trace(s)
+        self.trace = Trace(s, cases=s.cases)
+        self.batches = s.batches
         self.policy = POLICIES[s.policy](p)
         self.state = "healthy"
         self.proposals: list[Proposal] = []
@@ -148,6 +183,12 @@ class _Run:
         self.replay = ReplayLoop(gain_limit(p.d) / 2, p.d, p.n)
         self.backlog: list[Repaired] = []
         self.widest = 0
+        self.findings: list[Finding] = []
+        self.investigator = self.find_investigator()
+        self.checked: list[CheckedRow] = []  # of the repair on trial, newest batch first
+        self.failed: list[Failed] = []
+        self.tried: list[Tried] = []
+        self.answer_at: int | None = None  # batch in which the person decides
 
     # --- small helpers -------------------------------------------------------------
 
@@ -215,7 +256,8 @@ class _Run:
 
     def play(self) -> Trace:
         fault = every_fault(self.s.fault)
-        for k in range(self.s.batches):
+        k = -1
+        while (k := k + 1) < self.batches:
             if k == self.s.start:
                 what = (
                     "The world changes" if fault.truth_changes else "The producer breaks the data"
@@ -224,7 +266,9 @@ class _Run:
             if k == self.s.revert_at:
                 self.log(k, "world", self.change_text())
             self.results_arrive(k)
-            if self.state == "trial" and k == self.s.batches - 1:
+            if k == self.answer_at:
+                self.decide(k)
+            if self.state == "trial" and k == self.batches - 1:
                 self.time_is_up(k)
             if self.state == "healthy" and self.current is None:
                 findings = inspect(self.arrivals(k)[1], k, healthy_profile(self.p.n))
@@ -261,6 +305,7 @@ class _Run:
             if self.watch.add(len(rows), wrong):
                 self.alarm(k)
             return
+        self.checked = [self.looked_up(r) for r in rows] + self.checked
         outcome = self.policy.arrive(self.policy.candidate, len(rows), wrong)
         if outcome == "promote":
             self.promote(k)
@@ -272,7 +317,38 @@ class _Run:
                 f"Rejected: the audits show too many wrong rows. {back:,} rows are taken back out.",
                 taken_back=back,
             )
+            self.give_up_on_current("Rejected by the audits")
+            if (
+                self.s.learn
+                and self.investigator
+                and self.answer_at is None
+                and outcome == "reject"
+            ):
+                self.learn(k)
             self.next_trial(k)
+
+    def looked_up(self, r: Repaired) -> CheckedRow:
+        """What an audit learns about a row."""
+        truth, rows = self.arrivals(r.key[0])
+        source = truth.get(r.row["event_id"], {})
+        return CheckedRow(rows[r.key[1]], r.row, source, r.wrong and same_row(r.row, source))
+
+    def give_up_on_current(self, outcome: str) -> None:
+        assert self.current is not None
+        rows, plan = self.checked, self.current.plan
+        wrong = sum(not r.right for r in rows)
+        self.tried.append(
+            Tried(plan, self.current.label, self.current.reason, outcome, len(rows), wrong)
+        )
+        self.failed.append(Failed(plan, tuple(rows)))
+        self.checked = []
+        for case in self.s.cases.recall(self.findings):
+            if case.plan == plan:
+                self.trace.cases = self.trace.cases.blame(case.number)
+
+    def learn(self, k: int) -> None:
+        """The agent looks again, with up to 30 rows that the audits have checked anyway."""
+        self.proposals = self.proposals[: self.next] + self.investigate(k)
 
     def time_is_up(self, k: int) -> None:
         back = self.recall()
@@ -282,6 +358,7 @@ class _Run:
             f"Time is up and the audits have not settled it. {back:,} rows are taken back out.",
             taken_back=back,
         )
+        self.give_up_on_current("Time ran out")
         self.escalate(k)
 
     def alarm(self, k: int) -> None:
@@ -295,9 +372,11 @@ class _Run:
             f"The audit watch fires: released rows are wrong. {back:,} rows are taken back out.",
             taken_back=back,
         )
+        self.give_up_on_current("Accepted, and then released rows turned out wrong")
         self.escalate(k)
 
     def incident(self, k: int, findings: list[Finding]) -> None:
+        self.findings = findings
         self.detected_at = k
         self.state = "asking"
         text = "; ".join(f.message for f in findings[:3])
@@ -308,6 +387,8 @@ class _Run:
     def ask(self, k: int, findings: list[Finding]) -> list[Proposal]:
         if self.s.proposer == "dial":
             return DialProposer(self.s.error, self.s.seed).propose(every_fault(self.s.fault))
+        if self.investigator:
+            return self.investigate(k)
         rows = self.arrivals(k)[1]
         evidence = bundle(findings, rows, k, healthy_profile(self.p.n))
         if self.s.proposer == "rules":
@@ -318,6 +399,33 @@ class _Run:
             self.trace.ledger.add("refused", text, {"k": k}, RECORDED)
         return proposals
 
+    def find_investigator(self) -> Investigator | None:
+        return SearchInvestigator() if self.s.proposer == "search" else None
+
+    def investigate(self, k: int) -> list[Proposal]:
+        assert self.investigator is not None
+        desk = Desk(
+            self.arrivals(k)[1],
+            k,
+            healthy_profile(self.p.n),
+            self.findings,
+            every_fault(self.s.fault).notes,
+            self.s.cases,
+            frozenset(self.ids),
+        )
+        failed = [Failed(f.plan, f.rows[:FEEDBACK_ROWS]) for f in self.failed]
+        found = self.investigator.investigate(desk, failed)
+        self.trace.investigations.append(found)
+        verdict = found.verdict
+        text = {
+            "repair": f"found {_many(len(verdict.proposals), 'possible repair')}",
+            "data_is_right": "says that the data is right",
+            "hand_over": f"hands over. {verdict.why}",
+        }[verdict.kind]
+        text = f"The agent looks into it ({_many(found.tested, 'test')}) and {text}".rstrip(".")
+        self.trace.ledger.add("investigated", f"{text}.", {"k": k}, self.investigator.label)
+        return list(verdict.proposals)
+
     def next_trial(self, k: int) -> None:
         """Take the next proposal that survives a check on a copy, or call a person."""
         rows = self.arrivals(k)[1]
@@ -325,6 +433,8 @@ class _Run:
             self.current = proposal = self.proposals[self.next]
             self.next += 1
             number = f"Proposal {self.next} of {len(self.proposals)}"
+            if proposal.label == PERSON:
+                number = "The person's repair"
             self.log(
                 k,
                 "proposal",
@@ -341,6 +451,8 @@ class _Run:
                     f"Refused before any test: only {100 * share:.0f}% of rows come out usable.",
                     usable=round(share, 4),
                 )
+                outcome = f"Refused on a copy, only {100 * share:.0f}% of rows usable"
+                self.tried.append(Tried(proposal.plan, proposal.label, proposal.reason, outcome))
                 continue
             changed = next((r for r in copy if r.row != rows[r.key[1]]), copy[0])
             example = {"before": rows[changed.key[1]], "after": changed.row}
@@ -357,6 +469,11 @@ class _Run:
 
     def promote(self, k: int) -> None:
         self.log(k, "promoted", "Promoted: the audits show at most 1% wrong. All rows flow.")
+        assert self.current is not None
+        by_person = self.current.label == PERSON
+        self.trace.cases = self.trace.cases.learn(
+            self.findings, self.current.plan, "trial of a person's repair" if by_person else "trial"
+        )
         self.full(k)
 
     def full(self, k: int) -> None:
@@ -374,6 +491,69 @@ class _Run:
         self.state = "escalated"
         self.backlog = []
         self.log(k, "escalated", "Waiting for a person. Every row is held until then.")
+        self.trace.handoff = self.write_handoff(k)
+        if self.s.decision and self.answer_at is None:
+            self.answer_at = k + self.s.decision.after
+            self.batches = min(self.answer_at + AFTER_DECISION, MOST_BATCHES)
+
+    def write_handoff(self, k: int) -> Handoff:
+        t = self.trace
+        held, back = len(t.quarantined), len(t.recalled)
+        checked = [r for f in self.failed for r in f.rows]
+        suggestion = self.suggest(k, checked)
+        since = self.detected_at if self.detected_at is not None else k
+        impact = {
+            "since_batch": since,
+            "rows_waiting": held + back,
+            "rows_taken_back": back,
+            "rows_checked": len(checked),
+        }
+        return Handoff(
+            f"The sensors stopped the stream in batch {since}. "
+            f"{_many(len(self.tried), 'repair')} failed, and {held + back:,} rows are waiting.",
+            impact,
+            tuple(f.message for f in self.findings),
+            tuple(self.tried),
+            ruled_out(t.investigations),
+            open_question(t.investigations, self.tried),
+            suggestion,
+            RULES if suggestion is not None else None,
+            tuple((e.data["k"], e.text) for e in t.ledger.entries if e.kind != "world"),
+            tuple(r for r in checked if not r.right)[:EXAMPLES],
+        )
+
+    def suggest(self, k: int, checked: list[CheckedRow]) -> Plan | None:
+        """The shortest repair that fits every row checked so far, if it is new and usable."""
+        plan = fit_rows(checked[:FITTED_ROWS])
+        if plan is None or plan in [t.plan for t in self.tried]:
+            return None
+        rows = self.arrivals(k)[1]
+        return plan if len(self.usable(plan, k)) >= USABLE * len(rows) else None
+
+    def decide(self, k: int) -> None:
+        decision, handoff = self.s.decision, self.trace.handoff
+        assert decision is not None and handoff is not None
+        plan = handoff.suggestion if decision.kind == "approve" else decision.plan
+        text = {
+            "approve": "A person approves the suggested repair.",
+            "change": "A person writes a repair.",
+            "reject": "A person rejects. Every row stays held until the producer fixes the source.",
+        }[decision.kind]
+        if plan is not None:
+            text += f" It gets a second budget of {self.p.b} wrong rows, signed for by a person."
+        elif decision.kind == "approve":
+            text = "A person approves, but there is no suggestion. Every row stays held."
+        self.trace.ledger.add(
+            "decision", text, {"k": k, "choice": decision.kind, "reason": decision.reason}, PERSON
+        )
+        if plan is None:
+            return
+        self.policy = POLICIES[self.s.policy](self.p)
+        self.watch = AuditWatch(self.p)
+        self.trace.wrong_in_budget.append(0)
+        self.proposals = [*self.proposals[: self.next], Proposal(plan, "", PERSON)]
+        self.state = "asking"
+        self.next_trial(k)
 
     def release(self, k: int, rows_in: int) -> Step:
         t = self.trace.totals
@@ -395,6 +575,7 @@ class _Run:
             wrong = self.put_out(chosen)
             if trial:
                 t.wrong_in_trial += wrong
+                self.trace.wrong_in_budget[-1] += wrong
                 self.log_widening(k, out)
             elif self.current is None:
                 t.leaked_before_detection += wrong

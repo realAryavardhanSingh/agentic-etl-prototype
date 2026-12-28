@@ -118,7 +118,10 @@ class CheckedRow:
 
     @property
     def right(self) -> bool:
-        return self.repaired == self.source and not self.again
+        """Extra columns that a repair accepts are not at the source, so they can't be wrong."""
+        if self.repaired is None or not self.source or self.again:
+            return False
+        return all(self.repaired.get(c) == value for c, value in self.source.items())
 
 
 @dataclass(frozen=True)
