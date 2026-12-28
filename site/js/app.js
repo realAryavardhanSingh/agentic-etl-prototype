@@ -52,6 +52,7 @@ async function fetchRun(want) {
   const request = { op: "run", fault: want.fault, proposer: want.proposer, policies: ["harm_budget", want.policy], seed };
   if (want.proposer === "dial") request.error = want.error;
   if (want.revert) request.revert_at = START + 10;
+  say("Computing the run…");
   const answer = await engine.run(request);
   if (answer.error) throw new Error(answer.error);
   return answer;

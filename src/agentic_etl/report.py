@@ -75,6 +75,7 @@ def losing_results(data: dict[str, Any]) -> list[str]:
     strict_most, our_most = (
         of("mixed", 0.5, n, "p95_wrong") for n in ("strict_test", "harm_budget")
     )
+    upto = f"at most {strict_most:,}" if strict_most else "no"
     strict_worst, our_worst = (
         of("mixed", 0.5, n, "max_wrong") for n in ("strict_test", "harm_budget")
     )
@@ -93,8 +94,8 @@ def losing_results(data: dict[str, Any]) -> list[str]:
     return [
         f"A good repair takes {slow} batches to reach every row. One test on a copy needs {fast}.",
         "In an ordinary incident the strict test on a copy is cleaner. With an agent that is "
-        f"wrong half of the time, 95 of 100 incidents end with at most {strict_most:,} wrong rows, "
-        f"against {our_most:,} with the harm budget. The rare miss is what costs: its worst "
+        f"wrong half of the time, 95 of 100 incidents end with {upto} wrong rows, "
+        f"against up to {our_most:,} with the harm budget. The rare miss is what costs: its worst "
         f"incident has {strict_worst:,} against {our_worst:,}.",
         "In the runs that repair generated rows one by one, with an agent that is always wrong, "
         f"the strict test lets {rows_strict:.1f} wrong rows through on average and the "

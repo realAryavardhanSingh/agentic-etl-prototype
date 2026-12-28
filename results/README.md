@@ -6,14 +6,15 @@ This file is written by the benchmark. Don't edit it by hand.
 uv run etl bench --incidents 5000
 ```
 
-Every number comes from generated data with fixed seeds, so the command gives the same files
+Every number comes from generated data with fixed seeds, so the command gives the same numbers
 again. The seeds are the strings `sweep/0`, `sweep/1` and so on for the count model, `adversary/...`
-for the worst case, and `rows/0`, `rows/1` and so on for the runs on rows.
+for the worst case, and `rows/0`, `rows/1` and so on for the runs on rows. The scores of the
+recorded answers come from `uv run etl record --score`.
 
 ## What speaks against the harm budget
 
 - A good repair takes 24 batches to reach every row. One test on a copy needs 12.
-- When the agent is always wrong, the strict test on a copy lets fewer wrong rows through on average (30.6 against 31.2). Its rare misses are large: up to 545 rows at once. With repairs that are only 1.5% to 5% wrong the averages are 106.7 against 38.4.
+- In an ordinary incident the strict test on a copy is cleaner. With an agent that is wrong half of the time, 95 of 100 incidents end with no wrong rows, against up to 50 with the harm budget. The rare miss is what costs: its worst incident has 651 against 105.
 - In the runs that repair generated rows one by one, with an agent that is always wrong, the strict test lets 9.5 wrong rows through on average and the harm budget 21.9.
 - Shadow only lets no wrong row through while a repair is on trial. The price is 2.5 times as many held rows when the agent is right.
 - If the producer changes the data again in the middle of a trial, the budget no longer holds. When a right repair is on trial, many rows already flow: a change in batches 1 to 23 sent more than 100 wrong rows out in every trial, up to 1,100. When the agent is wrong at least sometimes and the change comes at batch 30, 1.4% to 12.8% of trials do.
@@ -37,15 +38,15 @@ then, so their wrong rows all come after a wrong promotion.
 | 0% | Shadow only | 0.0 | 0 | 0 | 0.00% | 0.0% | 24 | 12,000 |
 | 0% | Harm budget | 0.0 | 0 | 0 | 0.00% | 0.0% | 24 | 4,838 |
 | 50% | Apply at once | 303.7 | 1500 | 1,500 | 0.00% | 49.1% | 0 | 10,819 |
-| 50% | One test on a copy | 99.6 | 487 | 1,263 | 0.00% | 33.0% | 12 | 11,818 |
-| 50% | One strict test on a copy | 9.6 | 0 | 539 | 0.00% | 2.4% | 12 | 11,688 |
-| 50% | Fixed 10% canary | 163.5 | 736 | 1,800 | 29.24% | 2.4% | 12 | 10,660 |
+| 50% | One test on a copy | 154.2 | 623 | 1,563 | 0.00% | 33.0% | 12 | 11,818 |
+| 50% | One strict test on a copy | 13.6 | 0 | 651 | 0.00% | 2.4% | 12 | 11,688 |
+| 50% | Fixed 10% canary | 167.3 | 769 | 1,800 | 29.24% | 2.4% | 12 | 10,660 |
 | 50% | Shadow only | 0.0 | 0 | 0 | 0.00% | 0.0% | 24 | 16,584 |
 | 50% | Harm budget | 11.2 | 50 | 105 | 0.02% | 0.0% | 24 | 11,403 |
 | 100% | Apply at once | 616.8 | 1500 | 1,500 | 0.00% | 100.0% | 0 | 21,488 |
-| 100% | One test on a copy | 265.7 | 518 | 1,205 | 0.00% | 88.9% | 12 | 20,629 |
-| 100% | One strict test on a copy | 30.6 | 340 | 545 | 0.00% | 8.7% | 24 | 28,470 |
-| 100% | Fixed 10% canary | 538.7 | 1254 | 1,800 | 85.08% | 8.7% | 24 | 26,723 |
+| 100% | One test on a copy | 425.8 | 829 | 1,531 | 0.00% | 88.9% | 12 | 20,629 |
+| 100% | One strict test on a copy | 47.3 | 559 | 672 | 0.00% | 8.7% | 24 | 28,470 |
+| 100% | Fixed 10% canary | 554.6 | 1256 | 1,800 | 85.08% | 8.7% | 24 | 26,723 |
 | 100% | Shadow only | 0.0 | 0 | 0 | 0.00% | 0.0% | never | 30,000 |
 | 100% | Harm budget | 31.2 | 57 | 105 | 0.02% | 0.0% | never | 28,975 |
 
@@ -62,15 +63,15 @@ The same, but a wrong repair leaves 1.5%, 2%, 3% or 5% of rows wrong.
 | 0% | Shadow only | 0.0 | 0 | 0 | 0.00% | 0.0% | 24 | 12,000 |
 | 0% | Harm budget | 0.0 | 0 | 0 | 0.00% | 0.0% | 24 | 4,838 |
 | 50% | Apply at once | 247.8 | 887 | 1,251 | 0.00% | 49.1% | 0 | 3,965 |
-| 50% | One test on a copy | 204.7 | 715 | 1,263 | 0.00% | 49.1% | 12 | 8,997 |
-| 50% | One strict test on a copy | 34.7 | 351 | 758 | 0.00% | 10.1% | 12 | 10,780 |
-| 50% | Fixed 10% canary | 48.8 | 368 | 751 | 0.04% | 10.1% | 12 | 9,809 |
+| 50% | One test on a copy | 272.5 | 887 | 1,563 | 0.00% | 49.1% | 12 | 8,997 |
+| 50% | One strict test on a copy | 48.2 | 451 | 949 | 0.00% | 10.1% | 12 | 10,780 |
+| 50% | Fixed 10% canary | 61.4 | 462 | 923 | 0.04% | 10.1% | 12 | 9,809 |
 | 50% | Shadow only | 0.0 | 0 | 0 | 0.00% | 0.0% | 24 | 19,228 |
 | 50% | Harm budget | 18.2 | 54 | 93 | 0.00% | 0.0% | 24 | 14,654 |
 | 100% | Apply at once | 501.6 | 910 | 1,473 | 0.00% | 100.0% | 0 | 8,121 |
-| 100% | One test on a copy | 413.4 | 735 | 1,205 | 0.00% | 100.0% | 12 | 12,144 |
-| 100% | One strict test on a copy | 106.7 | 399 | 796 | 0.00% | 34.3% | 24 | 23,722 |
-| 100% | Fixed 10% canary | 152.4 | 429 | 765 | 0.40% | 34.3% | 24 | 22,146 |
+| 100% | One test on a copy | 551.3 | 910 | 1,485 | 0.00% | 100.0% | 12 | 12,144 |
+| 100% | One strict test on a copy | 161.8 | 589 | 976 | 0.00% | 34.3% | 24 | 23,722 |
+| 100% | Fixed 10% canary | 204.9 | 599 | 941 | 0.40% | 34.3% | 24 | 22,146 |
 | 100% | Shadow only | 0.0 | 0 | 0 | 0.00% | 0.0% | never | 30,000 |
 | 100% | Harm budget | 38.4 | 60 | 97 | 0.00% | 0.0% | never | 28,268 |
 
@@ -78,7 +79,7 @@ The same, but a wrong repair leaves 1.5%, 2%, 3% or 5% of rows wrong.
 
 The promise is that at most 5% of trials let more than 100 wrong rows out, as
 long as the fault stays the same during the trial. With three equally bad repairs in a row, the
-highest share measured was 0.08%. Over 54 other settings it was
+highest share measured was 0.08%. Over a grid of 54 settings it was
 0.10%.
 
 | Rows wrong | Trials | Over 100 | Mean wrong rows | Worst |
@@ -96,7 +97,7 @@ highest share measured was 0.08%. Over 54 other settings it was
 
 ## The same picture on generated rows
 
-The runs above only count. These repair generated rows, for the 12 faults the sensors can see.
+The runs above only count rows. These repair generated rows, for the 12 faults the sensors can see.
 
 | Agent wrong | Policy | Runs | Mean wrong rows | Worst | Wrong repair promoted |
 | --- | --- | --- | --- | --- | --- |
@@ -125,13 +126,15 @@ Mean wrong rows with an agent that is wrong half of the time.
 
 | Policy | Prototype | Now |
 | --- | --- | --- |
-| One test on a copy | 118.0 | 99.6 |
-| One strict test on a copy | 10.0 | 9.6 |
-| Fixed 10% canary | 174.6 | 163.5 |
+| One test on a copy | 118.0 | 154.2 |
+| One strict test on a copy | 10.0 | 13.6 |
+| Fixed 10% canary | 174.6 | 167.3 |
 | Shadow only | 0.0 | 0.0 |
 | Harm budget | 11.5 | 11.2 |
 
-Three things changed. The prototype charged the tests on a copy and the canary one batch more than
+Four things changed. The prototype left out the rows that were held during a trial. They go out
+after a repair is accepted, so an accepted wrong repair now costs more.
+The prototype charged the tests on a copy and the canary one batch more than
 the harm budget for the same audit delay, so they now decide after 12 batches instead of 13.
 Audits that are still on their way when a repair is promoted now count for the audit watch, which
 stops bad repairs sooner. And all policies now get the same audit results, not only the same

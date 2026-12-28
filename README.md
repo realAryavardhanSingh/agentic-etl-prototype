@@ -54,18 +54,18 @@ The controller works with the highest share of wrong rows that the checks still 
 <!-- results:start -->
 An agent that is wrong half of the time, 5,000 incidents of up to 30,000 rows, the same ones for every line:
 
-| How repairs are handled | Wrong rows let through, average | Worst incident | Incidents where a wrong repair was accepted | Batches until a good repair reaches every row |
-| --- | --- | --- | --- | --- |
-| **Harm budget** | 11.2 | 105 | 0.0% | 24 |
-| One test on a copy | 99.6 | 1,263 | 33.0% | 12 |
-| One strict test on a copy | 9.6 | 539 | 2.4% | 12 |
-| Fixed 10% canary | 163.5 | 1,800 | 2.4% | 12 |
-| Apply at once | 303.7 | 1,500 | 49.1% | 0 |
-| Shadow only | 0.0 | 0 | 0.0% | 24 |
+| How repairs are handled | Wrong rows let through, average | 95 of 100 incidents stay at or below | Worst incident | Incidents where a wrong repair was accepted | Batches until a good repair reaches every row |
+| --- | --- | --- | --- | --- | --- |
+| **Harm budget** | 11.2 | 50 | 105 | 0.0% | 24 |
+| One strict test on a copy | 13.6 | 0 | 651 | 2.4% | 12 |
+| One test on a copy | 154.2 | 623 | 1,563 | 33.0% | 12 |
+| Fixed 10% canary | 167.3 | 769 | 1,800 | 2.4% | 12 |
+| Apply at once | 303.7 | 1,500 | 1,500 | 49.1% | 0 |
+| Shadow only | 0.0 | 0 | 0 | 0.0% | 24 |
 
-The strict test does slightly better on average. Its problem is the rare miss: when it lets a wrong repair through, up to 539 wrong rows follow. The harm budget's worst incident was 105.
+In most incidents the strict test lets fewer wrong rows through than the harm budget, which always spends a little to learn. Its problem is the rare miss: when it accepts a wrong repair, up to 651 wrong rows follow. The harm budget's worst incident was 105.
 
-The promise is that at most 5% of trials let more than 100 wrong rows out, as long as the fault stays the same. The highest share measured was 0.08%, and 0.10% over 54 other settings. Every number comes from generated data, and `uv run etl bench --incidents 5000` makes them again.
+The promise is that at most 5% of trials let more than 100 wrong rows out, as long as the fault stays the same. The highest share measured was 0.08%, and 0.10% over a grid of 54 settings. Every number comes from generated data, and `uv run etl bench --incidents 5000` makes them again.
 <!-- results:end -->
 
 [All tables](results/README.md), including repairs that are only slightly wrong, a producer that changes its mind, and runs that repair generated rows one by one.
@@ -74,7 +74,7 @@ The promise is that at most 5% of trials let more than 100 wrong rows out, as lo
 
 <!-- losing:start -->
 - A good repair takes 24 batches to reach every row. One test on a copy needs 12.
-- When the agent is always wrong, the strict test on a copy lets fewer wrong rows through on average (30.6 against 31.2). Its rare misses are large: up to 545 rows at once. With repairs that are only 1.5% to 5% wrong the averages are 106.7 against 38.4.
+- In an ordinary incident the strict test on a copy is cleaner. With an agent that is wrong half of the time, 95 of 100 incidents end with no wrong rows, against up to 50 with the harm budget. The rare miss is what costs: its worst incident has 651 against 105.
 - In the runs that repair generated rows one by one, with an agent that is always wrong, the strict test lets 9.5 wrong rows through on average and the harm budget 21.9.
 - Shadow only lets no wrong row through while a repair is on trial. The price is 2.5 times as many held rows when the agent is right.
 - If the producer changes the data again in the middle of a trial, the budget no longer holds. When a right repair is on trial, many rows already flow: a change in batches 1 to 23 sent more than 100 wrong rows out in every trial, up to 1,100. When the agent is wrong at least sometimes and the change comes at batch 30, 1.4% to 12.8% of trials do.

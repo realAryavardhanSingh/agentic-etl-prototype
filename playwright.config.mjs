@@ -11,6 +11,7 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   reporter: "list",
   timeout: 90_000,
+  expect: { timeout: 20_000 }, // a busy machine needs several seconds for a run
   use: { baseURL: "http://127.0.0.1:8123", launchOptions: { executablePath } },
   projects: [
     { name: "phone", use: { viewport: { width: 360, height: 740 }, hasTouch: true } },
