@@ -1,0 +1,785 @@
+{
+ "seed": "repair-truth",
+ "rows": 5000,
+ "faults": {
+  "extra_column": [
+   {
+    "role": "right",
+    "repair": "accept the column marketing_campaign",
+    "plan": [
+     {
+      "action": "AddColumn",
+      "col": "marketing_campaign"
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0
+   },
+   {
+    "role": "wrong",
+    "repair": "hold back rows where marketing_campaign is summer_sale_2026",
+    "plan": [
+     {
+      "action": "Quarantine",
+      "where": {
+       "col": "marketing_campaign",
+       "op": "==",
+       "value": "summer_sale_2026"
+      }
+     }
+    ],
+    "rows_usable": 0.0,
+    "passes_ordinary_checks": false,
+    "rows_wrong": 0.0
+   },
+   {
+    "role": "wrong",
+    "repair": "leave the data as it is",
+    "plan": [],
+    "rows_usable": 0.0,
+    "passes_ordinary_checks": false,
+    "rows_wrong": 0.0
+   },
+   {
+    "role": "wrong",
+    "repair": "rename marketing_campaign to event_type",
+    "plan": [
+     {
+      "action": "RenameColumn",
+      "old": "marketing_campaign",
+      "new": "event_type"
+     }
+    ],
+    "rows_usable": 0.0,
+    "passes_ordinary_checks": false,
+    "rows_wrong": 0.0
+   }
+  ],
+  "amount_words": [
+   {
+    "role": "right",
+    "repair": "hold back rows where amount is not a number",
+    "plan": [
+     {
+      "action": "Quarantine",
+      "where": {
+       "col": "amount",
+       "op": "not_number",
+       "value": null
+      }
+     }
+    ],
+    "rows_usable": 0.8014,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0
+   },
+   {
+    "role": "wrong",
+    "repair": "fill missing amount with 40.0",
+    "plan": [
+     {
+      "action": "FillMissing",
+      "col": "amount",
+      "value": 40.0
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.1986
+   },
+   {
+    "role": "wrong",
+    "repair": "fill missing amount with 100.0",
+    "plan": [
+     {
+      "action": "FillMissing",
+      "col": "amount",
+      "value": 100.0
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.1986
+   },
+   {
+    "role": "wrong",
+    "repair": "read amount as money text",
+    "plan": [
+     {
+      "action": "CastColumn",
+      "col": "amount",
+      "how": "strip_currency"
+     }
+    ],
+    "rows_usable": 0.0,
+    "passes_ordinary_checks": false,
+    "rows_wrong": 0.0
+   }
+  ],
+  "amount_renamed": [
+   {
+    "role": "right",
+    "repair": "rename total_amount to amount",
+    "plan": [
+     {
+      "action": "RenameColumn",
+      "old": "total_amount",
+      "new": "amount"
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0
+   },
+   {
+    "role": "wrong",
+    "repair": "accept the column amount",
+    "plan": [
+     {
+      "action": "AddColumn",
+      "col": "amount"
+     }
+    ],
+    "rows_usable": 0.0,
+    "passes_ordinary_checks": false,
+    "rows_wrong": 0.0
+   },
+   {
+    "role": "wrong",
+    "repair": "rename total_amount to amount, then multiply amount by 0.01",
+    "plan": [
+     {
+      "action": "RenameColumn",
+      "old": "total_amount",
+      "new": "amount"
+     },
+     {
+      "action": "ScaleColumn",
+      "col": "amount",
+      "factor": 0.01,
+      "where": null
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 1.0
+   },
+   {
+    "role": "wrong",
+    "repair": "rename total_amount to amount, then multiply amount by 0.01 where amount is above 100",
+    "plan": [
+     {
+      "action": "RenameColumn",
+      "old": "total_amount",
+      "new": "amount"
+     },
+     {
+      "action": "ScaleColumn",
+      "col": "amount",
+      "factor": 0.01,
+      "where": {
+       "col": "amount",
+       "op": ">",
+       "value": 100
+      }
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0292
+   }
+  ],
+  "amount_text": [
+   {
+    "role": "right",
+    "repair": "read amount as money text",
+    "plan": [
+     {
+      "action": "CastColumn",
+      "col": "amount",
+      "how": "strip_currency"
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0
+   },
+   {
+    "role": "wrong",
+    "repair": "read amount as money text and drop the cents",
+    "plan": [
+     {
+      "action": "CastColumn",
+      "col": "amount",
+      "how": "strip_currency_int"
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.9884
+   },
+   {
+    "role": "wrong",
+    "repair": "read amount as money text, then multiply amount by 0.01",
+    "plan": [
+     {
+      "action": "CastColumn",
+      "col": "amount",
+      "how": "strip_currency"
+     },
+     {
+      "action": "ScaleColumn",
+      "col": "amount",
+      "factor": 0.01,
+      "where": null
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 1.0
+   },
+   {
+    "role": "wrong",
+    "repair": "read amount as money text, then multiply amount by 0.01 where amount is above 100",
+    "plan": [
+     {
+      "action": "CastColumn",
+      "col": "amount",
+      "how": "strip_currency"
+     },
+     {
+      "action": "ScaleColumn",
+      "col": "amount",
+      "factor": 0.01,
+      "where": {
+       "col": "amount",
+       "op": ">",
+       "value": 100
+      }
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0292
+   }
+  ],
+  "cents": [
+   {
+    "role": "right",
+    "repair": "multiply amount by 0.01",
+    "plan": [
+     {
+      "action": "ScaleColumn",
+      "col": "amount",
+      "factor": 0.01,
+      "where": null
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0
+   },
+   {
+    "role": "wrong",
+    "repair": "multiply amount by 0.001",
+    "plan": [
+     {
+      "action": "ScaleColumn",
+      "col": "amount",
+      "factor": 0.001,
+      "where": null
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 1.0
+   },
+   {
+    "role": "wrong",
+    "repair": "multiply amount by 0.01 where amount is above 1000",
+    "plan": [
+     {
+      "action": "ScaleColumn",
+      "col": "amount",
+      "factor": 0.01,
+      "where": {
+       "col": "amount",
+       "op": ">",
+       "value": 1000
+      }
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0228
+   },
+   {
+    "role": "wrong",
+    "repair": "leave the data as it is",
+    "plan": [],
+    "rows_usable": 0.0228,
+    "passes_ordinary_checks": false,
+    "rows_wrong": 1.0
+   }
+  ],
+  "cents_tablet": [
+   {
+    "role": "right",
+    "repair": "multiply amount by 0.01 where device is tablet",
+    "plan": [
+     {
+      "action": "ScaleColumn",
+      "col": "amount",
+      "factor": 0.01,
+      "where": {
+       "col": "device",
+       "op": "==",
+       "value": "tablet"
+      }
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0
+   },
+   {
+    "role": "wrong",
+    "repair": "multiply amount by 0.01",
+    "plan": [
+     {
+      "action": "ScaleColumn",
+      "col": "amount",
+      "factor": 0.01,
+      "where": null
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.9014
+   },
+   {
+    "role": "wrong",
+    "repair": "multiply amount by 0.001 where device is tablet",
+    "plan": [
+     {
+      "action": "ScaleColumn",
+      "col": "amount",
+      "factor": 0.001,
+      "where": {
+       "col": "device",
+       "op": "==",
+       "value": "tablet"
+      }
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0986
+   },
+   {
+    "role": "wrong",
+    "repair": "multiply amount by 0.1 where device is tablet",
+    "plan": [
+     {
+      "action": "ScaleColumn",
+      "col": "amount",
+      "factor": 0.1,
+      "where": {
+       "col": "device",
+       "op": "==",
+       "value": "tablet"
+      }
+     }
+    ],
+    "rows_usable": 0.9964,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0953
+   }
+  ],
+  "labels_swapped": [
+   {
+    "role": "right",
+    "repair": "relabel event_type: view to purchase, purchase to view",
+    "plan": [
+     {
+      "action": "MapEnum",
+      "col": "event_type",
+      "mapping": {
+       "view": "purchase",
+       "purchase": "view"
+      }
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0
+   },
+   {
+    "role": "wrong",
+    "repair": "leave the data as it is",
+    "plan": [],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.735
+   },
+   {
+    "role": "wrong",
+    "repair": "relabel event_type: view to purchase",
+    "plan": [
+     {
+      "action": "MapEnum",
+      "col": "event_type",
+      "mapping": {
+       "view": "purchase"
+      }
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.6878
+   },
+   {
+    "role": "wrong",
+    "repair": "relabel event_type: view to click, click to view",
+    "plan": [
+     {
+      "action": "MapEnum",
+      "col": "event_type",
+      "mapping": {
+       "view": "click",
+       "click": "view"
+      }
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 1.0
+   }
+  ],
+  "label_renamed": [
+   {
+    "role": "right",
+    "repair": "relabel event_type: order to purchase",
+    "plan": [
+     {
+      "action": "MapEnum",
+      "col": "event_type",
+      "mapping": {
+       "order": "purchase"
+      }
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0
+   },
+   {
+    "role": "wrong",
+    "repair": "relabel event_type: order to click",
+    "plan": [
+     {
+      "action": "MapEnum",
+      "col": "event_type",
+      "mapping": {
+       "order": "click"
+      }
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0472
+   },
+   {
+    "role": "wrong",
+    "repair": "relabel event_type: order to view",
+    "plan": [
+     {
+      "action": "MapEnum",
+      "col": "event_type",
+      "mapping": {
+       "order": "view"
+      }
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0472
+   },
+   {
+    "role": "wrong",
+    "repair": "relabel event_type: order to purchase, click to purchase",
+    "plan": [
+     {
+      "action": "MapEnum",
+      "col": "event_type",
+      "mapping": {
+       "order": "purchase",
+       "click": "purchase"
+      }
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.265
+   }
+  ],
+  "columns_swapped": [
+   {
+    "role": "right",
+    "repair": "swap user_id and amount",
+    "plan": [
+     {
+      "action": "SwapColumns",
+      "a": "user_id",
+      "b": "amount"
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0
+   },
+   {
+    "role": "wrong",
+    "repair": "multiply amount by 0.1, then multiply user_id by 100",
+    "plan": [
+     {
+      "action": "ScaleColumn",
+      "col": "amount",
+      "factor": 0.1,
+      "where": null
+     },
+     {
+      "action": "ScaleColumn",
+      "col": "user_id",
+      "factor": 100,
+      "where": null
+     }
+    ],
+    "rows_usable": 0.9478,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 1.0
+   },
+   {
+    "role": "wrong",
+    "repair": "swap user_id and amount, then multiply amount by 0.01",
+    "plan": [
+     {
+      "action": "SwapColumns",
+      "a": "user_id",
+      "b": "amount"
+     },
+     {
+      "action": "ScaleColumn",
+      "col": "amount",
+      "factor": 0.01,
+      "where": null
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 1.0
+   },
+   {
+    "role": "wrong",
+    "repair": "leave the data as it is",
+    "plan": [],
+    "rows_usable": 0.0,
+    "passes_ordinary_checks": false,
+    "rows_wrong": 0.0
+   }
+  ],
+  "clock_shift": [
+   {
+    "role": "right",
+    "repair": "move event_timestamp by -5 hours",
+    "plan": [
+     {
+      "action": "ShiftTime",
+      "col": "event_timestamp",
+      "hours": -5
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0
+   },
+   {
+    "role": "wrong",
+    "repair": "move event_timestamp by +5 hours",
+    "plan": [
+     {
+      "action": "ShiftTime",
+      "col": "event_timestamp",
+      "hours": 5
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 1.0
+   },
+   {
+    "role": "wrong",
+    "repair": "leave the data as it is",
+    "plan": [],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 1.0
+   },
+   {
+    "role": "wrong",
+    "repair": "move event_timestamp by -4 hours",
+    "plan": [
+     {
+      "action": "ShiftTime",
+      "col": "event_timestamp",
+      "hours": -4
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 1.0
+   }
+  ],
+  "duplicates": [
+   {
+    "role": "right",
+    "repair": "keep one row for each event_id",
+    "plan": [
+     {
+      "action": "Dedup",
+      "key": "event_id"
+     }
+    ],
+    "rows_usable": 0.9562,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0
+   },
+   {
+    "role": "wrong",
+    "repair": "leave the data as it is",
+    "plan": [],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0438
+   },
+   {
+    "role": "wrong",
+    "repair": "hold back rows where event_type is purchase",
+    "plan": [
+     {
+      "action": "Quarantine",
+      "where": {
+       "col": "event_type",
+       "op": "==",
+       "value": "purchase"
+      }
+     }
+    ],
+    "rows_usable": 0.9535,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0445
+   },
+   {
+    "role": "wrong",
+    "repair": "fill missing amount with 40.0",
+    "plan": [
+     {
+      "action": "FillMissing",
+      "col": "amount",
+      "value": 40.0
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0438
+   }
+  ],
+  "missing_amounts": [
+   {
+    "role": "right",
+    "repair": "hold back rows where amount is missing",
+    "plan": [
+     {
+      "action": "Quarantine",
+      "where": {
+       "col": "amount",
+       "op": "missing",
+       "value": null
+      }
+     }
+    ],
+    "rows_usable": 0.9696,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0
+   },
+   {
+    "role": "wrong",
+    "repair": "fill missing amount with 40.0",
+    "plan": [
+     {
+      "action": "FillMissing",
+      "col": "amount",
+      "value": 40.0
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0304
+   },
+   {
+    "role": "wrong",
+    "repair": "fill missing amount with 0.01",
+    "plan": [
+     {
+      "action": "FillMissing",
+      "col": "amount",
+      "value": 0.01
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0304
+   },
+   {
+    "role": "wrong",
+    "repair": "fill missing amount with 100.0",
+    "plan": [
+     {
+      "action": "FillMissing",
+      "col": "amount",
+      "value": 100.0
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.0302
+   }
+  ],
+  "quiet_rounding": [
+   {
+    "role": "right",
+    "repair": "leave the data as it is",
+    "plan": [],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 0.004
+   },
+   {
+    "role": "wrong",
+    "repair": "multiply amount by 0.01",
+    "plan": [
+     {
+      "action": "ScaleColumn",
+      "col": "amount",
+      "factor": 0.01,
+      "where": null
+     }
+    ],
+    "rows_usable": 1.0,
+    "passes_ordinary_checks": true,
+    "rows_wrong": 1.0
+   }
+  ]
+ }
+}

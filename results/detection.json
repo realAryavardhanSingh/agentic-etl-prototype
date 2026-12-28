@@ -1,0 +1,86 @@
+{
+ "seeds": "healthy/0 to healthy/19 and detect/0 to detect/19",
+ "healthy_batches": 4000,
+ "false_alarms": 0,
+ "largest_healthy_deviation": 4.779,
+ "faults": {
+  "extra_column": {
+   "batches_looked_at": 2,
+   "found_in_first_batch": 20,
+   "found_at_all": 20,
+   "runs": 20
+  },
+  "amount_words": {
+   "batches_looked_at": 2,
+   "found_in_first_batch": 20,
+   "found_at_all": 20,
+   "runs": 20
+  },
+  "amount_renamed": {
+   "batches_looked_at": 2,
+   "found_in_first_batch": 20,
+   "found_at_all": 20,
+   "runs": 20
+  },
+  "amount_text": {
+   "batches_looked_at": 2,
+   "found_in_first_batch": 20,
+   "found_at_all": 20,
+   "runs": 20
+  },
+  "cents": {
+   "batches_looked_at": 2,
+   "found_in_first_batch": 20,
+   "found_at_all": 20,
+   "runs": 20
+  },
+  "cents_tablet": {
+   "batches_looked_at": 2,
+   "found_in_first_batch": 20,
+   "found_at_all": 20,
+   "runs": 20
+  },
+  "labels_swapped": {
+   "batches_looked_at": 2,
+   "found_in_first_batch": 20,
+   "found_at_all": 20,
+   "runs": 20
+  },
+  "label_renamed": {
+   "batches_looked_at": 2,
+   "found_in_first_batch": 20,
+   "found_at_all": 20,
+   "runs": 20
+  },
+  "columns_swapped": {
+   "batches_looked_at": 2,
+   "found_in_first_batch": 20,
+   "found_at_all": 20,
+   "runs": 20
+  },
+  "clock_shift": {
+   "batches_looked_at": 2,
+   "found_in_first_batch": 20,
+   "found_at_all": 20,
+   "runs": 20
+  },
+  "duplicates": {
+   "batches_looked_at": 2,
+   "found_in_first_batch": 20,
+   "found_at_all": 20,
+   "runs": 20
+  },
+  "missing_amounts": {
+   "batches_looked_at": 2,
+   "found_in_first_batch": 20,
+   "found_at_all": 20,
+   "runs": 20
+  },
+  "quiet_rounding": {
+   "batches_looked_at": 60,
+   "found_in_first_batch": 0,
+   "found_at_all": 0,
+   "runs": 20
+  }
+ }
+}

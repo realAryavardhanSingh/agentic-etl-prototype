@@ -85,12 +85,17 @@ def losing_results(data: dict[str, Any]) -> list[str]:
     after = of("revert", 0.0, "harm_budget", "mean_wrong")
     fine = next(r for r in data["adversary"] if r["rows_wrong"] == 0.005)
     order = "fewer" if strict < ours else "more"
+    rows_strict, rows_ours = (
+        of("rows", 1.0, n, "mean_wrong") for n in ("strict_test", "harm_budget")
+    )
     return [
         f"A good repair takes {slow} batches to reach every row. One test on a copy needs {fast}.",
         f"When the agent is always wrong, the strict test on a copy lets {order} wrong rows "
         f"through on average ({strict:.1f} against {ours:.1f}). Its rare misses are large: up to "
         f"{strict_worst:,} rows at once. With repairs that are only 1.5% to 5% wrong the averages "
         f"are {subtle_strict:.1f} against {subtle_ours:.1f}.",
+        "In the runs on real rows, with an agent that is always wrong, the strict test lets "
+        f"{rows_strict:.1f} wrong rows through on average and the harm budget {rows_ours:.1f}.",
         "Shadow only lets no wrong row through while a repair is on trial. The price is "
         f"{shadow_held / budget_held:.1f} times as many held rows when the agent is right.",
         "If the producer changes the data again in the middle of a trial, the budget no longer "
@@ -167,6 +172,9 @@ for the worst case, and `rows/0`, `rows/1` and so on for the runs on rows.
 
 {incidents:,} incidents for each line, {rows_each:,} rows each.
 A wrong repair leaves 100%, 30%, 10%, 5% or 2% of rows wrong.
+
+"Trials over 100" counts wrong rows during the trial only. The tests on a copy release nothing
+then, so their wrong rows all come after a wrong promotion.
 
 {policy_table(data, "mixed", ERRORS_SHOWN)}
 

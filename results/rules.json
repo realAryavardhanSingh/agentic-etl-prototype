@@ -1,0 +1,66 @@
+{
+ "seeds": "rules/0 to rules/19",
+ "note": "These rules were written with these faults in mind, so the score says little about faults they have not seen.",
+ "faults": {
+  "extra_column": {
+   "first_right": 20,
+   "any_right": 20,
+   "runs": 20
+  },
+  "amount_words": {
+   "first_right": 20,
+   "any_right": 20,
+   "runs": 20
+  },
+  "amount_renamed": {
+   "first_right": 20,
+   "any_right": 20,
+   "runs": 20
+  },
+  "amount_text": {
+   "first_right": 20,
+   "any_right": 20,
+   "runs": 20
+  },
+  "cents": {
+   "first_right": 20,
+   "any_right": 20,
+   "runs": 20
+  },
+  "cents_tablet": {
+   "first_right": 20,
+   "any_right": 20,
+   "runs": 20
+  },
+  "labels_swapped": {
+   "first_right": 20,
+   "any_right": 20,
+   "runs": 20
+  },
+  "label_renamed": {
+   "first_right": 20,
+   "any_right": 20,
+   "runs": 20
+  },
+  "columns_swapped": {
+   "first_right": 20,
+   "any_right": 20,
+   "runs": 20
+  },
+  "clock_shift": {
+   "first_right": 20,
+   "any_right": 20,
+   "runs": 20
+  },
+  "duplicates": {
+   "first_right": 20,
+   "any_right": 20,
+   "runs": 20
+  },
+  "missing_amounts": {
+   "first_right": 20,
+   "any_right": 20,
+   "runs": 20
+  }
+ }
+}
