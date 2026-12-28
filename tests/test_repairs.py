@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 from hypothesis import given
@@ -85,7 +86,7 @@ def test_preconditions_hold_back_rows_when_the_producer_goes_back_to_normal(faul
         [{"action": "MapEnum", "col": "device", "mapping": {}}],
         [{"action": "MapEnum", "col": "device", "mapping": {"a": 1}}],
         [{"action": "Quarantine", "where": None}],
-        [{"action": "Quarantine", "where": {"col": "amount", "op": "<", "value": 1}}],
+        [{"action": "Quarantine", "where": {"col": "amount", "op": "<=", "value": 1}}],
         [{"action": "Quarantine", "where": {"col": "amount", "op": ">", "value": "x"}}],
         [{"action": "Quarantine", "where": {"col": "amount", "op": "missing"}}],
         [{"action": "FillMissing", "col": "amount", "value": None}],
@@ -114,22 +115,23 @@ cols = st.sampled_from(sorted(r.KNOWN_COLUMNS))
 number = st.integers(-(10**6), 10**6) | st.floats(allow_nan=False, allow_infinity=False)
 where = st.one_of(
     st.builds(r.Where, cols, st.just("=="), st.text(max_size=8) | number),
-    st.builds(r.Where, cols, st.just(">"), number),
+    st.builds(r.Where, cols, st.sampled_from([">", "<"]), number),
     st.builds(r.Where, cols, st.sampled_from(["missing", "not_number"]), st.none()),
 )
+conditions = where | st.builds(r.Both, where, where)
 actions = st.one_of(
     st.builds(r.RenameColumn, cols, cols),
     st.builds(r.CastColumn, cols, st.sampled_from(["strip_currency", "strip_currency_int"])),
-    st.builds(r.ScaleColumn, cols, number.filter(bool), st.none() | where),
+    st.builds(r.ScaleColumn, cols, number.filter(bool), st.none() | conditions),
     st.builds(r.AddColumn, cols),
     st.builds(
         r.MapEnum, cols, st.dictionaries(st.text(max_size=8), st.text(max_size=8), min_size=1)
     ),
     st.builds(r.SwapColumns, cols, cols),
-    st.builds(r.ShiftTime, cols, st.floats(-1e4, 1e4)),
+    st.builds(r.ShiftTime, cols, st.floats(-1e4, 1e4), st.none() | conditions),
     st.builds(r.FillMissing, cols, number | st.text(max_size=8)),
     st.builds(r.Dedup, cols),
-    st.builds(r.Quarantine, where),
+    st.builds(r.Quarantine, conditions),
 )
 plans = st.lists(actions, max_size=4).map(tuple)
 odd = st.one_of(
@@ -159,3 +161,78 @@ def test_applying_a_plan_never_raises_or_loses_a_row(plan, rows):
     for row in repaired:
         CONTRACT.violations(row)
     assert isinstance(r.describe(plan), str)
+
+
+def test_below_and_both_conditions():
+    old_views = r.Both(r.Where("user_id", "<", 4000), r.Where("event_type", "==", "view"))
+    assert old_views.holds({"user_id": 3999, "event_type": "view"})
+    assert not old_views.holds({"user_id": 4000, "event_type": "view"})
+    assert not old_views.holds({"user_id": 3999, "event_type": "click"})
+    assert str(old_views) == "user_id is below 4000 and event_type is view"
+    plan = (r.ShiftTime("event_timestamp", -5, old_views),)
+    assert r.describe(plan).endswith(
+        "by -5 hours where user_id is below 4000 and event_type is view"
+    )
+    assert r.plan_from_json(json.loads(json.dumps(r.plan_to_json(plan)))) == plan
+
+
+def test_old_recorded_plans_round_trip_unchanged():
+    answers = sorted(Path(__file__).parents[1].glob("recordings/answers/*.json"))
+    assert answers
+    for path in answers:
+        for item in json.loads(path.read_text(encoding="utf-8"))["plans"]:
+            assert r.plan_to_json(r.plan_from_json(item["plan"])) == item["plan"]
+
+
+def test_three_conditions_are_refused():
+    one = {"col": "device", "op": "==", "value": "tablet"}
+    for parts in ([one] * 3, [one], [], [one, {"all": [one, one]}], [one, None], "device"):
+        with pytest.raises(r.BadPlan):
+            r.plan_from_json([{"action": "Quarantine", "where": {"all": parts}}])
+
+
+def touched(action):
+    contract = r.contract_of(action)
+    return contract.changes | contract.adds | contract.removes
+
+
+BATCHES = {name: broken_batch(f, true_batch("c", 0, 12), "c") for name, f in FAULTS.items()}
+
+
+@given(plans, st.sampled_from(sorted(BATCHES)))
+def test_event_id_is_never_changed(plan, name):
+    if any("event_id" in touched(a) for a in plan):
+        return
+    for before, after in zip(BATCHES[name], r.apply_each(plan, BATCHES[name], ()), strict=True):
+        assert after is None or after["event_id"] == before["event_id"]
+
+
+@given(actions, st.sampled_from(sorted(BATCHES)))
+def test_an_action_changes_only_what_its_contract_names(action, name):
+    contract = r.contract_of(action)
+    assert contract.needs
+    for before, after in zip(
+        BATCHES[name], r.apply_each((action,), BATCHES[name], ()), strict=True
+    ):
+        if after is None:
+            continue
+        assert r.keeps_contract(action, before, after)
+        shared = before.keys() & after.keys()
+        assert {c for c in shared if before[c] != after[c]} <= contract.changes
+        assert after.keys() - before.keys() <= contract.adds
+        assert before.keys() - after.keys() <= contract.removes
+
+
+def test_a_row_that_breaks_the_contract_is_held(monkeypatch):
+    honest = r.ScaleColumn.apply
+
+    def greedy(self, row):
+        if row["device"] == "tablet":
+            row["user_id"] = 1000
+        return honest(self, row)
+
+    monkeypatch.setattr(r.ScaleColumn, "apply", greedy)
+    rows = true_batch("greedy", 0, 200)
+    out = r.apply_each((r.ScaleColumn("amount", 1.0, None),), rows, ())
+    for before, after in zip(rows, out, strict=True):
+        assert (after is None) == (before["device"] == "tablet")

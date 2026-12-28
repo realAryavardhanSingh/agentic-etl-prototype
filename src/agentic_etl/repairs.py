@@ -1,7 +1,8 @@
 """Typed repairs. A plan is a short list of actions, never code.
 
-Each action has a precondition per row. A row that fails it goes to quarantine
-instead of being guessed at.
+Each action has a precondition per row, and a contract that names the columns it may touch.
+A row that fails the precondition or breaks the contract goes to quarantine instead of being
+guessed at.
 """
 
 import dataclasses
@@ -40,7 +41,7 @@ class BadPlan(ValueError):
 @dataclass(frozen=True)
 class Where:
     col: str
-    op: str  # "==", ">", "missing" or "not_number"
+    op: str  # "==", ">", "<", "missing" or "not_number"
     value: Any = None
 
     def holds(self, row: Row) -> bool:
@@ -50,6 +51,8 @@ class Where:
                 return value == self.value
             case ">":
                 return is_number(value) and value > self.value
+            case "<":
+                return is_number(value) and value < self.value
             case "missing":
                 return is_missing(value)
             case _:
@@ -61,10 +64,27 @@ class Where:
                 return f"{self.col} is {self.value}"
             case ">":
                 return f"{self.col} is above {self.value}"
+            case "<":
+                return f"{self.col} is below {self.value}"
             case "missing":
                 return f"{self.col} is missing"
             case _:
                 return f"{self.col} is not a number"
+
+
+@dataclass(frozen=True)
+class Both:
+    first: Where
+    second: Where
+
+    def holds(self, row: Row) -> bool:
+        return self.first.holds(row) and self.second.holds(row)
+
+    def __str__(self) -> str:
+        return f"{self.first} and {self.second}"
+
+
+type Condition = Where | Both
 
 
 class Action:
@@ -112,7 +132,7 @@ class CastColumn(Action):
 class ScaleColumn(Action):
     col: str
     factor: float
-    where: Where | None
+    where: Condition | None
 
     def apply(self, row: Row) -> bool:
         if self.where and not self.where.holds(row):
@@ -185,8 +205,11 @@ class SwapColumns(Action):
 class ShiftTime(Action):
     col: str
     hours: float
+    where: Condition | None = None
 
     def apply(self, row: Row) -> bool:
+        if self.where and not self.where.holds(row):
+            return True
         text = row.get(self.col)
         at = parse_time(text) if isinstance(text, str) else None
         if at is None:
@@ -198,7 +221,9 @@ class ShiftTime(Action):
         return True
 
     def __str__(self) -> str:
-        return f"move {self.col} by {self.hours:+g} hours"
+        return f"move {self.col} by {self.hours:+g} hours" + (
+            f" where {self.where}" if self.where else ""
+        )
 
 
 @dataclass(frozen=True)
@@ -228,7 +253,7 @@ class Dedup(Action):
 
 @dataclass(frozen=True)
 class Quarantine(Action):
-    where: Where
+    where: Condition
 
     def apply(self, row: Row) -> bool:
         return not self.where.holds(row)
@@ -256,6 +281,59 @@ ACTIONS: dict[str, type] = {
 }
 
 
+@dataclass(frozen=True)
+class Contract:
+    """What an action needs, and the only columns it may touch."""
+
+    needs: str
+    changes: frozenset[str] = frozenset()
+    adds: frozenset[str] = frozenset()
+    removes: frozenset[str] = frozenset()
+
+
+def contract_of(action: Action) -> Contract:
+    match action:
+        case RenameColumn(old, new):
+            needs = f"{old} is there and {new} isn't"
+            return Contract(needs, adds=frozenset({new}), removes=frozenset({old}))
+        case CastColumn(col, _):
+            return Contract(f"{col} is text that reads as money", frozenset({col}))
+        case ScaleColumn(col, _, _):
+            return Contract(f"{col} is a number", frozenset({col}))
+        case AddColumn(col):
+            return Contract("nothing", adds=frozenset({col}))
+        case MapEnum(col, _):
+            return Contract(f"{col} is a known label or one to replace", frozenset({col}))
+        case SwapColumns(a, b):
+            return Contract(f"{a} and {b} are both there", frozenset({a, b}))
+        case ShiftTime(col, _, _):
+            return Contract(f"{col} is a time", frozenset({col}))
+        case FillMissing(col, _):
+            return Contract("nothing", frozenset({col}), frozenset({col}))
+        case Dedup(key):
+            return Contract(f"{key} was not seen before")
+        case Quarantine(where):
+            return Contract(f"not: {where}")
+    raise TypeError(f"{type(action).__name__} has no contract")
+
+
+def keeps_contract(action: Action, before: Row, after: Row) -> bool:
+    return _keeps(contract_of(action), before, after)
+
+
+def _keeps(contract: Contract, before: Row, after: Row) -> bool:
+    for column, value in before.items():
+        if column not in after:
+            allowed = contract.removes
+        elif after[column] is not value and after[column] != value:
+            allowed = contract.changes
+        else:
+            continue
+        if column not in allowed:
+            return False
+    return all(c in before or c in contract.adds for c in after)
+
+
 def describe(plan: Plan) -> str:
     return ", then ".join(map(str, plan)) or "leave the data as it is"
 
@@ -271,6 +349,7 @@ def apply_each(plan: Plan, rows: Iterable[Row], seen_ids: Collection[object]) ->
         for i, a in enumerate(plan)
         if isinstance(a, Dedup)
     }
+    contracts = [contract_of(a) for a in plan]
     out: list[Row | None] = []
     for original in rows:
         row: Row | None = dict(original)
@@ -280,7 +359,8 @@ def apply_each(plan: Plan, rows: Iterable[Row], seen_ids: Collection[object]) ->
                 keep = key is not None and key not in seen[i]
                 seen[i].add(key)
             else:
-                keep = action.apply(row)
+                before = dict(row)
+                keep = action.apply(row) and _keeps(contracts[i], before, row)
             if not keep:
                 row = None
                 break
@@ -323,10 +403,24 @@ def measure(plan: Plan, fault: "Fault", seed: str, rows: int) -> tuple[float, fl
 
 
 def plan_to_json(plan: Plan) -> list[dict[str, Any]]:
-    return [
-        {"action": type(a).__name__, **dataclasses.asdict(a)}  # ty: ignore[invalid-argument-type]
-        for a in plan
-    ]
+    return [_action_to_json(a) for a in plan]
+
+
+def _action_to_json(action: Action) -> dict[str, Any]:
+    out: dict[str, Any] = {"action": type(action).__name__}
+    for field in dataclasses.fields(action):  # ty: ignore[invalid-argument-type]
+        value = getattr(action, field.name)
+        if field.name != "where":
+            out[field.name] = value
+        elif value is not None or not isinstance(action, ShiftTime):
+            out["where"] = condition_to_json(value)
+    return out
+
+
+def condition_to_json(where: Condition | None) -> dict[str, Any] | None:
+    if isinstance(where, Both):
+        return {"all": [condition_to_json(where.first), condition_to_json(where.second)]}
+    return dataclasses.asdict(where) if where else None
 
 
 def plan_from_json(data: Any, columns: Collection[str] = KNOWN_COLUMNS) -> Plan:
@@ -344,6 +438,8 @@ def _action(item: Any, columns: Collection[str]) -> Action:
     if kind is None:
         raise BadPlan(f"unknown action {item['action']!r}")
     fields = {k: v for k, v in item.items() if k != "action"}
+    if kind is ShiftTime:
+        fields = {"where": None} | fields
     _same_fields(kind, fields)
     if kind is Quarantine and fields["where"] is None:
         raise BadPlan("Quarantine needs a condition")
@@ -372,16 +468,25 @@ def _field(name: str, value: Any, columns: Collection[str]) -> Any:
             valid = isinstance(value, dict) and bool(value)
             valid = valid and all(isinstance(x, str) for kv in value.items() for x in kv)
         case _:
-            # only ScaleColumn may leave the condition out, and it says so with null
-            return _where(value, columns)
+            return condition_from_json(value, columns)
     if not valid:
         raise BadPlan(f"{value!r} is not a valid {name}")
     return value
 
 
-def _where(value: Any, columns: Collection[str]) -> Where | None:
+def condition_from_json(value: Any, columns: Collection[str] = KNOWN_COLUMNS) -> Condition | None:
+    """null, one condition, or {"all": [condition, condition]}"""
     if value is None:
         return None
+    if isinstance(value, dict) and set(value) == {"all"}:
+        parts = value["all"]
+        if not isinstance(parts, list) or len(parts) != 2:
+            raise BadPlan("'all' takes exactly two conditions")
+        return Both(_where(parts[0], columns), _where(parts[1], columns))
+    return _where(value, columns)
+
+
+def _where(value: Any, columns: Collection[str]) -> Where:
     if not isinstance(value, dict):
         raise BadPlan("a condition is an object or null")
     _same_fields(Where, value)
@@ -389,6 +494,7 @@ def _where(value: Any, columns: Collection[str]) -> Where | None:
     valid = {
         "==": is_number(operand) or isinstance(operand, str),
         ">": is_number(operand),
+        "<": is_number(operand),
         "missing": operand is None,
         "not_number": operand is None,
     }.get(value["op"] if isinstance(value["op"], str) else "", False)
