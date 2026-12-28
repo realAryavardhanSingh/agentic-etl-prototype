@@ -5,6 +5,7 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from agentic_etl.budget import HarmBudget
+from agentic_etl.evidence import bounds
 from agentic_etl.params import Params
 
 P = Params()
@@ -70,24 +71,34 @@ steps = st.lists(st.tuples(st.integers(0, 30), st.floats(0, 1), st.integers(0, 5
 
 @given(steps, st.sampled_from([0.0, 0.3, 0.5, 1.0]))
 def test_room_is_never_negative_whatever_the_audits_say(steps, gamma):
-    budget = HarmBudget(Params(gamma=gamma))
+    """The bounds are kept a second time here, apart from the controller's own books.
+    A rejected candidate's account closes at the bound that includes the last evidence."""
+    p = Params(gamma=gamma)
+    budget = HarmBudget(p)
+    seen = [[0, 0] for _ in range(3)]
+    upper = [1.0, 1.0, 1.0]
     released = [0, 0, 0]
-    final_upper = [1.0, 1.0, 1.0]
     for audited, share, rows in steps:
         c = budget.candidate
         before = budget.upper
-        outcome = budget.arrive(c, audited, int(share * audited))
+        wrong = int(share * audited)
+        if budget.state == "trial":
+            seen[c][0] += audited
+            seen[c][1] += wrong
+            upper[c] = min(upper[c], bounds(*seen[c], p.alpha / 3, p.prior)[1])
+        outcome = budget.arrive(c, audited, wrong)
         if budget.state == "trial" and budget.candidate == c:
             assert budget.upper <= before
-            final_upper[c] = budget.upper
+            assert budget.upper == upper[c]
         if outcome == "promote":
+            assert upper[c] <= p.theta_ok
             break
         r = budget.release(rows)
         assert 0 <= r <= rows
         if budget.state == "trial":
             released[budget.candidate] += r
         assert budget.room >= -1e-9
-        assert sum(a * u for a, u in zip(released, final_upper, strict=True)) <= 75 + 1e-9
+        assert sum(a * u for a, u in zip(released, upper, strict=True)) <= 75 + 1e-9
 
 
 @pytest.mark.slow
