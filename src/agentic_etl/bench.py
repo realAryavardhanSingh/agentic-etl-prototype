@@ -1,13 +1,19 @@
 """Seeded measurements. Everything in results/ comes from here."""
 
+import dataclasses
+import itertools
 import math
+import subprocess
 from collections.abc import Callable, Iterable
 from concurrent.futures import ProcessPoolExecutor
 from typing import Any
 
-from agentic_etl.engine import healthy_profile
+from agentic_etl.count_model import MIXED, SUBTLE, quantile, simulate, sweep
+from agentic_etl.engine import Scenario, healthy_profile, run
 from agentic_etl.events import true_batch
 from agentic_etl.faults import FAULTS, broken_batch
+from agentic_etl.params import Params
+from agentic_etl.policies import POLICIES
 from agentic_etl.proposers import RuleProposer, bundle
 from agentic_etl.repairs import describe, measure, plan_to_json
 from agentic_etl.sensors import DRIFT_LIMIT, contract_findings, deviations, inspect
@@ -16,6 +22,11 @@ SEEDS = 20
 HEALTHY_BATCHES = 200
 QUIET_BATCHES = 60
 ROWS = 500
+ERRORS = (0.0, 0.1, 0.25, 0.5, 0.75, 1.0)
+ROW_ERRORS = (0.0, 0.5, 1.0)
+ADVERSARY = (0.005, 0.01, 0.015, 0.02, 0.03, 0.05, 0.1, 0.2, 0.5, 1.0)
+REVERT_AT = 30
+VISIBLE = tuple(name for name, fault in FAULTS.items() if fault.expect_detection)
 
 
 def in_parallel(work: Callable[[Any], Any], items: Iterable[Any]) -> list[Any]:
@@ -119,3 +130,130 @@ def is_good(plan: Any, fault: str) -> bool:
         usable, wrong = measure(plan, FAULTS[fault], "score", 5000)
         _good[key] = usable >= 0.5 and wrong <= 0.01 and math.isfinite(wrong)
     return _good[key]
+
+
+def _sweep(job: tuple[str, float, tuple[float, ...], int, int | None]) -> list[dict[str, Any]]:
+    _, error, kinds, incidents, revert_at = job
+    return sweep(incidents, [error], kinds, Params(), revert_at)
+
+
+def _adversary(job: tuple[Params, float, int]) -> dict[str, Any]:
+    """Three candidates in a row with the same share of wrong rows."""
+    p, theta, incidents = job
+    make = POLICIES["harm_budget"]
+    thetas = [theta] * p.candidates
+    out = [simulate(make(p), thetas, f"adversary/{theta}/{i}", p) for i in range(incidents)]
+    wrong = [o.wrong_in_trial for o in out]
+    return {
+        "rows_wrong": theta,
+        "trials": incidents,
+        "trials_over_budget": round(sum(w > p.b for w in wrong) / incidents, 4),
+        "mean_wrong_in_trial": round(sum(wrong) / incidents, 1),
+        "max_wrong_in_trial": max(wrong),
+        "promoted": round(sum(o.batches_to_full is not None for o in out) / incidents, 4),
+    }
+
+
+def _row_runs(job: tuple[str, str, float, int]) -> dict[str, Any]:
+    fault, policy, error, seeds = job
+    traces = [
+        run(Scenario(fault, policy, "dial", error, f"rows/{i}"), Params()) for i in range(seeds)
+    ]
+    totals = [t.totals for t in traces]
+    return {
+        "fault": fault,
+        "policy": policy,
+        "error": error,
+        "runs": seeds,
+        "wrong": [t.wrong_in_trial + t.wrong_after for t in totals],
+        "wrong_in_trial": [t.wrong_in_trial for t in totals],
+        "leaked_before_detection": [t.leaked_before_detection for t in totals],
+        "held": [t.held for t in totals],
+        "batches_to_full": [t.batches_to_full for t in totals],
+        "wrong_promoted": [t.in_use is not None and not is_good(t.in_use, fault) for t in traces],
+    }
+
+
+def _summarise_rows(details: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    out = []
+    for error in ROW_ERRORS:
+        for policy in POLICIES:
+            these = [d for d in details if (d["error"], d["policy"]) == (error, policy)]
+            wrong = [w for d in these for w in d["wrong"]]
+            trial = [w for d in these for w in d["wrong_in_trial"]]
+            full = [b for d in these for b in d["batches_to_full"] if b is not None]
+            n = len(wrong)
+            out.append(
+                {
+                    "error": error,
+                    "policy": policy,
+                    "runs": n,
+                    "mean_wrong": round(sum(wrong) / n, 1),
+                    "max_wrong": max(wrong),
+                    "trials_over_budget": round(sum(w > Params().b for w in trial) / n, 4),
+                    "wrong_promoted": round(sum(sum(d["wrong_promoted"]) for d in these) / n, 4),
+                    "median_batches_to_full": quantile(full, 0.5) if full else None,
+                    "rows_held": round(sum(sum(d["held"]) for d in these) / n),
+                    "leaked_before_detection": sum(
+                        x for d in these for x in d["leaked_before_detection"]
+                    ),
+                }
+            )
+    return out
+
+
+def row_benchmark(seeds: int, faults: Iterable[str] = VISIBLE) -> list[dict[str, Any]]:
+    """Every policy on generated rows, fault by fault."""
+    jobs = [(f, p, e, seeds) for e in ROW_ERRORS for f in faults for p in POLICIES]
+    return in_parallel(_row_runs, jobs)
+
+
+def current_commit() -> str | None:
+    try:
+        done = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True)
+    except OSError:
+        return None
+    return done.stdout.strip() or None
+
+
+def benchmark(incidents: int, rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """The count model on `incidents` incidents a cell, with the row-level runs beside it."""
+    p = Params()
+    jobs = [
+        (name, error, kinds, incidents, revert_at)
+        for name, kinds, revert_at in (
+            ("mixed", MIXED, None),
+            ("subtle", SUBTLE, None),
+            ("revert", MIXED, REVERT_AT),
+        )
+        for error in ERRORS
+    ]
+    parts: dict[str, list[dict[str, Any]]] = {"mixed": [], "subtle": [], "revert": []}
+    for job, part in zip(jobs, in_parallel(_sweep, jobs), strict=True):
+        parts[job[0]] += part
+
+    few = max(1, incidents // 5)
+    grid = [
+        dataclasses.replace(p, m=m, d=d, gamma=gamma, b_inner=inner)
+        for m, d, gamma, inner in itertools.product(
+            (15, 30, 60), (1, 3, 6), (0.25, 0.5, 1.0), (50, 75)
+        )
+    ]
+    thetas = (0.01, 0.02, 0.05, 0.1, 0.3)
+    results = in_parallel(_adversary, [(g, t, few) for g in grid for t in thetas])
+    settings = []
+    for g, group in zip(grid, itertools.batched(results, len(thetas)), strict=True):
+        worst = max(group, key=lambda r: r["trials_over_budget"])
+        names = ("m", "d", "gamma", "b_inner")
+        settings.append({name: getattr(g, name) for name in names} | worst)
+
+    return {
+        "command": f"uv run etl bench --incidents {incidents}",
+        "commit": current_commit(),
+        "params": dataclasses.asdict(p) | {"prior": list(p.prior)},
+        "revert_at": REVERT_AT,
+        **parts,
+        "adversary": in_parallel(_adversary, [(p, t, incidents) for t in ADVERSARY]),
+        "settings_grid": settings,
+        "rows": _summarise_rows(rows),
+    }

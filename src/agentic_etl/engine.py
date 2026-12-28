@@ -92,6 +92,8 @@ class Trace:
     known_wrong: set[Key] = field(default_factory=set)  # held, and the audit of the
     # current repair found them wrong
 
+    in_use: Plan | None = None  # the repair that went to every row
+
     def to_json(self) -> dict[str, Any]:
         return {
             "scenario": dataclasses.asdict(self.scenario),
@@ -165,13 +167,17 @@ class _Run:
         allowed = allowed_columns(plan)
         out, seen = [], set()
         for i, row in zip(positions, repaired, strict=True):
-            if row is None or CONTRACT.violations(row, allowed):
+            if row is None:
                 continue
             name = row["event_id"]
+            source = truth.get(name)
+            same = source is not None and same_row(row, source)
+            # source rows meet the contract, so a row equal to one can only have extra columns
+            if (not same or len(row) > len(CONTRACT.columns)) and CONTRACT.violations(row, allowed):
+                continue
             again = name in seen or name in self.ids
             seen.add(name)
-            wrong = again or name not in truth or not same_row(row, truth[name])
-            out.append(Repaired((k, i), row, wrong))
+            out.append(Repaired((k, i), row, again or not same))
         return out
 
     def put_out(self, rows: Iterable[Repaired]) -> int:
@@ -344,6 +350,7 @@ class _Run:
     def full(self, k: int) -> None:
         assert self.current is not None and self.detected_at is not None
         self.trace.totals.batches_to_full = k - self.detected_at
+        self.trace.in_use = self.current.plan
         waiting: dict[int, list[int]] = {}
         for batch, i in self.trace.quarantined - self.trace.known_wrong:
             waiting.setdefault(batch, []).append(i)

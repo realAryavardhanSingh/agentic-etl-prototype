@@ -5,6 +5,7 @@ import math
 from collections.abc import Collection
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from operator import itemgetter
 from random import Random
 
 type Row = dict[str, object]
@@ -87,7 +88,7 @@ class Contract:
             found = [f"{c}: unexpected column" for c in extra]
         for column in self.columns:
             value = row.get(column)
-            if is_missing(value):
+            if value is None or value == "":
                 found.append(f"{column}: missing")
             elif problem := self._problem(column, value):
                 found.append(f"{column}: {problem}")
@@ -103,7 +104,7 @@ class Contract:
                     return "not a finite number"
                 return None if 0 < value <= 1000 else "outside the range 0 to 1000"
             case "user_id":
-                if isinstance(value, bool) or not isinstance(value, int):
+                if type(value) is not int:
                     return "not a whole number"
                 return None if 1000 <= value <= 9999 else "outside the range 1000 to 9999"
             case "event_type":
@@ -122,6 +123,12 @@ class Contract:
 CONTRACT = Contract()
 
 
+_values = itemgetter(*COLUMNS)
+
+
 def same_row(row: Row, truth: Row) -> bool:
     """What an audit checks: does the row say what the source system says?"""
-    return all(row.get(c) == truth[c] for c in COLUMNS)
+    try:
+        return _values(row) == _values(truth)
+    except KeyError:
+        return False
