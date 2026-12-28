@@ -91,12 +91,19 @@ test("a second press replaces the first run", async ({ page }) => {
 
 test("a run that was waiting for the engine never replaces a newer one", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  let release;
-  const held = new Promise((resolve) => (release = resolve));
-  await page.route("**/engine/package.zip", async (route) => {
-    await held;
-    await route.continue();
-  });
+  // A stand-in for the engine: it gets ready when the test says so, and answers with this run
+  await page.addInitScript((trace) => {
+    window.Worker = class {
+      constructor() {
+        window.engineIsReady = () => this.onmessage({ data: { ready: true } });
+      }
+      postMessage({ id }) {
+        const lanes = trace.lanes.filter((l) => ["harm_budget", "copy_test"].includes(l.policy)).reverse();
+        this.onmessage({ data: { id, answer: JSON.stringify({ ...trace, lanes }) } });
+        window.engineAnswered = true;
+      }
+    };
+  }, read("site/traces/cents-dial.json"));
   await page.goto("/");
   const go = page.getByRole("button", { name: "Break the pipeline" });
   await page.getByLabel("undoes its change").check();
@@ -106,11 +113,11 @@ test("a run that was waiting for the engine never replaces a newer one", async (
   await page.getByLabel("What goes wrong").selectOption("amount_renamed");
   await go.click();
   await expect(page.locator("#source")).toContainText("a column gets a new name");
-  await expect(page.locator("#log-0")).toContainText("renames amount to total_amount");
-  release();
-  await live(page);
-  await page.waitForTimeout(3000); // long enough for the first request to come back
+  await page.evaluate(() => window.engineIsReady());
+  await page.waitForFunction(() => window.engineAnswered); // the first request is back
+  await page.waitForTimeout(200);
   await expect(page.locator("#source")).toContainText("a column gets a new name");
+  await expect(page.locator("#log-0")).toContainText("renames amount to total_amount");
   await expect(page.locator("#log-0")).not.toContainText("in cents");
 });
 

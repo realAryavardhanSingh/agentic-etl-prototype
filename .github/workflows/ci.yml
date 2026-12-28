@@ -53,5 +53,5 @@ jobs:
         if: always()
         with:
           name: site-pictures
-          path: test-results/pictures
+          path: test-results
           if-no-files-found: ignore
