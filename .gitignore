@@ -2,3 +2,11 @@ __pycache__/
 *.csv
 .DS_Store
 .env
+.venv/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+node_modules/
+dist/
+test-results/
+playwright-report/
