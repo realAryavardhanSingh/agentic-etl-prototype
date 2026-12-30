@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<title>What if the AI’s repair is wrong?</title>
-<meta name="description" content="A data pipeline that repairs itself, and a limit on how many wrong rows a repair may let through while it is being tested.">
+<title>Self-Healing Data Pipeline with an AI Repair Agent and Human Handoff</title>
+<meta name="description" content="A data pipeline that repairs itself with an AI agent, limits how many wrong rows a repair may let through while it is tested, and hands over to a person when it is stuck.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f3f7f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12232b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
-<link rel="preload" href="traces/cents-dial.json" as="fetch" crossorigin>
+<link rel="preload" href="traces/pesos_old_accounts-recorded.json" as="fetch" crossorigin>
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -19,11 +19,17 @@
 <main id="main">
 
 <header class="intro">
-  <h1>What if the AI’s repair is wrong?</h1>
-  <p class="lead">A shop’s data breaks overnight and an AI proposes a repair. Nobody knows yet if the
-  repair is right. So this pipeline gives it a <strong>harm budget</strong>: it lets a few
+  <h1>Self-Healing Data Pipeline with an AI Repair Agent and Human Handoff</h1>
+  <p class="lead">What if the AI’s repair is wrong? A shop’s data breaks overnight, an agent looks into it
+  and proposes a repair. The pipeline gives that repair a <strong>harm budget</strong>: it lets a few
   repaired rows through at a time, checks them, and aims to stop before {{budget}} wrong ones are out.</p>
 </header>
+
+<div class="stories" role="group" aria-label="Three stories to start with">
+  <button type="button" data-start="works" aria-pressed="true"><strong>The AI works it out</strong> <span>Some accounts suddenly pay in pesos.</span></button>
+  <button type="button" data-start="wrong" aria-pressed="false"><strong>The agent is wrong on purpose</strong> <span>Three bad repairs, one budget.</span></button>
+  <button type="button" data-start="call" aria-pressed="false"><strong>You’re on call</strong> <span>The AI gives up, and it’s your turn.</span></button>
+</div>
 
 <div class="stage">
 <section aria-labelledby="break-title" class="controls">
@@ -32,21 +38,34 @@
     <div class="field">
       <label for="fault">What goes wrong</label>
       <select id="fault">
-{{faults}}
+<optgroup label="Needs detective work">
+{{hard_faults}}
+</optgroup>
+<optgroup label="One look is enough">
+{{easy_faults}}
+</optgroup>
       </select>
       <p id="story" class="hint"></p>
     </div>
     <fieldset class="field">
       <legend>Who proposes the repair</legend>
-      <label class="choice"><input type="radio" name="agent" value="dial" checked> An agent that is wrong on purpose</label>
-      <label class="choice"><input type="radio" name="agent" value="recorded"> An AI, with its recorded answers</label>
-      <p class="hint">Shown as <span class="tag" id="agent-label">Simulated agent</span></p>
+      <label class="choice"><input type="radio" name="agent" value="dial"> An agent that is wrong on purpose</label>
+      <label class="choice"><input type="radio" name="agent" value="recorded" checked> An AI, with its recorded answers</label>
+      <p class="hint">Shown as <span class="tag" id="agent-label">Recorded AI answer</span></p>
     </fieldset>
-    <div class="field" id="dial-field">
+    <div class="field" id="memory-field" hidden>
+      <label for="memory">What it remembers</label>
+      <select id="memory">
+        <option value="none">Nothing</option>
+        <option value="same">The same fault, repaired before</option>
+        <option value="look_alike">A look-alike that needed another repair</option>
+      </select>
+    </div>
+    <div class="field" id="dial-field" hidden>
       <label for="dial">How often it is wrong: <output id="dial-value" for="dial">100%</output></label>
       <input type="range" id="dial" min="0" max="100" step="10" value="100">
-      <label class="choice"><input type="checkbox" id="revert"> The shop undoes its change during the test</label>
     </div>
+    <label class="choice"><input type="checkbox" id="revert"> The shop undoes its change during the test</label>
     <div class="actions">
       <button type="submit" class="primary" id="go">Break the pipeline</button>
       <button type="button" id="again">Again with other rows</button>
@@ -84,6 +103,16 @@
   averages over many runs are <a href="#bad-title">further down</a>.</p>
 </section>
 </div>
+
+<section aria-labelledby="turn-title" id="turn" class="turn" hidden>
+  <h2 id="turn-title" tabindex="-1">Your turn</h2>
+  <div id="turn-body"></div>
+</section>
+
+<section aria-labelledby="case-title" id="case" class="case" hidden>
+  <h2 id="case-title">How the agent worked it out</h2>
+  <div id="case-body"></div>
+</section>
 
 <section aria-labelledby="why-title">
   <h2 id="why-title">Why it did that</h2>
@@ -140,13 +169,18 @@
     <img src="loop.svg" width="380" height="430" alt="Rows arrive and pass the sensors. If something looks wrong, the stream stops and the agent proposes a repair. The gate lets a few repaired rows through to the readers and holds the rest. Checks on a sample of the rows tell the gate how far to open. Held rows go through the gate later.">
     <div class="measure">
       <p><strong>Sensors</strong> compare each batch with normal days. If something is off, the stream stops and
-      the agent gets the evidence. It can only answer with repairs from a short, fixed list, never with code.</p>
+      the agent gets the evidence. It asks a few questions about the held rows, then answers with a repair from a
+      short, fixed list, never with code.</p>
       <p><strong>Checks.</strong> In each batch, {{audits}} random rows are compared with the truth. The results
       arrive {{delay}} batches later. From them the controller works out the highest share of wrong rows that
       is still believable.</p>
       <p><strong>The gate</strong> opens only as far as that share allows. The controller plans with
       {{planned}} wrong rows and keeps {{reserve}} for bad luck. A repair is accepted once at most
-      {{good_enough}} of its rows can be wrong. After {{candidates}} failed repairs, a person takes over.</p>
+      {{good_enough}} of its rows can be wrong. After a failed repair the agent looks again at the rows that were checked.</p>
+      <p><strong>The person.</strong> After {{candidates}} failed repairs, or when the agent finds none, a person gets a
+      report and decides. Their repair is tested like any other, on a second budget of {{budget}}.</p>
+      <p><strong>Memory.</strong> A repair that passed its test is remembered. Next time it is a suspect to check,
+      not an answer.</p>
       <p><strong>The limit.</strong> At most {{promise}} in 100 tests may go over {{budget}} wrong rows. In the benchmark the
       worst case was {{worst_share}} of tests, and {{worst_share_settings}} over a grid of {{settings}} settings.</p>
       <h3>What the limit assumes</h3>

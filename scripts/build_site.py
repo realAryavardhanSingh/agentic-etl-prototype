@@ -10,11 +10,13 @@ import json
 import re
 import shutil
 import zipfile
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
 from agentic_etl.bench import VISIBLE
-from agentic_etl.faults import FAULTS
+from agentic_etl.hard_faults import HARD, every_fault
+from agentic_etl.look_alikes import remembered
 from agentic_etl.report import LABELS, losing_results, percent
 from agentic_etl.web_api import handle
 
@@ -55,17 +57,33 @@ def page_values(data: dict[str, Any]) -> dict[str, str]:
         "promise": f"{200 * p['alpha']:.0f}",
         "ring_delay": "3",
         "losing": losing,
-        "faults": "\n".join(
-            f'<option value="{name}" data-story="{html.escape(FAULTS[name].story)}">'
-            f"{html.escape(FAULTS[name].title)}</option>"
-            for name in sorted(VISIBLE, key=lambda name: name != "cents")
-        ),
+        "easy_faults": menu(sorted(VISIBLE, key=lambda name: name != "cents")),
+        "hard_faults": menu(HARD),
         "policies": "\n".join(
             f'<option value="{name}"{" selected" * (name == "copy_test")}>{label}</option>'
             for name, label in LABELS.items()
             if name != "harm_budget"
         ),
     }
+
+
+def menu(names: Iterable[str]) -> str:
+    lines = []
+    for name in names:
+        fault = every_fault(name)
+        memory = [kind for kind in ("same", "look_alike") if has_memory(name, kind)]
+        lines.append(
+            f'<option value="{name}" data-story="{html.escape(fault.story)}" '
+            f'data-memory="{" ".join(memory)}">{html.escape(fault.title)}</option>'
+        )
+    return "\n".join(lines)
+
+
+def has_memory(fault: str, kind: str) -> bool:
+    try:
+        return remembered(fault, kind) is not None
+    except ValueError:
+        return False
 
 
 def fill(page: str, values: dict[str, str]) -> str:

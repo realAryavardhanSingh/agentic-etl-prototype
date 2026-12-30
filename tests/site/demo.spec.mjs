@@ -22,6 +22,9 @@ const test = base.extend({
 const live = (page) => expect(page.locator("html")).toHaveAttribute("data-engine", "live", { timeout: 60_000 });
 const end = (page) => expect(page.locator("#verdict")).not.toBeEmpty({ timeout: 30_000 });
 const wrongRows = (page, lane) => page.locator(`#lane-${lane} dd`).first();
+const story = (page, name) => page.getByRole("button", { name }).click();
+const ON_PURPOSE = "The agent is wrong on purpose";
+const ON_CALL = "You’re on call";
 const noSidewaysScroll = async (page) =>
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 
@@ -32,15 +35,16 @@ test("the page works before the engine is ready", async ({ page }) => {
   await expect(page.getByLabel("What goes wrong")).toBeVisible();
   await expect(page.locator("#lane-0 .state")).toHaveText("Testing the repair");
   await expect(page.locator("#source")).toContainText("Recorded run");
+  await expect(page.locator("#case")).toContainText("1000 to 3999 at 17 to 19 times the usual");
   const before = await page.locator("#batch").inputValue();
   await expect(page.locator("#batch")).not.toHaveValue(before);
   await noSidewaysScroll(page);
 });
 
-test("the default run ends with a person, inside the budget, with the numbers of the trace", async ({ page }) => {
+test("the agent that is wrong on purpose ends with a person, inside the budget, with the numbers of the trace", async ({ page }) => {
   await page.goto("/");
   await live(page);
-  await page.getByRole("button", { name: "Break the pipeline" }).click();
+  await story(page, ON_PURPOSE);
   await expect(page.locator("#source")).toContainText("Live run in your browser");
   await end(page);
   const trace = read("site/traces/cents-dial.json");
@@ -61,6 +65,7 @@ test("every decision carries one of the four labels", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await live(page);
+  await page.getByLabel("What goes wrong").selectOption("cents");
   for (const [choice, label] of [["wrong on purpose", LABELS[2]], ["recorded answers", LABELS[0]]]) {
     await page.getByLabel(choice).check();
     await expect(page.locator("#agent-label")).toHaveText(label);
@@ -74,11 +79,109 @@ test("every decision carries one of the four labels", async ({ page }) => {
   }
 });
 
+test("the first story: the AI finds the accounts that pay in pesos", async ({ page }) => {
+  await page.goto("/");
+  await live(page);
+  await story(page, "The AI works it out");
+  await expect(page.locator("#case")).toContainText("The board fills when");
+  await end(page);
+  await expect(page.locator("#lane-0 .state")).toHaveText("All rows flow");
+  await expect(page.locator(".suspects .supported")).toContainText("foreign currency for a user group");
+  await expect(page.locator(".suspects .ruled_out")).toHaveCount(2);
+  await expect(page.locator(".tests > li")).toHaveCount(4);
+  await expect(page.locator("#case .tag")).toHaveText(LABELS[0]);
+  await expect(page.locator("#turn")).toBeHidden();
+  await expect(page.getByRole("button", { name: "The AI works it out" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByLabel("What goes wrong").selectOption("clock_phones");
+  await expect(page.locator("[data-start][aria-pressed=true]")).toHaveCount(0);
+});
+
+test("on call: the average is wrong, and holding the rows is right", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await live(page);
+  await story(page, ON_CALL);
+  const turn = page.locator("#turn");
+  await expect(turn).toContainText("amount is missing in 62% of rows");
+  await page.getByRole("button", { name: "Show the suggestion" }).click();
+  await expect(turn).toContainText("There is no suggestion");
+  await expect(page.getByRole("button", { name: "Approve the suggestion" })).toBeDisabled();
+  await page.getByRole("button", { name: "Change it" }).click();
+  await turn.getByLabel("What to do").selectOption("FillMissing");
+  await turn.getByLabel("With").fill("33");
+  await turn.getByLabel("Your reason").fill("<img src=x onerror=alert(1)><b>average</b>");
+  await page.getByRole("button", { name: "Test my repair" }).click();
+  await expect(turn).toContainText("Your repair failed its test.");
+  await expect(turn).toContainText("Your reason: <img src=x onerror=alert(1)><b>average</b>");
+  expect(await turn.locator("img, b").count()).toBe(0);
+  await expect(page.locator("#log-0 .decision .tag")).toHaveText("Decided by a person");
+  await page.getByRole("button", { name: "Choose again" }).click();
+  await page.getByRole("button", { name: "Reject, keep the rows held" }).click();
+  await expect(turn).toContainText("You kept every row held.");
+  await expect(wrongRows(page, 0)).toHaveText("0");
+  await noSidewaysScroll(page);
+});
+
+test("the person can approve the suggestion or write a better repair", async ({ page }) => {
+  await page.goto("/");
+  await live(page);
+  await story(page, ON_PURPOSE);
+  const turn = page.locator("#turn");
+  await expect(turn).toBeHidden();
+  await page.locator("#batch").fill("59");
+  await expect(turn.locator(".checked tbody tr")).toHaveCount(5);
+  await page.getByRole("button", { name: "Show the suggestion" }).click();
+  await expect(turn).toContainText("multiply amount by 0.01.");
+  await page.getByRole("button", { name: "Approve the suggestion" }).click();
+  await expect(page.locator("#lane-0 .blocks-title")).toContainText("Second budget of 100");
+  await expect(turn).toBeHidden(); // plays from the decision on
+  await expect(turn).toContainText("Your repair passed its test.", { timeout: 40_000 });
+  await page.getByRole("button", { name: "Choose again" }).click();
+  await page.getByRole("button", { name: "Change it" }).click();
+  await turn.getByLabel("By").fill("0.01");
+  await turn.getByLabel("Only some rows").check();
+  await turn.getByLabel("Only where").selectOption("device");
+  await turn.getByLabel("Value").selectOption("tablet");
+  await page.getByRole("button", { name: "Test my repair" }).click();
+  await expect(page.locator("#log-0")).toContainText("multiply amount by 0.01 where device is tablet");
+  await page.locator("#batch").fill(await page.locator("#batch").getAttribute("max"));
+  await expect(turn).toContainText("Your repair was refused before any test");
+});
+
+test("a memory is offered only where answers were recorded", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await live(page);
+  const memory = page.getByLabel("What it remembers");
+  await expect(memory.locator("option:not([hidden])")).toHaveText(["Nothing", "A look-alike that needed another repair"]);
+  await memory.selectOption("look_alike");
+  await page.getByRole("button", { name: "Break the pipeline" }).click();
+  await expect(page.locator("#source")).toContainText("It remembers one repair: multiply amount by 0.01.");
+  await expect(page.locator("#lane-0 .state")).toHaveText("All rows flow");
+  await page.getByLabel("What goes wrong").selectOption("real_sale");
+  await expect(memory).toBeHidden();
+  await page.getByRole("button", { name: "Break the pipeline" }).click();
+  await expect(page.locator("#case")).toContainText("the data is right");
+});
+
+test("the page says repairs in the same words as the program", async () => {
+  const { describe } = await import("../../site/js/words.js");
+  let seen = 0;
+  for (const fault of ["cents", "clock_phones", "text_then_quarter", "labels_swapped", "duplicates", "note_in_data"])
+    for (const lane of read(`site/traces/${fault}-dial.json`).lanes)
+      for (const { kind, text, data } of lane.entries)
+        if (kind === "proposal") {
+          expect(text.replace(/(\d)\.0\b/g, "$1")).toContain(`: ${describe(data.plan)}.`);
+          seen += 1;
+        }
+  expect(seen).toBeGreaterThan(50);
+});
+
 test("a second press replaces the first run", async ({ page }) => {
   await page.goto("/");
   await live(page);
   const go = page.getByRole("button", { name: "Break the pipeline" });
-  await go.click();
+  await story(page, ON_PURPOSE);
   await page.getByLabel("What goes wrong").selectOption("amount_renamed");
   await go.click();
   await expect(page.locator("#log-0")).toContainText("renames amount to total_amount");
@@ -106,6 +209,7 @@ test("a run that was waiting for the engine never replaces a newer one", async (
   }, read("site/traces/cents-dial.json"));
   await page.goto("/");
   const go = page.getByRole("button", { name: "Break the pipeline" });
+  await story(page, ON_PURPOSE);
   await page.getByLabel("undoes its change").check();
   await go.click();
   await expect(page.locator("#engine")).toContainText("needs the live engine");
@@ -141,6 +245,7 @@ test("the shop undoing its change breaks the budget, and the page says so", asyn
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await live(page);
+  await page.getByLabel("What goes wrong").selectOption("cents");
   await page.getByLabel("recorded answers").check();
   await page.getByLabel("undoes its change").check();
   await page.getByRole("button", { name: "Break the pipeline" }).click();
@@ -153,6 +258,8 @@ test("other rows and another policy", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await live(page);
+  await story(page, ON_PURPOSE);
+  await expect(page.locator("#source")).toContainText("wrong in 100%");
   await page.locator("#policy").selectOption("strict_test");
   await expect(page.locator("#verdict")).toContainText("One strict test on a copy");
   const first = await page.locator("#log-0").innerText();
@@ -167,12 +274,15 @@ test.describe("without the engine", () => {
     await page.goto("/");
     await expect(page.locator("#engine")).toContainText("The live engine couldn't load, so this is a recorded run.");
     await page.getByLabel("What goes wrong").selectOption("duplicates");
+    await page.getByLabel("wrong on purpose").check();
     await page.getByLabel("How often it is wrong").fill("50");
     await page.getByRole("button", { name: "Break the pipeline" }).click();
     await expect(page.locator("#log-0")).toContainText("sent a second time");
     await expect(page.locator("#source")).toContainText("Recorded run");
     await expect(page.locator("#engine")).toContainText("not your settings");
     await end(page);
+    await expect(page.locator("#turn")).toContainText("couldn't load, so you can read the report but not decide");
+    for (const name of ["Show the suggestion", "Change it", "Reject, keep the rows held"]) await expect(page.getByRole("button", { name })).toBeDisabled();
   });
 });
 
@@ -189,7 +299,9 @@ test("the keyboard is enough", async ({ page }) => {
   await tabTo("fault");
   await page.keyboard.press("ArrowDown");
   const fault = await page.locator("#fault").inputValue();
-  expect(fault).not.toBe("cents");
+  expect(fault).not.toBe("pesos_old_accounts");
+  await page.getByLabel("recorded answers").focus();
+  await page.keyboard.press("ArrowUp"); // the other radio button
   await tabTo("dial");
   await page.keyboard.press("ArrowLeft");
   await expect(page.locator("#dial-value")).toHaveText("90%");
@@ -241,12 +353,19 @@ for (const colorScheme of ["light", "dark"]) {
     await page.goto("/");
     await live(page);
     await expect(page.locator("#chart tbody td")).toHaveCount(36);
+    await story(page, ON_CALL);
+    await page.getByRole("button", { name: "Show the suggestion" }).click();
+    await page.getByRole("button", { name: "Change it" }).click();
+    await page.getByLabel("Only some rows").check();
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]);
-    const small = await page.locator("button, select, summary, input[type=range], .choice").evaluateAll((all) =>
+    const small = await page.locator("button, select, summary, input[type=range], input[type=text], input[type=number], .choice").evaluateAll((all) =>
       all.filter((e) => e.checkVisibility() && e.getBoundingClientRect().height < 43.9).map((e) => e.id || e.className));
     expect(small).toEqual([]);
     await noSidewaysScroll(page);
+    await page.setViewportSize({ width: 320, height: 700 });
+    await noSidewaysScroll(page);
+    await page.setViewportSize(info.project.use.viewport);
     await page.screenshot({ path: `test-results/pictures/${info.project.name}-${colorScheme}.png`, fullPage: true });
   });
 }

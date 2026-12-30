@@ -510,7 +510,8 @@ class _Run:
 
     def write_handoff(self, k: int) -> Handoff:
         t = self.trace
-        held, back = len(t.quarantined), len(t.recalled)
+        held = len(t.quarantined) + len(self.arrivals(k)[1])  # with those of this batch
+        back = len(t.recalled)
         checked = [r for f in self.failed for r in f.rows]
         suggestion = self.suggest(k, checked)
         since = self.detected_at if self.detected_at is not None else k
@@ -520,9 +521,12 @@ class _Run:
             "rows_taken_back": back,
             "rows_checked": len(checked),
         }
+        failed = (
+            f"{_many(len(self.tried), 'repair')} failed" if self.tried else "No repair was tried"
+        )
         return Handoff(
             f"The sensors stopped the stream in batch {since}. "
-            f"{_many(len(self.tried), 'repair')} failed, and {held + back:,} rows are waiting.",
+            f"{failed}, and {held + back:,} rows are waiting.",
             impact,
             tuple(f.message for f in self.findings),
             tuple(self.tried),

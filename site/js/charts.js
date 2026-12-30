@@ -17,15 +17,16 @@ function shape(name, attributes = {}) {
 }
 
 // The gate: rows held back stand above the line, rows let through hang below it.
-export function stream(steps, most) {
+export function stream(steps, most, batches) {
   const [top, line, width] = [500, 16, 10];
   const height = top + line + most;
-  const svg = shape("svg", { viewBox: `0 0 600 ${height}`, preserveAspectRatio: "none", class: "stream", "aria-hidden": "true" });
+  const long = batches * width;
+  const svg = shape("svg", { viewBox: `0 0 ${long} ${height}`, preserveAspectRatio: "none", class: "stream", "aria-hidden": "true" });
   svg.style.height = `${Math.round(height / 8)}px`;
   const paths = {};
   for (const name of ["held", "released", "replayed"]) svg.append((paths[name] = shape("path", { class: name })));
-  svg.append(shape("rect", { x: 0, y: top, width: 600, height: line, class: "gate" }));
-  const now = shape("rect", { y: 0, width: 1.5, height, class: "now" });
+  svg.append(shape("rect", { x: 0, y: top, width: long, height: line, class: "gate" }));
+  const now = shape("rect", { y: 0, width: long / 400, height, class: "now" });
   svg.append(now);
   const bar = (k, y, h) => (h > 0 ? `M${k * width + 1} ${y}h${width - 2}v${h}h${2 - width}z` : "");
   return {
