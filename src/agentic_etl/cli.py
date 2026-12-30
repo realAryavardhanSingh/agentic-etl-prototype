@@ -10,6 +10,7 @@ from typing import Any
 from agentic_etl import bench, bench_agents, scorecard
 from agentic_etl.engine import Scenario, run
 from agentic_etl.faults import FAULTS
+from agentic_etl.hard_faults import HARD
 from agentic_etl.params import Params
 from agentic_etl.policies import POLICIES
 from agentic_etl.recordings import FOLDER, RUNS, SEED, save_answer, save_step, sha256, to_text
@@ -23,6 +24,7 @@ from agentic_etl.report_agents import (
 from agentic_etl.web_api import handle
 
 ROOT = Path.cwd()
+ON_THE_PAGE = (*bench.VISIBLE, *HARD)  # faults of the website
 
 
 def write_json(path: Path, data: Any) -> None:
@@ -104,11 +106,11 @@ def fill(page: Path, parts: dict[str, str]) -> None:
 def trace_command(args: argparse.Namespace) -> None:
     """The recorded runs of the website, which play while the live engine loads."""
     args.out.mkdir(parents=True, exist_ok=True)
-    for fault in bench.VISIBLE:
+    for fault in ON_THE_PAGE:
         for name, request in trace_requests(fault).items():
             path = args.out / f"{name}.json"
             path.write_text(handle(json.dumps(request)) + "\n", encoding="utf-8")
-    print(f"wrote {2 * len(bench.VISIBLE)} runs to {args.out}")
+    print(f"wrote {2 * len(ON_THE_PAGE)} runs to {args.out}")
 
 
 def trace_requests(fault: str) -> dict[str, dict[str, Any]]:

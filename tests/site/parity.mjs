@@ -10,6 +10,12 @@ const requests = [
   { op: "run", fault: "duplicates", error: 0.5, policies: ["harm_budget", "fixed_canary"], seed: "b" },
   { op: "run", fault: "labels_swapped", proposer: "recorded", policies: ["harm_budget", "strict_test"] },
   { op: "run", fault: "cents", error: 0, revert_at: 20, policies: ["harm_budget", "shadow_only"], seed: "c" },
+  { op: "run", fault: "quarter_desktop_views", proposer: "recorded", policies: ["harm_budget"] },
+  { op: "run", fault: "clock_phones", proposer: "recorded", policies: ["harm_budget"], memory: "look_alike" },
+  {
+    op: "run", fault: "cents", error: 1, policies: ["harm_budget"], seed: "demo",
+    decision: { kind: "change", reason: "They told me.", plan: [{ action: "FillMissing", col: "amount", value: 30 }] },
+  },
   { op: "ring", gain: 0.5, d: 3 },
 ];
 

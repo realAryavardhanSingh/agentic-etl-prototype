@@ -2,7 +2,7 @@
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
-from functools import lru_cache, partial
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +21,7 @@ from agentic_etl.investigation import (
     supported,
     without_failed,
 )
+from agentic_etl.look_alikes import LATER, PAIRS, memory_of
 from agentic_etl.memory import CaseFile
 from agentic_etl.params import Params
 from agentic_etl.proposers import RULES, Proposal, RuleProposer, bundle
@@ -34,12 +35,6 @@ RECOVERED = 0.95  # of the rows that the right repair brings back
 
 RUNS = 3
 RECORDED_HELD_OUT = range(8)
-LATER = f"{SEED}/later"  # seed of an incident that comes after a remembered one
-PAIRS = (  # an incident, and one that sets off the same sensors for another reason
-    ("clock_shift", "clock_phones"),
-    ("cents", "pesos_old_accounts"),
-    ("amount_text", "text_then_quarter"),
-)
 
 
 @dataclass(frozen=True)
@@ -69,13 +64,6 @@ class Recording:
             learn=True,
             cases=cases,
         )
-
-
-@lru_cache(8)
-def memory_of(fault: str) -> CaseFile:
-    """What the pipeline remembers after the recorded agent has repaired this fault."""
-    trace = run(Scenario(fault, "harm_budget", "recorded", 0.0, SEED), Params())
-    return trace.cases
 
 
 def recordings() -> list[Recording]:

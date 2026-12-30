@@ -4,15 +4,20 @@ import dataclasses
 import json
 from typing import Any
 
-from agentic_etl.engine import Scenario, Trace, run
-from agentic_etl.events import is_number
-from agentic_etl.faults import FAULTS
+from agentic_etl.engine import Scenario, Trace, arriving, run
+from agentic_etl.events import CONTRACT, is_number
+from agentic_etl.handoff import Decision
+from agentic_etl.hard_faults import every_fault, known_fault
+from agentic_etl.look_alikes import LATER, memory_of, remembered
+from agentic_etl.memory import CaseFile
 from agentic_etl.params import Params
 from agentic_etl.policies import POLICIES
 from agentic_etl.recordings import SEED
+from agentic_etl.repairs import describe, plan_from_json
 from agentic_etl.replay import gain_limit, ring
 
 RING_STEPS = 60
+LONGEST_REASON = 200
 
 
 def handle(request: str) -> str:
@@ -47,18 +52,54 @@ def _run(asked: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("seed is too long")
     error = 0.0 if proposer != "dial" else float(_get(asked, "error", float))
     revert_at = _get(asked, "revert_at", int)
+    before = remembered(fault, _get(asked, "memory", str, "none"))
+    if before and proposer != "recorded":
+        raise ValueError("only the recorded agent has a memory here")
+    seed, cases = (LATER, memory_of(before)) if before else (seed, CaseFile())
+    decision = _decision(asked.get("decision"), fault, seed)
     scenarios = [
-        Scenario(fault, name, proposer, error, seed, revert_at=revert_at) for name in policies
+        Scenario(
+            fault,
+            name,
+            proposer,
+            error,
+            seed,
+            revert_at=revert_at,
+            cases=cases,
+            # the others stand for ways of working that have neither
+            learn=name == "harm_budget",
+            decision=decision if name == "harm_budget" else None,
+        )
+        for name in policies
     ]
+    broken = every_fault(fault)
     return {
-        "fault": {"name": fault, "title": FAULTS[fault].title, "story": FAULTS[fault].story},
+        "fault": {"name": fault, "title": broken.title, "story": broken.story},
         "proposer": proposer,
         "error_rate": error,
         "revert_at": revert_at,
+        "remembers": [describe(case.plan) for case in cases.cases],
         "budget": Params().b,
         "planned": Params().b_inner,
         "lanes": [lane(run(s, Params())) for s in scenarios],
     }
+
+
+def _decision(given: Any, fault: str, seed: str) -> Decision | None:
+    """What a person has decided. It is typed in by a visitor, so nothing in it is trusted."""
+    if given is None:
+        return None
+    if not known_fault(fault):
+        raise ValueError(f"unknown fault {fault!r}")
+    kind, reason = _get(given, "kind", str), _get(given, "reason", str, "")
+    if len(reason) > LONGEST_REASON:
+        raise ValueError(f"the reason takes at most {LONGEST_REASON} characters")
+    plan = given.get("plan")
+    if plan is None:
+        return Decision(kind, None, reason)
+    rows = arriving(fault, seed, Scenario.start, Params().n)[1]
+    columns = {*CONTRACT.columns, *(name for row in rows for name in row)}
+    return Decision(kind, plan_from_json(plan, columns), reason)
 
 
 def lane(trace: Trace) -> dict[str, Any]:
@@ -75,6 +116,9 @@ def lane(trace: Trace) -> dict[str, Any]:
         ],
         "totals": dataclasses.asdict(trace.totals) | {"rows_in": trace.rows_in},
         "log_intact": trace.ledger.verify(),
+        "investigations": [found.to_json() for found in trace.investigations],
+        "handoff": trace.handoff.to_json() if trace.handoff else None,
+        "budgets": len(trace.wrong_in_budget),
     }
 
 

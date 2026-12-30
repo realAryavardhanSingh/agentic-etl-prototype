@@ -101,8 +101,9 @@ class Investigation:
             "why": v.why,
             "proposals": [
                 {"plan": plan_to_json(p.plan), "reason": p.reason, "cites": list(cites)}
-                for p, cites in zip(v.proposals, v.cites, strict=True)
+                for p, cites in zip(v.proposals, v.cites, strict=False)
             ],
+            "cites": sorted({name for cites in v.cites for name in cites}),
             "tested": self.tested,
         }
 
