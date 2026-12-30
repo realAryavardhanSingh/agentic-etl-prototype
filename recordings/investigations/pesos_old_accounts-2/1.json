@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "a381f048989c8762c24e1caad8463c8718494bbf4bfa2b29307c021da870926f",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"suspects\": [{\"name\": \"currency factor for low user_ids\", \"claim\": \"Amounts of a group of users, possibly user_id below 4000, arrive multiplied by exactly 17.25, for example in another currency; all four out-of-range sample rows divide by 17.25 to whole cents and have user_id below 4000.\", \"state\": \"open\", \"because\": []}, {\"name\": \"factor applied to another group\", \"claim\": \"The 17.25 factor hits a group set by something other than user_id, such as device or event_type, or a mix of rows with no visible marker.\", \"state\": \"open\", \"because\": []}, {\"name\": \"real change in prices\", \"claim\": \"The amounts are really higher for some rows and the data is right as it is.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"user_id\", \"where\": null}, {\"probe\": \"read_notes\"}, {\"probe\": \"sample\", \"where\": {\"col\": \"user_id\", \"op\": \"<\", \"value\": 4000}, \"count\": 5}, {\"probe\": \"try_repair\", \"plan\": [{\"action\": \"ScaleColumn\", \"col\": \"amount\", \"factor\": 0.057971014492753624, \"where\": {\"col\": \"user_id\", \"op\": \"<\", \"value\": 4000}}]}]}"
+}

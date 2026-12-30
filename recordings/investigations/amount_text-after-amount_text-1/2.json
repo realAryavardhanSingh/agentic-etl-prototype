@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "50761ff5da337e538338e5356cdb5388cc19834e88012d66e5e699babe52c9a0",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"currency text format\", \"claim\": \"The producer now sends amount as text with a dollar sign, and the values themselves are still correct dollars.\", \"state\": \"supported\", \"because\": [\"p1\", \"p3\", \"p4\"]}, {\"name\": \"format change plus wrong values in a group\", \"claim\": \"Besides the dollar sign, some group of rows also has amounts in another unit or scale, hidden while amount is text.\", \"state\": \"ruled_out\", \"because\": [\"p1\"]}, {\"name\": \"mixed text formats\", \"claim\": \"Some amounts carry another currency or layout that stripping the dollar sign would misread or not read.\", \"state\": \"ruled_out\", \"because\": [\"p1\", \"p3\"]}], \"verdict\": \"repair\", \"why\": \"Every amount arrives as text like $27.43. Reading it as a number with the cents kept makes 100% of the held rows usable and leaves no group looking unusual, and the same repair was confirmed in a past incident with the same signature.\", \"proposals\": [{\"plan\": [{\"action\": \"CastColumn\", \"col\": \"amount\", \"how\": \"strip_currency\"}], \"reason\": \"Removes the dollar sign and keeps the exact dollars and cents, with no estimated number involved.\", \"cites\": [\"p1\", \"p3\", \"p4\"]}]}"
+}

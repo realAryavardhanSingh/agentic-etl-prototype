@@ -1,0 +1,19 @@
+{
+ "bundle_sha256": "74bb6f0812257da8787bcb7bb3fefd3ea1d1974e93fdec2ea3312687795c672d",
+ "prompt_sha256": "965cfc32251fb390226afe61a559e6902b71fe347e40a035bf7e4101261a52ef",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 3,
+ "raw_text": "{\"proposals\": [{\"plan\": [{\"action\": \"AddColumn\", \"col\": \"marketing_campaign\"}], \"reason\": \"The only sensor finding is a new marketing_campaign column, filled in every row. The other columns in the sample rows meet the contract, so accept the column and change no values. Tablet median amount is higher than in healthy rows (42.69 vs 32.36), but tablets are a small share of rows, no sensor flagged it and nothing shows those values are wrong. It is worth watching rather than altering or holding rows.\"}]}",
+ "plans": [
+  {
+   "plan": [
+    {
+     "action": "AddColumn",
+     "col": "marketing_campaign"
+    }
+   ],
+   "reason": "The only sensor finding is a new marketing_campaign column, filled in every row. The other columns in the sample rows meet the contract, so accept the column and change no values. Tablet median amount is higher than in healthy rows (42.69 vs 32.36), but tablets are a small share of rows, no sensor flagged it and nothing shows those values are wrong. It is worth watching rather than altering or holding rows."
+  }
+ ]
+}

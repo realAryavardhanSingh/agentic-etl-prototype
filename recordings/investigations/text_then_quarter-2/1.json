@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "0af4e35089688915760e32752d0b4e240a62fc40f58f5d66cebbacb911028678",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"suspects\": [{\"name\": \"currency text only\", \"claim\": \"The producer now writes amount as text with a dollar sign and four decimals, and the values themselves are still right.\", \"state\": \"open\", \"because\": []}, {\"name\": \"format plus value change\", \"claim\": \"Besides the dollar sign, the amounts were also multiplied by some factor (for example a discount, tax or currency rate), since the sampled values look a bit low and have unusual four-decimal endings.\", \"state\": \"open\", \"because\": []}, {\"name\": \"value change in one group\", \"claim\": \"Besides the dollar sign, only some rows (one device, event type or user band) have wrong amounts, which the text format hides from the sensors.\", \"state\": \"open\", \"because\": []}, {\"name\": \"real price change\", \"claim\": \"Prices really changed, for example through a sale, so after the text is read as a number the lower amounts are right as they are.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"try_repair\", \"plan\": [{\"action\": \"CastColumn\", \"col\": \"amount\", \"how\": \"strip_currency\"}]}, {\"probe\": \"read_notes\"}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"device\", \"where\": null}, {\"probe\": \"recall\"}]}"
+}

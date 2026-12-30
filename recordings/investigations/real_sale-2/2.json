@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "e67f5dc30098b71b596abb28677870ebf9ee8fdb771dec50fadf8d3ea77e73cb",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"suspects\": [{\"name\": \"real sale or promotion\", \"claim\": \"A real 40% price cut that started on 2026-01-05 lowered amounts and drew more purchases, so the rows are unusual but right.\", \"state\": \"supported\", \"because\": [\"p1\", \"p2\", \"p3\"]}, {\"name\": \"amount unit or currency change\", \"claim\": \"The producer now sends amounts in another unit or multiplied by a factor near 0.6.\", \"state\": \"ruled_out\", \"because\": [\"p1\", \"p2\", \"p3\"]}, {\"name\": \"event labels changed\", \"claim\": \"Some views are now wrongly labelled as purchase, separately from the amount change.\", \"state\": \"open\", \"because\": []}, {\"name\": \"traffic mix changed\", \"claim\": \"A group of users or extra traffic with low amounts and many purchases joined the stream.\", \"state\": \"ruled_out\", \"because\": [\"p2\"]}], \"verdict\": \"data_is_right\", \"why\": \"Amounts fell to about 0.6 of their usual level across all event types and user bands, which matches the 40% off everything sale that the change log dates to the same day as the held rows. A sale also explains the higher purchase share, which a unit error would not, so the rows should be released unchanged; mislabelled purchases were not tested directly, but nothing points to them.\", \"cites\": [\"p1\", \"p2\", \"p3\"]}"
+}

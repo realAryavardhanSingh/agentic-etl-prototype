@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "23a889a94c5187aab5329c978868178200ad26cd0e2039065ebdffecf22f76ac",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"suspects\": [{\"name\": \"real sale or promotion\", \"claim\": \"A real price cut of about 40% lowered amounts and drew more purchases, so the rows are unusual but right.\", \"state\": \"open\", \"because\": []}, {\"name\": \"amount unit or currency change\", \"claim\": \"The producer now sends amounts in another unit or multiplied by a factor near 0.6, for all rows or for one group.\", \"state\": \"open\", \"because\": []}, {\"name\": \"event labels changed\", \"claim\": \"Some views are now wrongly labelled as purchase, which raises the purchase share separately from the amount change.\", \"state\": \"open\", \"because\": []}, {\"name\": \"traffic mix changed\", \"claim\": \"A group of users or extra traffic with low amounts and many purchases joined the stream and moves the averages.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"event_type\", \"where\": null}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"user_id\", \"where\": null}, {\"probe\": \"read_notes\"}, {\"probe\": \"recall\"}]}"
+}

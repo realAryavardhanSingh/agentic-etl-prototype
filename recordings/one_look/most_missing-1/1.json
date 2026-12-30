@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "963ccd6e61c9f0033c6d42e8fef0085af84d576891326d30f99deb47f2d12e62",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"export library drops amounts\", \"claim\": \"The new export library introduced on 2026-01-05 loses the amount in about 62% of rows; the timing fits, but no test confirms it.\", \"state\": \"open\", \"because\": [\"p1\"]}, {\"name\": \"amount lost for one group of rows\", \"claim\": \"The missing amounts are concentrated in a group of rows, such as an app version, a time window or a value range, that the overall numbers do not show.\", \"state\": \"open\", \"because\": []}, {\"name\": \"amount sent under another name or format\", \"claim\": \"Some rows carry the amount in another field or in a form that is read as empty, so the true value may still exist upstream.\", \"state\": \"open\", \"because\": []}], \"verdict\": \"hand_over\", \"why\": \"Amount is missing in 62% of rows and nothing in the held data shows the true values, so filling them in would mean making them up. The change log only hints at the new export library, so a person should check that export with the data team and have the affected rows sent again from the source while they wait.\", \"cites\": [\"p1\"]}"
+}

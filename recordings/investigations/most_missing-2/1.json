@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "5b7a0acff7879dfdfbe16b3153cb1d09340796eacffb497fb5a10a2ace0f65b4",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"suspects\": [{\"name\": \"amount moved to another field\", \"claim\": \"Part of the producers now send the amount under a new column name, so the contract column is empty while the true value still arrives.\", \"state\": \"open\", \"because\": []}, {\"name\": \"amount lost at source\", \"claim\": \"The producer drops the amount for many rows and the true value does not arrive anywhere in the row.\", \"state\": \"open\", \"because\": []}, {\"name\": \"loss limited to a group\", \"claim\": \"The missing amounts are concentrated in one device, event type or user group, for example after a partial client rollout.\", \"state\": \"open\", \"because\": []}, {\"name\": \"intended change\", \"claim\": \"The producer deliberately stopped sending an amount for some events, so the empty values are right as they are.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"sample\", \"where\": {\"col\": \"amount\", \"op\": \"missing\", \"value\": null}, \"count\": 5}, {\"probe\": \"read_notes\"}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"device\", \"where\": null}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"event_type\", \"where\": null}]}"
+}

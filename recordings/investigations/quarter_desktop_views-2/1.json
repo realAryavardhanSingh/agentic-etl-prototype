@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "3d49305dfcd567af73f7fb4b8e4cf787fad7a846ed68343f953084dc64932a5a",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"suspects\": [{\"name\": \"desktop amounts scaled down\", \"claim\": \"The producer multiplies every desktop amount by a fixed factor, possibly 0.25 because the sampled desktop amounts times 4 give whole cents.\", \"state\": \"open\", \"because\": []}, {\"name\": \"only part of desktop scaled\", \"claim\": \"Only some desktop rows, such as one user_id band or one event type, are scaled down, so the desktop median mixes right and wrong amounts.\", \"state\": \"open\", \"because\": []}, {\"name\": \"real desktop price change\", \"claim\": \"A real discount or promotion on desktop lowered the amounts, and the data is right as it is.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"user_id\", \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"desktop\"}}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"event_type\", \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"desktop\"}}, {\"probe\": \"sample\", \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"desktop\"}, \"count\": 5}, {\"probe\": \"read_notes\"}]}"
+}

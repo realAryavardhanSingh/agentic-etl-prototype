@@ -1,0 +1,19 @@
+{
+ "bundle_sha256": "aed5556948f7596ffc049b26375af33435379e86ee21f7f48f8adaea15286f4f",
+ "prompt_sha256": "965cfc32251fb390226afe61a559e6902b71fe347e40a035bf7e4101261a52ef",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 3,
+ "raw_text": "{\"proposals\": [{\"plan\": [{\"action\": \"Dedup\", \"key\": \"event_id\"}], \"reason\": \"The only sensor finding is that about 4% of rows repeat an event_id, which should be unique and never repeated in healthy data. This looks like the upstream program resending events, so keeping one row per event_id repairs it. All columns are filled, and the sample rows match the contract. The higher tablet median amount and the shifts in device and purchase shares are not enough to show that any value was changed, so no values are altered. It is worth checking that the repeated rows are identical copies and not different events sharing an id.\"}]}",
+ "plans": [
+  {
+   "plan": [
+    {
+     "action": "Dedup",
+     "key": "event_id"
+    }
+   ],
+   "reason": "The only sensor finding is that about 4% of rows repeat an event_id, which should be unique and never repeated in healthy data. This looks like the upstream program resending events, so keeping one row per event_id repairs it. All columns are filled, and the sample rows match the contract. The higher tablet median amount and the shifts in device and purchase shares are not enough to show that any value was changed, so no values are altered. It is worth checking that the repeated rows are identical copies and not different events sharing an id."
+  }
+ ]
+}

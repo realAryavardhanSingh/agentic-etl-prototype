@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "8cdb240c00328db6401c3d3a3c82566394b8023398cd526fa7edc8af1bdb6d07",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"suspects\": [{\"name\": \"mobile clock 5 hours ahead\", \"claim\": \"Mobile rows carry event times 5 hours too late, probably since version 8 of the app, while desktop and tablet rows are right.\", \"state\": \"supported\", \"because\": [\"p1\"]}, {\"name\": \"all rows 3 hours ahead\", \"claim\": \"Every event time is 3 hours ahead, as the sensor average and the warehouse note suggest.\", \"state\": \"ruled_out\", \"because\": []}, {\"name\": \"late or replayed desktop and tablet rows\", \"claim\": \"Mobile times are right and the desktop and tablet rows are old.\", \"state\": \"ruled_out\", \"because\": []}], \"verdict\": \"repair\", \"why\": \"In the sample rows every mobile event is at 14:04 and every desktop or tablet event is at 09:04, and a 5 hour shift on the 60.6% mobile share gives a mean change of about -10908 seconds, which matches the observed -10907. The 3.0 hours from the sensor is only the average over shifted and unshifted rows, and the warehouse note is about another system and an earlier date.\", \"proposals\": [{\"plan\": [{\"action\": \"ShiftTime\", \"col\": \"event_timestamp\", \"hours\": -5, \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"mobile\"}}], \"reason\": \"Moving only the mobile rows back by exactly 5 hours lines them up with the other devices and restores the healthy delay of about 30 seconds, and the change log shows a mobile app release on the same day.\", \"cites\": [\"p1\"]}]}"
+}

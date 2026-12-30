@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "91eeb4e55a10d31c1afde84fc45e604ce704ceac3e8a405cfeba2e5ca8708d07",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"currency text only\", \"claim\": \"The producer now sends amount as text with a dollar sign and four decimals, and the values themselves are right.\", \"state\": \"open\", \"because\": []}, {\"name\": \"text plus rescaled amount\", \"claim\": \"Amount became currency text and was also multiplied by a factor, perhaps 0.25, since the sample amounts are low and are all whole cents after multiplying by 4.\", \"state\": \"open\", \"because\": []}, {\"name\": \"only some groups rescaled\", \"claim\": \"Amount became currency text everywhere, but the values are also wrong for only some devices, event types or users.\", \"state\": \"open\", \"because\": []}, {\"name\": \"real price change\", \"claim\": \"The format changed and real amounts also dropped, for example because of a discount, so the lower values are right.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"try_repair\", \"plan\": [{\"action\": \"CastColumn\", \"col\": \"amount\", \"how\": \"strip_currency\"}]}, {\"probe\": \"try_repair\", \"plan\": [{\"action\": \"CastColumn\", \"col\": \"amount\", \"how\": \"strip_currency\"}, {\"action\": \"ScaleColumn\", \"col\": \"amount\", \"factor\": 4, \"where\": null}]}, {\"probe\": \"read_notes\"}, {\"probe\": \"sample\", \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"tablet\"}, \"count\": 5}]}"
+}

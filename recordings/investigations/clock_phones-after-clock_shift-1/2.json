@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "b48e0d15eaf225351ab004b6f321a4e8c486589c5fb0eb1703a68e3805addd00",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"mobile clock 5 hours ahead\", \"claim\": \"All mobile rows carry an event_timestamp exactly 5 hours too late, while desktop and tablet are right.\", \"state\": \"supported\", \"because\": [\"p1\", \"p2\", \"p3\"]}, {\"name\": \"shift follows another group\", \"claim\": \"The shift hits only part of the mobile rows, or follows event type or user band rather than device.\", \"state\": \"ruled_out\", \"because\": [\"p1\", \"p2\", \"p3\"]}, {\"name\": \"all rows shifted\", \"claim\": \"Every row is shifted by about 2.9 hours, whatever its device.\", \"state\": \"ruled_out\", \"because\": [\"p1\"]}], \"verdict\": \"repair\", \"why\": \"Mobile rows arrive 5.0 hours before they happen in every user band, while desktop and tablet rows have their usual delay, so the mobile timestamps are 5 hours ahead. Events cannot arrive before they happen, so the data is not right as it is; the cause in the mobile client is not confirmed, as the change log only says that version 8 of the app was released that day.\", \"proposals\": [{\"plan\": [{\"action\": \"ShiftTime\", \"col\": \"event_timestamp\", \"hours\": -5, \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"mobile\"}}], \"reason\": \"Taking exactly 5 hours off the mobile rows brings back the usual delay from event to arrival and leaves the correct desktop and tablet rows alone; the trial on a copy was clean with all rows usable.\", \"cites\": [\"p1\", \"p2\", \"p3\"]}]}"
+}

@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "737762b818e175f82ef3a6938de881b92ee06ac64f5a209facb2c273b78b9570",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"desktop amounts divided by 1000\", \"claim\": \"The producer now sends amount for all desktop rows in thousands of dollars, so each value is exactly 1000 times too small.\", \"state\": \"open\", \"because\": []}, {\"name\": \"only part of desktop is affected\", \"claim\": \"Only some desktop rows, for example one user band or one app version, are 1000 times too small, and the others are right as they arrived.\", \"state\": \"open\", \"because\": []}, {\"name\": \"real change in desktop prices\", \"claim\": \"Desktop amounts really became tiny, for example through micro-pricing, and the data is right as it is.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"read_notes\"}, {\"probe\": \"try_repair\", \"plan\": [{\"action\": \"ScaleColumn\", \"col\": \"amount\", \"factor\": 1000, \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"desktop\"}}]}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"user_id\", \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"desktop\"}}, {\"probe\": \"sample\", \"where\": {\"all\": [{\"col\": \"device\", \"op\": \"==\", \"value\": \"desktop\"}, {\"col\": \"amount\", \"op\": \">\", \"value\": 1}]}, \"count\": 5}]}"
+}

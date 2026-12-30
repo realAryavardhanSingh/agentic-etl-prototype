@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "645e7514e30fb485b5cd479abe3f47285fbbe2823bd316ff03e0f248b0ae9d93",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"foreign currency for a user group\", \"claim\": \"Amounts for users with user_id below 4000 arrive in Mexican pesos at 17.25 to the dollar.\", \"state\": \"supported\", \"because\": [\"p1\", \"p2\", \"p3\", \"p4\"]}, {\"name\": \"scaling in another group\", \"claim\": \"The same factor of 17.25 applies to a group set by device, event type or a mix of these, not by user_id.\", \"state\": \"ruled_out\", \"because\": [\"p1\", \"p3\", \"p4\"]}, {\"name\": \"real change in spending\", \"claim\": \"Amounts really rose and the data is right as it is.\", \"state\": \"ruled_out\", \"because\": [\"p1\", \"p2\", \"p3\"]}], \"verdict\": \"repair\", \"why\": \"Amounts are about 17 times too high in every user_id band below 4000 and normal in every band from 4000 up. The sampled amounts below 4000 are exact cent values times 17.25, which matches the billing note about pesos at 17.25 to the dollar.\", \"proposals\": [{\"plan\": [{\"action\": \"ScaleColumn\", \"col\": \"amount\", \"factor\": 0.057971014492753624, \"where\": {\"col\": \"user_id\", \"op\": \"<\", \"value\": 4000}}], \"reason\": \"Dividing by the exact rate of 17.25 turns pesos back into dollars for the accounts below 4000 only, and the trial on a copy left all rows usable and nothing unusual.\", \"cites\": [\"p1\", \"p2\", \"p3\", \"p4\"]}]}"
+}

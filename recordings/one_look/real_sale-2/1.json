@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "ae6d84f57b187e8ae1d250f6d0c30a5515569cf477e860fd7c0ac340e7881fb3",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"suspects\": [{\"name\": \"winter sale\", \"claim\": \"A real 40% off sale that started on 2026-01-05 lowered amounts and raised the share of purchases.\", \"state\": \"supported\", \"because\": [\"p1\"]}, {\"name\": \"amount scaling fault\", \"claim\": \"A producer bug multiplies amounts by about 0.6, unrelated to any real price change.\", \"state\": \"open\", \"because\": []}, {\"name\": \"event_type mislabelled\", \"claim\": \"Some views are wrongly labelled as purchases.\", \"state\": \"open\", \"because\": []}], \"verdict\": \"data_is_right\", \"why\": \"The change log says a 40% off sale starts on 2026-01-05, the day of the held rows; 33.12 x 0.6 = 19.87 is very close to the observed typical amount of 19.92, and a sale also explains purchases rising from 5% to 14%. The rows shown fit the contract, and columns are filled, event ids are unique and arrival delay is normal, so release the rows unchanged; the note was not checked against the source system, and the higher tablet median (25.61) was not tested, though tablets are only 7.6% of rows.\", \"cites\": [\"p1\"]}"
+}

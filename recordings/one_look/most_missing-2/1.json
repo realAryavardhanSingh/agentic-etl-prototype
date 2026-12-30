@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "963ccd6e61c9f0033c6d42e8fef0085af84d576891326d30f99deb47f2d12e62",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"suspects\": [{\"name\": \"export library drops amounts\", \"claim\": \"The new library in the export service, in use since 2026-01-05, loses the amount in about 62% of rows before they reach the pipeline.\", \"state\": \"open\", \"because\": [\"p1\"]}, {\"name\": \"amount moved or written differently\", \"claim\": \"The missing amounts still arrive under another column name or in a form that is read as empty, so they could be recovered from the raw rows.\", \"state\": \"open\", \"because\": []}, {\"name\": \"loss limited to one group\", \"claim\": \"The missing amounts belong to one hidden group of rows, such as a user range or a time window; the sample shows missing and filled amounts for both views and clicks, and for both desktop and mobile.\", \"state\": \"open\", \"because\": []}], \"verdict\": \"hand_over\", \"why\": \"Amount is missing in 62% of rows and nothing seen so far holds the true values, so filling them in would make up numbers. The change log notes a new export library on the same day, which fits in time but is not proven as the cause; the data team should check that export and resend the held rows with their real amounts.\", \"cites\": [\"p1\"]}"
+}

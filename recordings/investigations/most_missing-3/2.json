@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "eeced98f71f8fc7841c558cbdcdb7d1343abd4b0dce5371b3e657eaeda774477",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 3,
+ "raw_text": "{\"suspects\": [{\"name\": \"amount lost upstream\", \"claim\": \"The producer's export drops amount at random in about 62% of rows, possibly since the new library of 2026-01-05, and the true values are not in the rows that arrive.\", \"state\": \"supported\", \"because\": [\"p1\", \"p2\", \"p3\", \"p4\"]}, {\"name\": \"group-specific loss\", \"claim\": \"Amount is missing only or mostly in one group of rows, such as an event type, a device or a band of user ids.\", \"state\": \"ruled_out\", \"because\": [\"p2\", \"p3\", \"p4\"]}, {\"name\": \"intended change\", \"claim\": \"The producer deliberately stopped sending amount for some rows, or an empty amount now stands for a known exact value.\", \"state\": \"open\", \"because\": [\"p1\"]}], \"probes\": [{\"probe\": \"recall\"}, {\"probe\": \"sample\", \"where\": {\"col\": \"amount\", \"op\": \"missing\", \"value\": null}, \"count\": 5}, {\"probe\": \"try_repair\", \"plan\": [{\"action\": \"Quarantine\", \"where\": {\"col\": \"amount\", \"op\": \"missing\", \"value\": null}}]}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"event_type\", \"where\": {\"col\": \"amount\", \"op\": \">\", \"value\": 0}}]}"
+}

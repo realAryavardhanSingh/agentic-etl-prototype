@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "9867e1edaf00dbdc664d6e9278807e8afb2612532eeb6fc3f2949934ec336153",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"local time instead of UTC\", \"claim\": \"The producer began writing event_timestamp in a UTC+9 local time without a zone, so every row is exactly 9 hours ahead.\", \"state\": \"open\", \"because\": []}, {\"name\": \"shift differs by group\", \"claim\": \"The 9 hours is an overall figure and some device, event type or user group is shifted by a different amount or not at all.\", \"state\": \"open\", \"because\": []}, {\"name\": \"producer clock wrong\", \"claim\": \"The producer's clock is off by about 9 hours but not exactly, so a whole-hour shift would not bring back the true times.\", \"state\": \"open\", \"because\": []}, {\"name\": \"arrival clock wrong\", \"claim\": \"The event times are right and the pipeline's own arrival clock or its time zone changed.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"read_notes\"}, {\"probe\": \"try_repair\", \"plan\": [{\"action\": \"ShiftTime\", \"col\": \"event_timestamp\", \"hours\": -9, \"where\": null}]}, {\"probe\": \"compare\", \"column\": \"event_timestamp\", \"by\": \"device\", \"where\": null}, {\"probe\": \"compare\", \"column\": \"event_timestamp\", \"by\": \"user_id\", \"where\": null}]}"
+}

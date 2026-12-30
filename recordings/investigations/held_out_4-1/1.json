@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "bf186d0e8e0d467a229cfe15fb88115825b457a8117378536dbf38a7c09be84d",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"labels swapped\", \"claim\": \"The producer swapped the labels click and purchase in event_type, for all rows or for one group of rows.\", \"state\": \"open\", \"because\": []}, {\"name\": \"real change in behaviour\", \"claim\": \"Users really purchase more and click less, for example because of a sale or a new checkout flow, and the data is right.\", \"state\": \"open\", \"because\": []}, {\"name\": \"partial relabelling\", \"claim\": \"Only some clicks are labelled purchase, for example from one device or user band, so a full swap would damage true purchases.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"read_notes\"}, {\"probe\": \"compare\", \"column\": \"event_type\", \"by\": \"device\", \"where\": null}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"event_type\", \"where\": null}, {\"probe\": \"try_repair\", \"plan\": [{\"action\": \"MapEnum\", \"col\": \"event_type\", \"mapping\": {\"click\": \"purchase\", \"purchase\": \"click\"}}]}]}"
+}

@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "e1d3240285a2c119e884bda8548e0eb7ec5d82d2ca6688ab10ef113db6ed7993",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"view renamed to page_view\", \"claim\": \"The producer now sends the label page_view for what used to be view, since page_view has 68% and view had 70%.\", \"state\": \"open\", \"because\": []}, {\"name\": \"clock 7 hours behind for some users\", \"claim\": \"Part of the rows, apparently those with user_id of about 5000 and above, carry timestamps 7 hours too early because of a time zone change.\", \"state\": \"open\", \"because\": []}, {\"name\": \"clock shift follows another group\", \"claim\": \"The 7 hour shift follows device, or device together with user_id, instead of user_id alone.\", \"state\": \"open\", \"because\": []}, {\"name\": \"real late arrival\", \"claim\": \"Some events were really delayed or replayed by about 7 hours, so their timestamps are right as they are.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"compare\", \"column\": \"event_timestamp\", \"by\": \"user_id\", \"where\": null}, {\"probe\": \"compare\", \"column\": \"event_timestamp\", \"by\": \"device\", \"where\": null}, {\"probe\": \"read_notes\"}, {\"probe\": \"try_repair\", \"plan\": [{\"action\": \"MapEnum\", \"col\": \"event_type\", \"mapping\": {\"page_view\": \"view\"}}, {\"action\": \"ShiftTime\", \"col\": \"event_timestamp\", \"hours\": 7, \"where\": {\"col\": \"user_id\", \"op\": \">\", \"value\": 4999}}]}]}"
+}

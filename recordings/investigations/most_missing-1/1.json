@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "5b7a0acff7879dfdfbe16b3153cb1d09340796eacffb497fb5a10a2ace0f65b4",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"amount lost at producer\", \"claim\": \"The producer stopped sending amount for a large part of the rows, so the true values are not in the stream and cannot be computed from it.\", \"state\": \"open\", \"because\": []}, {\"name\": \"loss tied to a group\", \"claim\": \"Amount is missing mainly for one device or event type, for example after a client release, and the overall share hides this.\", \"state\": \"open\", \"because\": []}, {\"name\": \"intended change\", \"claim\": \"The producer now leaves amount empty on purpose for some events, so the rows are right as they are.\", \"state\": \"open\", \"because\": []}, {\"name\": \"second fault in filled rows\", \"claim\": \"The rows that still have an amount are also wrong in some group, as the shifted medians for desktop and tablet might hint.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"read_notes\"}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"device\", \"where\": null}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"event_type\", \"where\": null}, {\"probe\": \"try_repair\", \"plan\": [{\"action\": \"Quarantine\", \"where\": {\"col\": \"amount\", \"op\": \"missing\", \"value\": null}}]}]}"
+}

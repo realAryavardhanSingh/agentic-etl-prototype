@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "cd0413aced692a568ed3c678c9983ddd969808d22b85bb8c39a25e873bd8326e",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"unit change in one group\", \"claim\": \"Amounts for a subset of rows, such as one band of users or one event type, arrive multiplied by a constant such as 100 (cents) while the rest are still in dollars.\", \"state\": \"open\", \"because\": []}, {\"name\": \"currency change in one group\", \"claim\": \"Amounts for a subset of rows arrive in another currency, so they are scaled by an exchange rate; the four-decimal amount 2516.6025 hints at a multiplication by a non-round factor.\", \"state\": \"open\", \"because\": []}, {\"name\": \"change started mid-stream\", \"claim\": \"All rows after some moment are scaled by a constant, and the held batch mixes rows from before and after it.\", \"state\": \"open\", \"because\": []}, {\"name\": \"real price change\", \"claim\": \"Amounts really rose, for example through a price change or a sale of expensive goods, and the data is right as it is.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"user_id\", \"where\": null}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"event_type\", \"where\": null}, {\"probe\": \"sample\", \"where\": {\"col\": \"amount\", \"op\": \">\", \"value\": 1000}, \"count\": 5}, {\"probe\": \"read_notes\"}]}"
+}

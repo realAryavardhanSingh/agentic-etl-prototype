@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Self-Healing Data Pipeline with an AI Repair Agent and Human Handoff</title>
+<meta name="description" content="A data pipeline that repairs itself with an AI agent, limits how many wrong rows a repair may let through while it is tested, and hands over to a person when it is stuck.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f7f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12232b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" href="traces/pesos_old_accounts-recorded.json" as="fetch" crossorigin>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the demo</a>
+<main id="main">
+
+<header class="intro">
+  <h1>Self-Healing Data Pipeline with an AI Repair Agent and Human Handoff</h1>
+  <p class="lead">What if the AI’s repair is wrong? A shop’s data breaks overnight, an agent looks into it
+  and proposes a repair. The pipeline gives that repair a <strong>harm budget</strong>: it lets a few
+  repaired rows through at a time, checks them, and aims to stop before {{budget}} wrong ones are out.</p>
+</header>
+
+<div class="stories" role="group" aria-label="Three stories to start with">
+  <button type="button" data-start="works" aria-pressed="true"><strong>The AI works it out</strong> <span>Some accounts suddenly pay in pesos.</span></button>
+  <button type="button" data-start="wrong" aria-pressed="false"><strong>The agent is wrong on purpose</strong> <span>Three bad repairs, one budget.</span></button>
+  <button type="button" data-start="call" aria-pressed="false"><strong>You’re on call</strong> <span>The AI gives up, and it’s your turn.</span></button>
+</div>
+
+<div class="stage">
+<section aria-labelledby="break-title" class="controls">
+  <h2 id="break-title">Break it</h2>
+  <form id="controls">
+    <div class="field">
+      <label for="fault">What goes wrong</label>
+      <select id="fault">
+<optgroup label="Needs detective work">
+{{hard_faults}}
+</optgroup>
+<optgroup label="One look is enough">
+{{easy_faults}}
+</optgroup>
+      </select>
+      <p id="story" class="hint"></p>
+    </div>
+    <fieldset class="field">
+      <legend>Who proposes the repair</legend>
+      <label class="choice"><input type="radio" name="agent" value="dial"> An agent that is wrong on purpose</label>
+      <label class="choice"><input type="radio" name="agent" value="recorded" checked> An AI, with its recorded answers</label>
+      <p class="hint">Shown as <span class="tag" id="agent-label">Recorded AI answer</span></p>
+    </fieldset>
+    <div class="field" id="memory-field" hidden>
+      <label for="memory">What it remembers</label>
+      <select id="memory">
+        <option value="none">Nothing</option>
+        <option value="same">The same fault, repaired before</option>
+        <option value="look_alike">A look-alike that needed another repair</option>
+      </select>
+    </div>
+    <div class="field" id="dial-field" hidden>
+      <label for="dial">How often it is wrong: <output id="dial-value" for="dial">100%</output></label>
+      <input type="range" id="dial" min="0" max="100" step="10" value="100">
+    </div>
+    <label class="choice"><input type="checkbox" id="revert"> The shop undoes its change during the test</label>
+    <div class="actions">
+      <button type="submit" class="primary" id="go">Break the pipeline</button>
+      <button type="button" id="again">Again with other rows</button>
+    </div>
+  </form>
+  <p id="engine" class="status" role="status">The live engine is loading. Until then you see recorded runs.</p>
+</section>
+
+<section aria-labelledby="watch-title" class="watch">
+  <div class="watch-head">
+    <h2 id="watch-title">Watch it</h2>
+    <p id="source" class="hint"></p>
+    <div class="player">
+      <button type="button" id="play">Pause</button>
+      <label class="visually-hidden" for="batch">Batch</label>
+      <input type="range" id="batch" min="0" max="59" value="0">
+      <span id="clock">Batch 1 of {{batches}}</span>
+    </div>
+  </div>
+  <div class="lanes">
+    <article class="lane" id="lane-0" aria-labelledby="lane-0-name">
+      <h3 id="lane-0-name">Harm budget</h3>
+      <div class="lane-body"></div>
+    </article>
+    <article class="lane" id="lane-1" aria-labelledby="lane-1-name">
+      <h3><label id="lane-1-name" for="policy">Compared with</label>
+        <select id="policy">
+{{policies}}
+        </select></h3>
+      <div class="lane-body"></div>
+    </article>
+  </div>
+  <p id="verdict" class="verdict" aria-live="polite"></p>
+  <p class="hint">Rows come in batches of {{rows}}. All data is made up. One run is only an example; the
+  averages over many runs are <a href="#bad-title">further down</a>.</p>
+</section>
+</div>
+
+<section aria-labelledby="turn-title" id="turn" class="turn" hidden>
+  <h2 id="turn-title" tabindex="-1">Your turn</h2>
+  <div id="turn-body"></div>
+</section>
+
+<section aria-labelledby="case-title" id="case" class="case" hidden>
+  <h2 id="case-title">How the agent worked it out</h2>
+  <div id="case-body"></div>
+</section>
+
+<section aria-labelledby="why-title">
+  <h2 id="why-title">Why it did that</h2>
+  <div class="example" id="example"></div>
+  <div class="logs">
+    <div><h3 id="log-0-name">Harm budget</h3><ol class="log" id="log-0" aria-labelledby="log-0-name"></ol></div>
+    <details id="second-log"><summary><h3 id="log-1-name">The other way</h3></summary><ol class="log" id="log-1" aria-labelledby="log-1-name"></ol></details>
+  </div>
+</section>
+
+<section aria-labelledby="bad-title">
+  <h2 id="bad-title">When the agent is bad</h2>
+  <p class="measure">Here the agent is wrong more and more often, from left to right. Every way of handling
+  its repairs met the same {{incidents}} incidents at each step.</p>
+  <form id="chart-controls" class="chart-controls">
+    <div class="field"><label for="metric">Show</label>
+      <select id="metric">
+        <option value="mean_wrong">Wrong rows let through, average</option>
+        <option value="max_wrong">Wrong rows let through, worst incident</option>
+        <option value="rows_held">Rows held back, average</option>
+      </select></div>
+    <div class="field"><label for="kinds">Wrong repairs spoil</label>
+      <select id="kinds">
+        <option value="mixed">2% to 100% of the rows</option>
+        <option value="subtle">only 1.5% to 5% of the rows</option>
+      </select></div>
+  </form>
+  <table id="chart" class="chart"></table>
+  <h3>What speaks against the harm budget</h3>
+  <ul class="losing" id="losing">
+{{losing}}
+  </ul>
+</section>
+
+<section aria-labelledby="ring-title">
+  <h2 id="ring-title">Push the replay loop too far</h2>
+  <p class="measure">After a repair is accepted, the rows that were held go out again. In each batch the loop
+  sends a share of the waiting rows, but it only knows how many waited {{ring_delay}} batches ago. Send too
+  large a share, and it keeps overreacting to old news.</p>
+  <div class="ring">
+    <div class="field">
+      <label for="gain">Share sent in each batch: <output id="gain-value" for="gain"></output></label>
+      <input type="range" id="gain" min="0.02" max="0.8" step="0.02" value="0.22">
+      <div class="limit-scale" aria-hidden="true"><span id="limit-mark"></span></div>
+      <p id="ring-text" role="status"></p>
+    </div>
+    <figure id="ring-figure"></figure>
+  </div>
+</section>
+
+<section aria-labelledby="how-title">
+  <h2 id="how-title">How it works, and what can break it</h2>
+  <div class="how">
+    <img src="loop.svg" width="380" height="430" alt="Rows arrive and pass the sensors. If something looks wrong, the stream stops and the agent proposes a repair. The gate lets a few repaired rows through to the readers and holds the rest. Checks on a sample of the rows tell the gate how far to open. Held rows go through the gate later.">
+    <div class="measure">
+      <p><strong>Sensors</strong> compare each batch with normal days. If something is off, the stream stops and
+      the agent gets the evidence. It asks a few questions about the held rows, then answers with a repair from a
+      short, fixed list, never with code.</p>
+      <p><strong>Checks.</strong> In each batch, {{audits}} random rows are compared with the truth. The results
+      arrive {{delay}} batches later. From them the controller works out the highest share of wrong rows that
+      is still believable.</p>
+      <p><strong>The gate</strong> opens only as far as that share allows. The controller plans with
+      {{planned}} wrong rows and keeps {{reserve}} for bad luck. A repair is accepted once at most
+      {{good_enough}} of its rows can be wrong. After a failed repair the agent looks again at the rows that were checked.</p>
+      <p><strong>The person.</strong> After {{candidates}} failed repairs, or when the agent finds none, a person gets a
+      report and decides. Their repair is tested like any other, on a second budget of {{budget}}.</p>
+      <p><strong>Memory.</strong> A repair that passed its test is remembered. Next time it is a suspect to check,
+      not an answer.</p>
+      <p><strong>The limit.</strong> At most {{promise}} in 100 tests may go over {{budget}} wrong rows. In the benchmark the
+      worst case was {{worst_share}} of tests, and {{worst_share_settings}} over a grid of {{settings}} settings.</p>
+      <h3>What the limit assumes</h3>
+      <ul>
+        <li>The fault stays the same during the test. If the shop undoes its change, the limit doesn’t hold. Tick the box above to see it.</li>
+        <li>Rows are picked at random, and the checks themselves are right.</li>
+        <li>A wrong repair spoils rows independently, at a steady rate.</li>
+        <li>Wrong rows that got out before the sensors noticed anything are not part of the budget.</li>
+      </ul>
+      <h3>What is new here</h3>
+      <p>Spotting broken data, asking a language model for a repair and testing it before use are all common.
+      I found no data-repair system among the ones I read that puts a numeric limit on wrong rows while a
+      repair is on trial.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><a href="https://github.com/realAryavardhanSingh/agentic-etl-prototype">Code, tests and all results</a></p>
+  <p>The numbers come from <code>uv run etl bench</code>. The same Python code runs in this page through
+  Pyodide, which is under the <a href="licences/MPL-2.0.txt">Mozilla Public License 2.0</a>; its source is at
+  <a href="https://github.com/pyodide/pyodide">github.com/pyodide/pyodide</a>. This page sends nothing anywhere.</p>
+</footer>
+<noscript><p class="noscript">The demo needs JavaScript. The results above don’t.</p></noscript>
+</body>
+</html>

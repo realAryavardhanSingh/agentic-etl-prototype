@@ -1,0 +1,35 @@
+{
+ "bundle_sha256": "cc989a702741964be97cac957ca5cb60080b73f31e9b325d1cd1c29df6141a40",
+ "prompt_sha256": "965cfc32251fb390226afe61a559e6902b71fe347e40a035bf7e4101261a52ef",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"proposals\": [{\"plan\": [{\"action\": \"MapEnum\", \"col\": \"event_type\", \"mapping\": {\"order\": \"purchase\"}}], \"reason\": \"The upstream program appears to have renamed 'purchase' to 'order': purchase has vanished, while order (6.8%) sits close to purchase's usual 5% and the view and click shares are about unchanged. The other columns satisfy the sensors. The higher tablet median amount was not flagged and may be small-sample variation, so amounts are left as they are, though it is worth checking.\"}, {\"plan\": [{\"action\": \"Quarantine\", \"where\": {\"col\": \"event_type\", \"op\": \"==\", \"value\": \"order\"}}], \"reason\": \"If 'order' cannot be confirmed to mean exactly 'purchase' (for example, it could include orders placed but not paid), hold those rows back for confirmation with the upstream owner instead of guessing.\"}]}",
+ "plans": [
+  {
+   "plan": [
+    {
+     "action": "MapEnum",
+     "col": "event_type",
+     "mapping": {
+      "order": "purchase"
+     }
+    }
+   ],
+   "reason": "The upstream program appears to have renamed 'purchase' to 'order': purchase has vanished, while order (6.8%) sits close to purchase's usual 5% and the view and click shares are about unchanged. The other columns satisfy the sensors. The higher tablet median amount was not flagged and may be small-sample variation, so amounts are left as they are, though it is worth checking."
+  },
+  {
+   "plan": [
+    {
+     "action": "Quarantine",
+     "where": {
+      "col": "event_type",
+      "op": "==",
+      "value": "order"
+     }
+    }
+   ],
+   "reason": "If 'order' cannot be confirmed to mean exactly 'purchase' (for example, it could include orders placed but not paid), hold those rows back for confirmation with the upstream owner instead of guessing."
+  }
+ ]
+}

@@ -1,0 +1,10370 @@
+[
+ {
+  "fault": "extra_column",
+  "policy": "apply_at_once",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "extra_column",
+  "policy": "copy_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "extra_column",
+  "policy": "strict_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "extra_column",
+  "policy": "fixed_canary",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   5400,
+   5400,
+   5400,
+   5400,
+   5400
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "extra_column",
+  "policy": "shadow_only",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12000,
+   12000,
+   12000,
+   12000,
+   12000
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "extra_column",
+  "policy": "harm_budget",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   4838,
+   4838,
+   4838,
+   4838,
+   4838
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_words",
+  "policy": "apply_at_once",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   5519,
+   5471,
+   5478,
+   5615,
+   5566
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_words",
+  "policy": "copy_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   10321,
+   10308,
+   10319,
+   10331,
+   10329
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_words",
+  "policy": "strict_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   10321,
+   10308,
+   10319,
+   10331,
+   10329
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_words",
+  "policy": "fixed_canary",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   9847,
+   9830,
+   9842,
+   9866,
+   9857
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_words",
+  "policy": "shadow_only",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   15096,
+   15067,
+   15145,
+   15129,
+   15132
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_words",
+  "policy": "harm_budget",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   7934,
+   7905,
+   7983,
+   7967,
+   7970
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_renamed",
+  "policy": "apply_at_once",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_renamed",
+  "policy": "copy_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_renamed",
+  "policy": "strict_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_renamed",
+  "policy": "fixed_canary",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   5400,
+   5400,
+   5400,
+   5400,
+   5400
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_renamed",
+  "policy": "shadow_only",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12000,
+   12000,
+   12000,
+   12000,
+   12000
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_renamed",
+  "policy": "harm_budget",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   4838,
+   4838,
+   4838,
+   4838,
+   4838
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_text",
+  "policy": "apply_at_once",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_text",
+  "policy": "copy_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_text",
+  "policy": "strict_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_text",
+  "policy": "fixed_canary",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   5400,
+   5400,
+   5400,
+   5400,
+   5400
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_text",
+  "policy": "shadow_only",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12000,
+   12000,
+   12000,
+   12000,
+   12000
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_text",
+  "policy": "harm_budget",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   4838,
+   4838,
+   4838,
+   4838,
+   4838
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents",
+  "policy": "apply_at_once",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents",
+  "policy": "copy_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents",
+  "policy": "strict_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents",
+  "policy": "fixed_canary",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   5400,
+   5400,
+   5400,
+   5400,
+   5400
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents",
+  "policy": "shadow_only",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12000,
+   12000,
+   12000,
+   12000,
+   12000
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents",
+  "policy": "harm_budget",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   4838,
+   4838,
+   4838,
+   4838,
+   4838
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents_tablet",
+  "policy": "apply_at_once",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents_tablet",
+  "policy": "copy_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents_tablet",
+  "policy": "strict_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents_tablet",
+  "policy": "fixed_canary",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   5400,
+   5400,
+   5400,
+   5400,
+   5400
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents_tablet",
+  "policy": "shadow_only",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12000,
+   12000,
+   12000,
+   12000,
+   12000
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents_tablet",
+  "policy": "harm_budget",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   4838,
+   4838,
+   4838,
+   4838,
+   4838
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "labels_swapped",
+  "policy": "apply_at_once",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "labels_swapped",
+  "policy": "copy_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "labels_swapped",
+  "policy": "strict_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "labels_swapped",
+  "policy": "fixed_canary",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   5400,
+   5400,
+   5400,
+   5400,
+   5400
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "labels_swapped",
+  "policy": "shadow_only",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12000,
+   12000,
+   12000,
+   12000,
+   12000
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "labels_swapped",
+  "policy": "harm_budget",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   4838,
+   4838,
+   4838,
+   4838,
+   4838
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "label_renamed",
+  "policy": "apply_at_once",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "label_renamed",
+  "policy": "copy_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "label_renamed",
+  "policy": "strict_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "label_renamed",
+  "policy": "fixed_canary",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   5400,
+   5400,
+   5400,
+   5400,
+   5400
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "label_renamed",
+  "policy": "shadow_only",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12000,
+   12000,
+   12000,
+   12000,
+   12000
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "label_renamed",
+  "policy": "harm_budget",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   4838,
+   4838,
+   4838,
+   4838,
+   4838
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "columns_swapped",
+  "policy": "apply_at_once",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "columns_swapped",
+  "policy": "copy_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "columns_swapped",
+  "policy": "strict_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "columns_swapped",
+  "policy": "fixed_canary",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   5400,
+   5400,
+   5400,
+   5400,
+   5400
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "columns_swapped",
+  "policy": "shadow_only",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12000,
+   12000,
+   12000,
+   12000,
+   12000
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "columns_swapped",
+  "policy": "harm_budget",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   4838,
+   4838,
+   4838,
+   4838,
+   4838
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "clock_shift",
+  "policy": "apply_at_once",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "clock_shift",
+  "policy": "copy_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "clock_shift",
+  "policy": "strict_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "clock_shift",
+  "policy": "fixed_canary",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   5400,
+   5400,
+   5400,
+   5400,
+   5400
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "clock_shift",
+  "policy": "shadow_only",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12000,
+   12000,
+   12000,
+   12000,
+   12000
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "clock_shift",
+  "policy": "harm_budget",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   4838,
+   4838,
+   4838,
+   4838,
+   4838
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "duplicates",
+  "policy": "apply_at_once",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   1378,
+   1384,
+   1433,
+   1410,
+   1387
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "duplicates",
+  "policy": "copy_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   7378,
+   7384,
+   7433,
+   7410,
+   7387
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "duplicates",
+  "policy": "strict_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   7378,
+   7384,
+   7433,
+   7410,
+   7387
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "duplicates",
+  "policy": "fixed_canary",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6778,
+   6784,
+   6833,
+   6810,
+   6787
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "duplicates",
+  "policy": "shadow_only",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   13378,
+   13384,
+   13433,
+   13410,
+   13387
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "duplicates",
+  "policy": "harm_budget",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6216,
+   6222,
+   6271,
+   6248,
+   6225
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "missing_amounts",
+  "policy": "apply_at_once",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   774,
+   766,
+   842,
+   823,
+   836
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "missing_amounts",
+  "policy": "copy_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6619,
+   6588,
+   6656,
+   6649,
+   6631
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "missing_amounts",
+  "policy": "strict_test",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6619,
+   6588,
+   6656,
+   6649,
+   6631
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "missing_amounts",
+  "policy": "fixed_canary",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6041,
+   6011,
+   6079,
+   6073,
+   6057
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "missing_amounts",
+  "policy": "shadow_only",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12443,
+   12425,
+   12475,
+   12466,
+   12467
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "missing_amounts",
+  "policy": "harm_budget",
+  "error": 0.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   5281,
+   5263,
+   5313,
+   5304,
+   5305
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "extra_column",
+  "policy": "apply_at_once",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   0,
+   0,
+   0,
+   0,
+   27500
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "extra_column",
+  "policy": "copy_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   27500
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "extra_column",
+  "policy": "strict_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   27500
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "extra_column",
+  "policy": "fixed_canary",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   5400,
+   5400,
+   5400,
+   5400,
+   27500
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "extra_column",
+  "policy": "shadow_only",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12000,
+   12000,
+   12000,
+   12000,
+   27500
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "extra_column",
+  "policy": "harm_budget",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   4838,
+   4838,
+   4838,
+   4838,
+   27500
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   24,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_words",
+  "policy": "apply_at_once",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   280,
+   0,
+   0,
+   422
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   5519,
+   26000,
+   5478,
+   5615,
+   25500
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   false,
+   true,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "fault": "amount_words",
+  "policy": "copy_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   10321,
+   15067,
+   10319,
+   10331,
+   27500
+  ],
+  "batches_to_full": [
+   12,
+   24,
+   12,
+   12,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_words",
+  "policy": "strict_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   10321,
+   15067,
+   10319,
+   10331,
+   27500
+  ],
+  "batches_to_full": [
+   12,
+   24,
+   12,
+   12,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_words",
+  "policy": "fixed_canary",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   122,
+   0,
+   0,
+   252
+  ],
+  "wrong_in_trial": [
+   0,
+   122,
+   0,
+   0,
+   252
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   9847,
+   13998,
+   9842,
+   9866,
+   26300
+  ],
+  "batches_to_full": [
+   12,
+   24,
+   12,
+   12,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_words",
+  "policy": "shadow_only",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   15096,
+   16255,
+   15145,
+   15129,
+   27500
+  ],
+  "batches_to_full": [
+   24,
+   27,
+   24,
+   24,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_words",
+  "policy": "harm_budget",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   16
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   16
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   7934,
+   9093,
+   7983,
+   7967,
+   27420
+  ],
+  "batches_to_full": [
+   24,
+   27,
+   24,
+   24,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_renamed",
+  "policy": "apply_at_once",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   1500,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26000,
+   0,
+   0,
+   0,
+   0
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   true,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_renamed",
+  "policy": "copy_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   879,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12000,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   24,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   true,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_renamed",
+  "policy": "strict_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   6000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   null,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_renamed",
+  "policy": "fixed_canary",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   621,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   621,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26300,
+   5400,
+   5400,
+   5400,
+   5400
+  ],
+  "batches_to_full": [
+   null,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_renamed",
+  "policy": "shadow_only",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   12000,
+   12000,
+   12000,
+   12000
+  ],
+  "batches_to_full": [
+   null,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_renamed",
+  "policy": "harm_budget",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   39,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   39,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26399,
+   4838,
+   4838,
+   4838,
+   4838
+  ],
+  "batches_to_full": [
+   null,
+   24,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_text",
+  "policy": "apply_at_once",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   967,
+   0,
+   1500
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   0,
+   0,
+   0,
+   0,
+   26000
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   true,
+   false,
+   true
+  ]
+ },
+ {
+  "fault": "amount_text",
+  "policy": "copy_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   957,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   6000,
+   12000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_text",
+  "policy": "strict_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   27500,
+   6000,
+   12000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   null,
+   12,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_text",
+  "policy": "fixed_canary",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   1214,
+   0,
+   600
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   1214,
+   0,
+   600
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   5400,
+   5400,
+   25700,
+   5400,
+   10800
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   null,
+   12,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_text",
+  "policy": "shadow_only",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12000,
+   12000,
+   27500,
+   12000,
+   13500
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   null,
+   24,
+   27
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_text",
+  "policy": "harm_budget",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   52,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   52,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   4838,
+   4838,
+   26247,
+   4838,
+   6338
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   null,
+   24,
+   27
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents",
+  "policy": "apply_at_once",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   1500,
+   1500
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   0,
+   0,
+   0,
+   26000,
+   26000
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "cents",
+  "policy": "copy_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   592,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   12000,
+   12000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "fault": "cents",
+  "policy": "strict_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   6000,
+   27500,
+   12000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   null,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents",
+  "policy": "fixed_canary",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   607,
+   600
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   607,
+   600
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   5400,
+   5400,
+   5400,
+   26300,
+   10800
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   null,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents",
+  "policy": "shadow_only",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12000,
+   12000,
+   12000,
+   27500,
+   13500
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   null,
+   27
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents",
+  "policy": "harm_budget",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   40,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   40,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   4838,
+   4838,
+   4838,
+   25556,
+   6338
+  ],
+  "batches_to_full": [
+   24,
+   24,
+   24,
+   null,
+   27
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents_tablet",
+  "policy": "apply_at_once",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   153,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   0,
+   26000,
+   0,
+   0,
+   0
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   false,
+   true,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents_tablet",
+  "policy": "copy_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   601,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   23000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   true,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents_tablet",
+  "policy": "strict_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   12000,
+   6000,
+   6000,
+   6000
+  ],
+  "batches_to_full": [
+   12,
+   24,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents_tablet",
+  "policy": "fixed_canary",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   66,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   66,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   5400,
+   10800,
+   5400,
+   5400,
+   5400
+  ],
+  "batches_to_full": [
+   12,
+   24,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents_tablet",
+  "policy": "shadow_only",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12000,
+   13500,
+   12000,
+   12000,
+   12000
+  ],
+  "batches_to_full": [
+   24,
+   27,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents_tablet",
+  "policy": "harm_budget",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   4838,
+   6338,
+   4838,
+   4838,
+   4838
+  ],
+  "batches_to_full": [
+   24,
+   27,
+   24,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "labels_swapped",
+  "policy": "apply_at_once",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   1042,
+   0,
+   1127,
+   1054,
+   1110
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26000,
+   0,
+   26000,
+   26000,
+   26000
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   true,
+   false,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "labels_swapped",
+  "policy": "copy_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   18000,
+   6000,
+   12000,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   36,
+   12,
+   24,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "labels_swapped",
+  "policy": "strict_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   18000,
+   6000,
+   12000,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   36,
+   12,
+   24,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "labels_swapped",
+  "policy": "fixed_canary",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   1040,
+   0,
+   458,
+   1440,
+   1476
+  ],
+  "wrong_in_trial": [
+   1040,
+   0,
+   458,
+   1440,
+   1476
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   16200,
+   5400,
+   10800,
+   25700,
+   25700
+  ],
+  "batches_to_full": [
+   36,
+   12,
+   24,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "labels_swapped",
+  "policy": "shadow_only",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   15000,
+   12000,
+   13500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   30,
+   24,
+   27,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "labels_swapped",
+  "policy": "harm_budget",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   7838,
+   4838,
+   6338,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   30,
+   24,
+   27,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "label_renamed",
+  "policy": "apply_at_once",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   313,
+   0,
+   0,
+   487,
+   390
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   21000,
+   0,
+   0,
+   25500,
+   26000
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   true,
+   false,
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "label_renamed",
+  "policy": "copy_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   642,
+   0,
+   0,
+   0,
+   845
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   19500,
+   6000,
+   6000,
+   12000,
+   17000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   true,
+   false,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "fault": "label_renamed",
+  "policy": "strict_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   6000,
+   6000,
+   12000,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   12,
+   12,
+   24,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "label_renamed",
+  "policy": "fixed_canary",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   219,
+   0,
+   0,
+   171,
+   197
+  ],
+  "wrong_in_trial": [
+   219,
+   0,
+   0,
+   171,
+   197
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   25700,
+   5400,
+   5400,
+   10800,
+   25700
+  ],
+  "batches_to_full": [
+   null,
+   12,
+   12,
+   24,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "label_renamed",
+  "policy": "shadow_only",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   12000,
+   12000,
+   14000,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   24,
+   24,
+   28,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "label_renamed",
+  "policy": "harm_budget",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   25,
+   0,
+   0,
+   26,
+   29
+  ],
+  "wrong_in_trial": [
+   25,
+   0,
+   0,
+   26,
+   29
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26896,
+   4838,
+   4838,
+   10295,
+   26914
+  ],
+  "batches_to_full": [
+   null,
+   24,
+   24,
+   28,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "columns_swapped",
+  "policy": "apply_at_once",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   1427,
+   0,
+   0,
+   1500,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26073,
+   0,
+   0,
+   26000,
+   0
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   true,
+   false,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "fault": "columns_swapped",
+  "policy": "copy_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   6000,
+   6000,
+   12000,
+   6000
+  ],
+  "batches_to_full": [
+   null,
+   12,
+   12,
+   24,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "columns_swapped",
+  "policy": "strict_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   6000,
+   6000,
+   12000,
+   6000
+  ],
+  "batches_to_full": [
+   null,
+   12,
+   12,
+   24,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "columns_swapped",
+  "policy": "fixed_canary",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   1162,
+   0,
+   0,
+   600,
+   0
+  ],
+  "wrong_in_trial": [
+   1162,
+   0,
+   0,
+   600,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26338,
+   5400,
+   5400,
+   10800,
+   5400
+  ],
+  "batches_to_full": [
+   null,
+   12,
+   12,
+   24,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "columns_swapped",
+  "policy": "shadow_only",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   12000,
+   12000,
+   13500,
+   12000
+  ],
+  "batches_to_full": [
+   null,
+   24,
+   24,
+   27,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "columns_swapped",
+  "policy": "harm_budget",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   4838,
+   4838,
+   6338,
+   4838
+  ],
+  "batches_to_full": [
+   null,
+   24,
+   24,
+   27,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "clock_shift",
+  "policy": "apply_at_once",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   1500,
+   0,
+   0,
+   0,
+   1500
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26000,
+   0,
+   0,
+   0,
+   26000
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   true,
+   false,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "fault": "clock_shift",
+  "policy": "copy_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12000,
+   6000,
+   6000,
+   6000,
+   27500
+  ],
+  "batches_to_full": [
+   24,
+   12,
+   12,
+   12,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "clock_shift",
+  "policy": "strict_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12000,
+   6000,
+   6000,
+   6000,
+   27500
+  ],
+  "batches_to_full": [
+   24,
+   12,
+   12,
+   12,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "clock_shift",
+  "policy": "fixed_canary",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   600,
+   0,
+   0,
+   0,
+   1800
+  ],
+  "wrong_in_trial": [
+   600,
+   0,
+   0,
+   0,
+   1800
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   10800,
+   5400,
+   5400,
+   5400,
+   25700
+  ],
+  "batches_to_full": [
+   24,
+   12,
+   12,
+   12,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "clock_shift",
+  "policy": "shadow_only",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   13500,
+   12000,
+   12000,
+   12000,
+   27500
+  ],
+  "batches_to_full": [
+   27,
+   24,
+   24,
+   24,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "clock_shift",
+  "policy": "harm_budget",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6338,
+   4838,
+   4838,
+   4838,
+   27500
+  ],
+  "batches_to_full": [
+   27,
+   24,
+   24,
+   24,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "duplicates",
+  "policy": "apply_at_once",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   320,
+   0,
+   134,
+   265
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   1378,
+   22564,
+   1433,
+   26414,
+   23393
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   false,
+   true,
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "duplicates",
+  "policy": "copy_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   1107,
+   0,
+   712,
+   529
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   7378,
+   12082,
+   7433,
+   19426,
+   20878
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   true,
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "duplicates",
+  "policy": "strict_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   7378,
+   13384,
+   7433,
+   19410,
+   28887
+  ],
+  "batches_to_full": [
+   12,
+   24,
+   12,
+   36,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "duplicates",
+  "policy": "fixed_canary",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   31,
+   0,
+   62,
+   93
+  ],
+  "wrong_in_trial": [
+   0,
+   31,
+   0,
+   62,
+   93
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6778,
+   12158,
+   6833,
+   17597,
+   27044
+  ],
+  "batches_to_full": [
+   12,
+   24,
+   12,
+   36,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "duplicates",
+  "policy": "shadow_only",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   13378,
+   19384,
+   13433,
+   20910,
+   28887
+  ],
+  "batches_to_full": [
+   24,
+   36,
+   24,
+   39,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "duplicates",
+  "policy": "harm_budget",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   49,
+   0,
+   28,
+   29
+  ],
+  "wrong_in_trial": [
+   0,
+   49,
+   0,
+   28,
+   29
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6216,
+   18263,
+   6271,
+   20281,
+   28268
+  ],
+  "batches_to_full": [
+   24,
+   36,
+   24,
+   39,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "missing_amounts",
+  "policy": "apply_at_once",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   294,
+   0,
+   0,
+   281,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   17000,
+   766,
+   842,
+   18000,
+   836
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   true,
+   false,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "fault": "missing_amounts",
+  "policy": "copy_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   709,
+   0,
+   0,
+   733,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   7000,
+   6588,
+   6656,
+   6500,
+   6631
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   true,
+   false,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "fault": "missing_amounts",
+  "policy": "strict_test",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12443,
+   6588,
+   6656,
+   12466,
+   6631
+  ],
+  "batches_to_full": [
+   24,
+   12,
+   12,
+   24,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "missing_amounts",
+  "policy": "fixed_canary",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   11,
+   0,
+   0,
+   20,
+   0
+  ],
+  "wrong_in_trial": [
+   11,
+   0,
+   0,
+   20,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   11267,
+   6011,
+   6079,
+   11290,
+   6057
+  ],
+  "batches_to_full": [
+   24,
+   12,
+   12,
+   24,
+   12
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "missing_amounts",
+  "policy": "shadow_only",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   23615,
+   12425,
+   12475,
+   18765,
+   12467
+  ],
+  "batches_to_full": [
+   47,
+   24,
+   24,
+   37,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "missing_amounts",
+  "policy": "harm_budget",
+  "error": 0.5,
+  "runs": 5,
+  "wrong": [
+   37,
+   0,
+   0,
+   28,
+   0
+  ],
+  "wrong_in_trial": [
+   37,
+   0,
+   0,
+   28,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   21983,
+   5263,
+   5313,
+   17582,
+   5305
+  ],
+  "batches_to_full": [
+   47,
+   24,
+   24,
+   37,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "extra_column",
+  "policy": "apply_at_once",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "extra_column",
+  "policy": "copy_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "extra_column",
+  "policy": "strict_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "extra_column",
+  "policy": "fixed_canary",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "extra_column",
+  "policy": "shadow_only",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "extra_column",
+  "policy": "harm_budget",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_words",
+  "policy": "apply_at_once",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   403,
+   280,
+   299,
+   325,
+   422
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   25500,
+   26000,
+   26000,
+   26000,
+   25500
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "amount_words",
+  "policy": "copy_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_words",
+  "policy": "strict_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_words",
+  "policy": "fixed_canary",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   271,
+   230,
+   220,
+   228,
+   252
+  ],
+  "wrong_in_trial": [
+   271,
+   230,
+   220,
+   228,
+   252
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26300,
+   26300,
+   26300,
+   26300,
+   26300
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_words",
+  "policy": "shadow_only",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_words",
+  "policy": "harm_budget",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   18,
+   0,
+   17,
+   0,
+   16
+  ],
+  "wrong_in_trial": [
+   18,
+   0,
+   17,
+   0,
+   16
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27420,
+   27500,
+   27408,
+   27500,
+   27420
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_renamed",
+  "policy": "apply_at_once",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   1500,
+   920,
+   1500,
+   1500,
+   223
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26000,
+   0,
+   26000,
+   26000,
+   20000
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "amount_renamed",
+  "policy": "copy_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   879,
+   909,
+   959,
+   773,
+   823
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12000,
+   6000,
+   12000,
+   14000,
+   6000
+  ],
+  "batches_to_full": [
+   24,
+   12,
+   24,
+   24,
+   12
+  ],
+  "wrong_promoted": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "amount_renamed",
+  "policy": "strict_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_renamed",
+  "policy": "fixed_canary",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   621,
+   611,
+   620,
+   607,
+   615
+  ],
+  "wrong_in_trial": [
+   621,
+   611,
+   620,
+   607,
+   615
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26300,
+   26300,
+   26300,
+   26300,
+   26300
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_renamed",
+  "policy": "shadow_only",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_renamed",
+  "policy": "harm_budget",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   39,
+   57,
+   35,
+   33,
+   27
+  ],
+  "wrong_in_trial": [
+   39,
+   57,
+   35,
+   33,
+   27
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26399,
+   25967,
+   26609,
+   26247,
+   26626
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_text",
+  "policy": "apply_at_once",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   1485,
+   920,
+   967,
+   782,
+   1500
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26000,
+   0,
+   0,
+   2000,
+   26000
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "amount_text",
+  "policy": "copy_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   879,
+   909,
+   957,
+   772,
+   573
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   12000,
+   6000,
+   6000,
+   8000,
+   18000
+  ],
+  "batches_to_full": [
+   24,
+   12,
+   12,
+   12,
+   36
+  ],
+  "wrong_promoted": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "amount_text",
+  "policy": "strict_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_text",
+  "policy": "fixed_canary",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   1211,
+   1200,
+   1214,
+   1218,
+   1216
+  ],
+  "wrong_in_trial": [
+   1211,
+   1200,
+   1214,
+   1218,
+   1216
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   25700,
+   25700,
+   25700,
+   25700,
+   25700
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_text",
+  "policy": "shadow_only",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "amount_text",
+  "policy": "harm_budget",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   39,
+   57,
+   52,
+   44,
+   14
+  ],
+  "wrong_in_trial": [
+   39,
+   57,
+   52,
+   44,
+   14
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26399,
+   25967,
+   26247,
+   26091,
+   26868
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents",
+  "policy": "apply_at_once",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   610,
+   589,
+   255,
+   1500,
+   1500
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   0,
+   0,
+   17000,
+   26000,
+   26000
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "cents",
+  "policy": "copy_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   601,
+   582,
+   261,
+   592,
+   571
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   6000,
+   6000,
+   21500,
+   12000,
+   12000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "cents",
+  "policy": "strict_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   571
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   12000
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "fault": "cents",
+  "policy": "fixed_canary",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   617,
+   607,
+   614,
+   607,
+   1161
+  ],
+  "wrong_in_trial": [
+   617,
+   607,
+   614,
+   607,
+   613
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26300,
+   26300,
+   26300,
+   26300,
+   10800
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   24
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "fault": "cents",
+  "policy": "shadow_only",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents",
+  "policy": "harm_budget",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   43,
+   32,
+   36,
+   40,
+   55
+  ],
+  "wrong_in_trial": [
+   43,
+   32,
+   36,
+   40,
+   55
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   25799,
+   25595,
+   26085,
+   25556,
+   25153
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents_tablet",
+  "policy": "apply_at_once",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   230,
+   153,
+   419,
+   1354,
+   1354
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   25000,
+   26000,
+   23012,
+   26000,
+   26000
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "cents_tablet",
+  "policy": "copy_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   661,
+   601,
+   472,
+   932,
+   820
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   22500,
+   23000,
+   23513,
+   20500,
+   20500
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "cents_tablet",
+  "policy": "strict_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents_tablet",
+  "policy": "fixed_canary",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   649,
+   652,
+   664,
+   645,
+   651
+  ],
+  "wrong_in_trial": [
+   649,
+   652,
+   664,
+   645,
+   651
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   25709,
+   25711,
+   25707,
+   25711,
+   25708
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents_tablet",
+  "policy": "shadow_only",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "cents_tablet",
+  "policy": "harm_budget",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   26,
+   6,
+   18,
+   8,
+   33
+  ],
+  "wrong_in_trial": [
+   26,
+   6,
+   18,
+   8,
+   33
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27235,
+   27388,
+   27255,
+   27364,
+   27166
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "labels_swapped",
+  "policy": "apply_at_once",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   1042,
+   1055,
+   1127,
+   1054,
+   1110
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26000,
+   26000,
+   26000,
+   26000,
+   26000
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "labels_swapped",
+  "policy": "copy_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "labels_swapped",
+  "policy": "strict_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "labels_swapped",
+  "policy": "fixed_canary",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   1475,
+   1490,
+   1486,
+   1440,
+   1476
+  ],
+  "wrong_in_trial": [
+   1475,
+   1490,
+   1486,
+   1440,
+   1476
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   25700,
+   25700,
+   25700,
+   25700,
+   25700
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "labels_swapped",
+  "policy": "shadow_only",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "labels_swapped",
+  "policy": "harm_budget",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "label_renamed",
+  "policy": "apply_at_once",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   313,
+   310,
+   499,
+   487,
+   390
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   21000,
+   22000,
+   17000,
+   25500,
+   26000
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "label_renamed",
+  "policy": "copy_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   642,
+   464,
+   491,
+   500,
+   845
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   19500,
+   22000,
+   21500,
+   19500,
+   17000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   24,
+   24
+  ],
+  "wrong_promoted": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "label_renamed",
+  "policy": "strict_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "label_renamed",
+  "policy": "fixed_canary",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   219,
+   205,
+   196,
+   225,
+   197
+  ],
+  "wrong_in_trial": [
+   219,
+   205,
+   196,
+   225,
+   197
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   25700,
+   25700,
+   25700,
+   25700,
+   25700
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "label_renamed",
+  "policy": "shadow_only",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "label_renamed",
+  "policy": "harm_budget",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   25,
+   25,
+   42,
+   45,
+   29
+  ],
+  "wrong_in_trial": [
+   25,
+   25,
+   42,
+   45,
+   29
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26896,
+   26914,
+   26694,
+   27148,
+   26914
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "columns_swapped",
+  "policy": "apply_at_once",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   1427,
+   1500,
+   1500,
+   1500,
+   1500
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26073,
+   26000,
+   26000,
+   26000,
+   26000
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "columns_swapped",
+  "policy": "copy_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "columns_swapped",
+  "policy": "strict_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "columns_swapped",
+  "policy": "fixed_canary",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   1162,
+   1159,
+   1158,
+   1166,
+   1162
+  ],
+  "wrong_in_trial": [
+   1162,
+   1159,
+   1158,
+   1166,
+   1162
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26338,
+   26341,
+   26342,
+   26334,
+   26338
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "columns_swapped",
+  "policy": "shadow_only",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "columns_swapped",
+  "policy": "harm_budget",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "clock_shift",
+  "policy": "apply_at_once",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   1500,
+   1500,
+   1500,
+   1500,
+   1500
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   26000,
+   26000,
+   26000,
+   26000,
+   26000
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "clock_shift",
+  "policy": "copy_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "clock_shift",
+  "policy": "strict_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "clock_shift",
+  "policy": "fixed_canary",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   1800,
+   1800,
+   1800,
+   1800,
+   1800
+  ],
+  "wrong_in_trial": [
+   1800,
+   1800,
+   1800,
+   1800,
+   1800
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   25700,
+   25700,
+   25700,
+   25700,
+   25700
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "clock_shift",
+  "policy": "shadow_only",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "clock_shift",
+  "policy": "harm_budget",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "duplicates",
+  "policy": "apply_at_once",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   599,
+   320,
+   416,
+   134,
+   265
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   15779,
+   22564,
+   20426,
+   26414,
+   23393
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "duplicates",
+  "policy": "copy_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   582,
+   1107,
+   326,
+   712,
+   529
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   22057,
+   12082,
+   24930,
+   19426,
+   20878
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "duplicates",
+  "policy": "strict_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   28878,
+   28884,
+   28933,
+   28910,
+   28887
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "duplicates",
+  "policy": "fixed_canary",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   86,
+   82,
+   96,
+   97,
+   93
+  ],
+  "wrong_in_trial": [
+   86,
+   82,
+   96,
+   97,
+   93
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27037,
+   27041,
+   27082,
+   27070,
+   27044
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "duplicates",
+  "policy": "shadow_only",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   28878,
+   28884,
+   28933,
+   28910,
+   28887
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "duplicates",
+  "policy": "harm_budget",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   36,
+   49,
+   47,
+   29,
+   29
+  ],
+  "wrong_in_trial": [
+   36,
+   49,
+   47,
+   29,
+   29
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   28254,
+   27816,
+   28000,
+   28340,
+   28268
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "missing_amounts",
+  "policy": "apply_at_once",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   294,
+   766,
+   842,
+   281,
+   167
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   17000,
+   0,
+   0,
+   18000,
+   22500
+  ],
+  "batches_to_full": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_promoted": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "missing_amounts",
+  "policy": "copy_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   709,
+   759,
+   832,
+   733,
+   521
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   7000,
+   6000,
+   6000,
+   6500,
+   16000
+  ],
+  "batches_to_full": [
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "wrong_promoted": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "fault": "missing_amounts",
+  "policy": "strict_test",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "missing_amounts",
+  "policy": "fixed_canary",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   49,
+   65,
+   55,
+   61,
+   71
+  ],
+  "wrong_in_trial": [
+   49,
+   65,
+   55,
+   61,
+   71
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   25700,
+   25700,
+   25700,
+   25700,
+   25700
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "missing_amounts",
+  "policy": "shadow_only",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wrong_in_trial": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   27500,
+   27500,
+   27500,
+   27500,
+   27500
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "fault": "missing_amounts",
+  "policy": "harm_budget",
+  "error": 1.0,
+  "runs": 5,
+  "wrong": [
+   39,
+   68,
+   52,
+   28,
+   26
+  ],
+  "wrong_in_trial": [
+   39,
+   68,
+   52,
+   28,
+   26
+  ],
+  "leaked_before_detection": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "held": [
+   25906,
+   25693,
+   25701,
+   26442,
+   26817
+  ],
+  "batches_to_full": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "wrong_promoted": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ }
+]

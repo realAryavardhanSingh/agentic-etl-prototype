@@ -1,0 +1,68 @@
+{
+ "note": "12 faults are far too few to rate a language model. These numbers only describe the committed answers.",
+ "answers": 36,
+ "first_right": 36,
+ "any_right": 36,
+ "faults": {
+  "extra_column": {
+   "first_right": 3,
+   "any_right": 3,
+   "runs": 3
+  },
+  "amount_words": {
+   "first_right": 3,
+   "any_right": 3,
+   "runs": 3
+  },
+  "amount_renamed": {
+   "first_right": 3,
+   "any_right": 3,
+   "runs": 3
+  },
+  "amount_text": {
+   "first_right": 3,
+   "any_right": 3,
+   "runs": 3
+  },
+  "cents": {
+   "first_right": 3,
+   "any_right": 3,
+   "runs": 3
+  },
+  "cents_tablet": {
+   "first_right": 3,
+   "any_right": 3,
+   "runs": 3
+  },
+  "labels_swapped": {
+   "first_right": 3,
+   "any_right": 3,
+   "runs": 3
+  },
+  "label_renamed": {
+   "first_right": 3,
+   "any_right": 3,
+   "runs": 3
+  },
+  "columns_swapped": {
+   "first_right": 3,
+   "any_right": 3,
+   "runs": 3
+  },
+  "clock_shift": {
+   "first_right": 3,
+   "any_right": 3,
+   "runs": 3
+  },
+  "duplicates": {
+   "first_right": 3,
+   "any_right": 3,
+   "runs": 3
+  },
+  "missing_amounts": {
+   "first_right": 3,
+   "any_right": 3,
+   "runs": 3
+  }
+ }
+}

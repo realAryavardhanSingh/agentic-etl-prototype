@@ -1,0 +1,32 @@
+[project]
+name = "agentic-etl"
+version = "0.2.0"
+description = "A self-healing data pipeline that limits how many wrong rows a repair on trial can release"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+aws = ["boto3==1.45.8"]
+
+[project.scripts]
+etl = "agentic_etl.cli:main"
+
+[dependency-groups]
+dev = ["hypothesis==6.179.0", "pytest==9.2.0", "ruff==0.17.8", "ty==1.5.0"]
+
+[build-system]
+requires = ["uv_build>=0.11.0,<0.12"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+markers = ["slow: takes more than a few seconds; CI still runs it"]

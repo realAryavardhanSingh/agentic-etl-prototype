@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "a381f048989c8762c24e1caad8463c8718494bbf4bfa2b29307c021da870926f",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"foreign currency for a user group\", \"claim\": \"Amounts for some users, perhaps those with user_id below 4000, arrive in another currency: all four out-of-range sample amounts are exact cent values times 17.25.\", \"state\": \"open\", \"because\": []}, {\"name\": \"scaling in another group\", \"claim\": \"The same factor of 17.25 applies to a group set by device, event type or a mix of these, not by user_id.\", \"state\": \"open\", \"because\": []}, {\"name\": \"real change in spending\", \"claim\": \"Amounts really rose and the data is right as it is.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"user_id\", \"where\": null}, {\"probe\": \"read_notes\"}, {\"probe\": \"sample\", \"where\": {\"all\": [{\"col\": \"user_id\", \"op\": \"<\", \"value\": 4000}, {\"col\": \"amount\", \"op\": \"<\", \"value\": 1000}]}, \"count\": 5}, {\"probe\": \"try_repair\", \"plan\": [{\"action\": \"ScaleColumn\", \"col\": \"amount\", \"factor\": 0.057971014492753624, \"where\": {\"col\": \"user_id\", \"op\": \"<\", \"value\": 4000}}]}]}"
+}

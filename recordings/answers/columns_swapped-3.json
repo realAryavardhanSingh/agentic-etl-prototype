@@ -1,0 +1,20 @@
+{
+ "bundle_sha256": "c1f0457ac11ec93e141ece48a2ac3645365e1e0ad6b61d48da466ca058cf0318",
+ "prompt_sha256": "965cfc32251fb390226afe61a559e6902b71fe347e40a035bf7e4101261a52ef",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 3,
+ "raw_text": "{\"proposals\": [{\"plan\": [{\"action\": \"SwapColumns\", \"a\": \"user_id\", \"b\": \"amount\"}], \"reason\": \"user_id now holds values like 29.96 (median 32.81, close to the usual amount of 33.29), and amount holds four-digit whole numbers (median 5325, close to the usual user_id of 5494). The two columns were exchanged upstream in all rows, so swapping them back restores both. Nothing else has drifted, so no rows need to be held back.\"}]}",
+ "plans": [
+  {
+   "plan": [
+    {
+     "action": "SwapColumns",
+     "a": "user_id",
+     "b": "amount"
+    }
+   ],
+   "reason": "user_id now holds values like 29.96 (median 32.81, close to the usual amount of 33.29), and amount holds four-digit whole numbers (median 5325, close to the usual user_id of 5494). The two columns were exchanged upstream in all rows, so swapping them back restores both. Nothing else has drifted, so no rows need to be held back."
+  }
+ ]
+}

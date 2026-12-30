@@ -1,0 +1,20 @@
+{
+ "bundle_sha256": "de5cbe90d8162929164aa78da8e362a838121d29b9b80a1567936807ddbd31ed",
+ "prompt_sha256": "965cfc32251fb390226afe61a559e6902b71fe347e40a035bf7e4101261a52ef",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"proposals\": [{\"plan\": [{\"action\": \"RenameColumn\", \"old\": \"total_amount\", \"new\": \"amount\"}], \"reason\": \"The upstream program most likely renamed amount to total_amount. The new column is filled and numeric in every row, its median (32.81) is close to the healthy amount median (33.29), and the sample values are plausible dollar amounts in the allowed range. Nothing else indicates a change of unit or meaning, so no rows need to be scaled or held back.\"}]}",
+ "plans": [
+  {
+   "plan": [
+    {
+     "action": "RenameColumn",
+     "old": "total_amount",
+     "new": "amount"
+    }
+   ],
+   "reason": "The upstream program most likely renamed amount to total_amount. The new column is filled and numeric in every row, its median (32.81) is close to the healthy amount median (33.29), and the sample values are plausible dollar amounts in the allowed range. Nothing else indicates a change of unit or meaning, so no rows need to be scaled or held back."
+  }
+ ]
+}

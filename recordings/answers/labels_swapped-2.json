@@ -1,0 +1,44 @@
+{
+ "bundle_sha256": "569710cd908eb1de9fb45edc5be4045d426abb5ead54f0812892473e14405f3e",
+ "prompt_sha256": "965cfc32251fb390226afe61a559e6902b71fe347e40a035bf7e4101261a52ef",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"proposals\": [{\"plan\": [{\"action\": \"MapEnum\", \"col\": \"event_type\", \"mapping\": {\"purchase\": \"view\", \"view\": \"purchase\"}}], \"reason\": \"The shares of view and purchase have traded places (purchase 68% against the usual 5%, view 7% against 70%) while click is unchanged at about 25%. This points to the upstream program swapping the two labels, so swapping them back restores the healthy mix.\"}, {\"plan\": [{\"action\": \"Quarantine\", \"where\": {\"col\": \"event_type\", \"op\": \"==\", \"value\": \"purchase\"}}, {\"action\": \"Quarantine\", \"where\": {\"col\": \"event_type\", \"op\": \"==\", \"value\": \"view\"}}], \"reason\": \"If the relabelling is not a clean swap, the true type of rows now marked purchase or view can't be known from the row itself. Holding both back keeps only the unaffected click rows.\"}]}",
+ "plans": [
+  {
+   "plan": [
+    {
+     "action": "MapEnum",
+     "col": "event_type",
+     "mapping": {
+      "purchase": "view",
+      "view": "purchase"
+     }
+    }
+   ],
+   "reason": "The shares of view and purchase have traded places (purchase 68% against the usual 5%, view 7% against 70%) while click is unchanged at about 25%. This points to the upstream program swapping the two labels, so swapping them back restores the healthy mix."
+  },
+  {
+   "plan": [
+    {
+     "action": "Quarantine",
+     "where": {
+      "col": "event_type",
+      "op": "==",
+      "value": "purchase"
+     }
+    },
+    {
+     "action": "Quarantine",
+     "where": {
+      "col": "event_type",
+      "op": "==",
+      "value": "view"
+     }
+    }
+   ],
+   "reason": "If the relabelling is not a clean swap, the true type of rows now marked purchase or view can't be known from the row itself. Holding both back keeps only the unaffected click rows."
+  }
+ ]
+}

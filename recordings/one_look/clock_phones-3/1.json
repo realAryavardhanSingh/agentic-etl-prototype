@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "8cdb240c00328db6401c3d3a3c82566394b8023398cd526fa7edc8af1bdb6d07",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 3,
+ "raw_text": "{\"suspects\": [{\"name\": \"mobile clock 5 hours ahead\", \"claim\": \"Since version 8 of the mobile app, mobile rows carry an event_timestamp exactly 5 hours ahead, while desktop and tablet rows are right.\", \"state\": \"supported\", \"because\": [\"p1\"]}, {\"name\": \"all rows 3 hours ahead\", \"claim\": \"Every row is 3 hours ahead, as the warehouse clock note might suggest.\", \"state\": \"ruled_out\", \"because\": [\"p1\"]}, {\"name\": \"real change in the world\", \"claim\": \"The timestamps are unusual but right as they are.\", \"state\": \"ruled_out\", \"because\": []}], \"verdict\": \"repair\", \"why\": \"In the sample rows every mobile event is at 14:04 while every desktop and tablet event is at 09:04, a gap of 5 hours. A 5 hour shift on the 60.6% mobile rows gives a mean delay of about 30 - 0.606 * 18000 = -10878 seconds, which matches the observed -10876.6, so the 3.0 hours in the finding is only an average over shifted and unshifted rows; the warehouse note is older and about another system, while the mobile app release is from the same day.\", \"proposals\": [{\"plan\": [{\"action\": \"ShiftTime\", \"col\": \"event_timestamp\", \"hours\": -5, \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"mobile\"}}], \"reason\": \"Only mobile rows are ahead, by exactly 5 hours, so moving only those back restores the true times and leaves desktop and tablet untouched.\", \"cites\": [\"p1\"]}]}"
+}

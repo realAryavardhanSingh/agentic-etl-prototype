@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "9425ee0b850060118128cc6b7c5b2c92702e60af347c2c628665f3300bec2266",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"mobile clock 5 hours ahead\", \"claim\": \"All mobile rows carry an event_timestamp 5 hours too late, for example from a time zone change in the mobile client, while desktop and tablet are right; the mean shift of about 2.92 hours equals 5 hours times the mobile share of 0.584.\", \"state\": \"open\", \"because\": []}, {\"name\": \"shift follows another group\", \"claim\": \"The shift hits only part of the mobile rows, or follows event type or user band rather than device.\", \"state\": \"open\", \"because\": []}, {\"name\": \"all rows shifted\", \"claim\": \"Every row is shifted by about 2.9 hours, whatever its device.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"compare\", \"column\": \"event_timestamp\", \"by\": \"device\", \"where\": null}, {\"probe\": \"compare\", \"column\": \"event_timestamp\", \"by\": \"user_id\", \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"mobile\"}}, {\"probe\": \"try_repair\", \"plan\": [{\"action\": \"ShiftTime\", \"col\": \"event_timestamp\", \"hours\": -5, \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"mobile\"}}]}, {\"probe\": \"read_notes\"}]}"
+}

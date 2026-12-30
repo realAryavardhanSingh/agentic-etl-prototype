@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "6bc1a1f213f7b3ccfd6c32db1cb93199814980cdd90a8fbba34052f0e7d11c97",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"amount in cents\", \"claim\": \"The producer now sends amount as whole cents instead of dollars for all rows, so every value is exactly 100 times too large.\", \"state\": \"open\", \"because\": []}, {\"name\": \"cents in only some groups\", \"claim\": \"Most rows are in cents, but a group of rows (by user band or event type) still arrives in dollars or with another factor, hidden by the overall median.\", \"state\": \"open\", \"because\": []}, {\"name\": \"other unit or currency\", \"claim\": \"Amount changed to another currency or unit whose factor is close to 100 but not exactly 100.\", \"state\": \"open\", \"because\": []}, {\"name\": \"real change in prices\", \"claim\": \"The amounts really rose and the data is right as it is.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"try_repair\", \"plan\": [{\"action\": \"ScaleColumn\", \"col\": \"amount\", \"factor\": 0.01, \"where\": null}]}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"user_id\", \"where\": null}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"event_type\", \"where\": null}, {\"probe\": \"read_notes\"}]}"
+}

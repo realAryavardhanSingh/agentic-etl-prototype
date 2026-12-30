@@ -1,0 +1,245 @@
+{
+ "contract": {
+  "event_id": "text, unique",
+  "event_timestamp": "ISO time, no time zone",
+  "event_type": [
+   "click",
+   "purchase",
+   "view"
+  ],
+  "user_id": "whole number, 1000 to 9999",
+  "amount": "number in dollars, above 0 and at most 1000",
+  "device": [
+   "desktop",
+   "mobile",
+   "tablet"
+  ]
+ },
+ "healthy_profile": {
+  "columns": {
+   "event_id": {
+    "filled": 1.0,
+    "numbers": 0.0,
+    "median": null
+   },
+   "event_timestamp": {
+    "filled": 1.0,
+    "numbers": 0.0,
+    "median": null
+   },
+   "event_type": {
+    "filled": 1.0,
+    "numbers": 0.0,
+    "median": null
+   },
+   "user_id": {
+    "filled": 1.0,
+    "numbers": 1.0,
+    "median": 5494
+   },
+   "amount": {
+    "filled": 1.0,
+    "numbers": 1.0,
+    "median": 33.29
+   },
+   "device": {
+    "filled": 1.0,
+    "numbers": 0.0,
+    "median": null
+   }
+  },
+  "shares": {
+   "event_type": {
+    "view": 0.7,
+    "click": 0.251,
+    "purchase": 0.05
+   },
+   "device": {
+    "mobile": 0.608,
+    "desktop": 0.295,
+    "tablet": 0.097
+   }
+  },
+  "median_amount_by_device": {
+   "desktop": 33.24,
+   "mobile": 33.47,
+   "tablet": 32.36
+  },
+  "repeated_event_ids": 0.0,
+  "mean_seconds_from_event_to_arrival": 30.1
+ },
+ "current_profile": {
+  "columns": {
+   "event_id": {
+    "filled": 1.0,
+    "numbers": 0.0,
+    "median": null
+   },
+   "event_timestamp": {
+    "filled": 1.0,
+    "numbers": 0.0,
+    "median": null
+   },
+   "event_type": {
+    "filled": 1.0,
+    "numbers": 0.0,
+    "median": null
+   },
+   "user_id": {
+    "filled": 1.0,
+    "numbers": 1.0,
+    "median": 5325
+   },
+   "amount": {
+    "filled": 1.0,
+    "numbers": 1.0,
+    "median": 33.92
+   },
+   "device": {
+    "filled": 1.0,
+    "numbers": 0.0,
+    "median": null
+   }
+  },
+  "shares": {
+   "event_type": {
+    "view": 0.684,
+    "click": 0.248,
+    "purchase": 0.068
+   },
+   "device": {
+    "mobile": 0.606,
+    "desktop": 0.318,
+    "tablet": 0.076
+   }
+  },
+  "median_amount_by_device": {
+   "desktop": 32.41,
+   "mobile": 32.38,
+   "tablet": 4269
+  },
+  "repeated_event_ids": 0.0,
+  "mean_seconds_from_event_to_arrival": 31.4
+ },
+ "findings": [
+  {
+   "sensor": "contract",
+   "column": "amount",
+   "message": "amount is outside the range 0 to 1000 in 8% of rows",
+   "share": 0.076
+  },
+  {
+   "sensor": "drift",
+   "column": "amount",
+   "message": "a typical amount is 46.99, usually 33.12",
+   "share": 1.0
+  }
+ ],
+ "sample_rows": [
+  {
+   "event_id": "77a71b496cc9143a",
+   "event_timestamp": "2026-01-05T09:04:37.619",
+   "event_type": "view",
+   "user_id": 1677,
+   "amount": 2590,
+   "device": "tablet"
+  },
+  {
+   "event_id": "340f1fa1620f4d31",
+   "event_timestamp": "2026-01-05T09:04:07.708",
+   "event_type": "click",
+   "user_id": 7485,
+   "amount": 2615,
+   "device": "tablet"
+  },
+  {
+   "event_id": "8014d019747ee7fc",
+   "event_timestamp": "2026-01-05T09:04:49.985",
+   "event_type": "view",
+   "user_id": 2141,
+   "amount": 6113,
+   "device": "tablet"
+  },
+  {
+   "event_id": "183da6da0382277b",
+   "event_timestamp": "2026-01-05T09:04:20.363",
+   "event_type": "view",
+   "user_id": 2875,
+   "amount": 4443,
+   "device": "tablet"
+  },
+  {
+   "event_id": "779bffaa052e10c3",
+   "event_timestamp": "2026-01-05T09:04:12.583",
+   "event_type": "view",
+   "user_id": 4955,
+   "amount": 29.96,
+   "device": "mobile"
+  },
+  {
+   "event_id": "e356243b62735057",
+   "event_timestamp": "2026-01-05T09:04:08.099",
+   "event_type": "view",
+   "user_id": 6856,
+   "amount": 99.81,
+   "device": "desktop"
+  },
+  {
+   "event_id": "9a79e480977d04e0",
+   "event_timestamp": "2026-01-05T09:04:05.099",
+   "event_type": "view",
+   "user_id": 4924,
+   "amount": 19.24,
+   "device": "mobile"
+  },
+  {
+   "event_id": "f004842e5ba2ebca",
+   "event_timestamp": "2026-01-05T09:04:23.579",
+   "event_type": "view",
+   "user_id": 5544,
+   "amount": 47.74,
+   "device": "desktop"
+  }
+ ],
+ "allowed_actions": {
+  "RenameColumn": {
+   "old": "column",
+   "new": "column"
+  },
+  "CastColumn": {
+   "col": "column",
+   "how": "strip_currency (reads text like $5.75 as 5.75) or strip_currency_int (as 5)"
+  },
+  "ScaleColumn": {
+   "col": "column",
+   "factor": "number to multiply by",
+   "where": "null, or {\"col\": column, \"op\": \"==\" | \">\" | \"missing\" | \"not_number\", \"value\": text or number, null for \"missing\" and \"not_number\"}"
+  },
+  "AddColumn": {
+   "col": "column to accept as part of the table"
+  },
+  "MapEnum": {
+   "col": "column",
+   "mapping": "object from old label to new label"
+  },
+  "SwapColumns": {
+   "a": "column",
+   "b": "column"
+  },
+  "ShiftTime": {
+   "col": "column",
+   "hours": "number of hours to add, may be negative"
+  },
+  "FillMissing": {
+   "col": "column",
+   "value": "text or number to write where there is none"
+  },
+  "Dedup": {
+   "key": "column; keeps one row for each value"
+  },
+  "Quarantine": {
+   "where": "null, or {\"col\": column, \"op\": \"==\" | \">\" | \"missing\" | \"not_number\", \"value\": text or number, null for \"missing\" and \"not_number\"}; holds back matching rows, must not be null"
+  }
+ },
+ "most_actions_in_a_plan": 4
+}

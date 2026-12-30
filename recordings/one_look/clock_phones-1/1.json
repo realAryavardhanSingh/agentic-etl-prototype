@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "8cdb240c00328db6401c3d3a3c82566394b8023398cd526fa7edc8af1bdb6d07",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"mobile clock 5 hours ahead\", \"claim\": \"Since version 8 of the app, mobile rows carry an event_timestamp exactly 5 hours too late, while desktop and tablet rows are right.\", \"state\": \"supported\", \"because\": [\"p1\"]}, {\"name\": \"all rows 3 hours ahead\", \"claim\": \"Every row is shifted by 3 hours, as the sensor message and the warehouse note suggest.\", \"state\": \"ruled_out\", \"because\": []}, {\"name\": \"warehouse clock\", \"claim\": \"The warehouse system clock that runs 3 hours ahead caused the shift; the note is from 2025-12-19 and is about another system, and the sample rows show no 3-hour shift.\", \"state\": \"ruled_out\", \"because\": [\"p1\"]}], \"verdict\": \"repair\", \"why\": \"In the sample rows all mobile events are stamped 14:04 while desktop and tablet events are stamped 09:04, so only mobile is shifted, by 5 hours. The 3.0 hours is just an average: 0.606 mobile share times 18000 s is 10908 s, which matches the observed change in mean delay of about 10907 s, and the mobile team released version 8 the same day.\", \"proposals\": [{\"plan\": [{\"action\": \"ShiftTime\", \"col\": \"event_timestamp\", \"hours\": -5, \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"mobile\"}}], \"reason\": \"Moving only the mobile rows back by 5 hours brings them in line with the other devices and restores the normal delay of about 30 seconds.\", \"cites\": [\"p1\"]}]}"
+}
