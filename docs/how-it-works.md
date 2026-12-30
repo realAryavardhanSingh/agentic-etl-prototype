@@ -13,7 +13,7 @@ Rows arrive in batches of 500. When the sensors find something, the stream stops
 | `healthy` | All rows flow. 30 random rows per batch are checked against the truth. |
 | `trial` | A repair is on trial. Some rows go out, the rest are held. Checks arrive 3 batches late. |
 | `replaying` | The repair was accepted. New rows flow, and held rows follow. |
-| `escalated` | Three repairs failed, or time ran out. Everything is held until a person decides. |
+| `escalated` | Three repairs failed, there was none, or time ran out. Everything is held until a person decides. |
 
 A repair is a list of actions from [`repairs.py`](../src/agentic_etl/repairs.py), such as "multiply this column by this number" or "rename this column". Anything else in an agent's answer is refused. Rows that break the contract after the repair are held for every policy.
 
@@ -56,6 +56,14 @@ If W reaches 100 while A is at most 75, then M is at least exp(100 · λ − 75 
 
 The benchmark tries to break this with repairs of the worst possible share of wrong rows. See ["Does the limit hold?"](../results/README.md#does-the-limit-hold) for what it found.
 
+### Learning doesn't weaken it
+
+After a rejection the agent sees up to 30 rows that the checks have looked up, and may propose something new. The limit still holds. The new repair is chosen before any of its own checks, it starts with an empty account and its own share of the error, and there are never more than three repairs in one budget. Step 1 only needs that, and step 2 allows every way of choosing that uses what is already known. A test with an agent that always finds another wrong repair measures it.
+
+### A person opens a second budget
+
+When a person picks a repair, a new controller starts with 100 rows of its own. The claim then holds for each of the two budgets, so one incident can let up to 200 wrong rows out. The log says who signed for the second one.
+
 ## What the limit assumes
 
 - The share θ stays the same during the trial, and rows are wrong independently of each other.
@@ -65,6 +73,30 @@ The benchmark tries to break this with repairs of the worst possible share of wr
 It says nothing about wrong rows that went out before the sensors noticed, or after a repair was accepted. After that, the contract and drift sensors no longer decide anything. Only an alarm (a CUSUM test of 1% wrong against 10% wrong, in [`watch.py`](../src/agentic_etl/watch.py)) can stop the stream and take the rows back.
 
 If the producer goes back to normal in the middle of a trial, θ jumps, and the first assumption is gone. The results page lists what that costs.
+
+## How the agent investigates
+
+The agent never gets the table. It works at a desk that answers five kinds of questions about one held batch:
+
+| Question | Answer |
+| --- | --- |
+| `compare` | one column by device, kind of event or account number: now and on healthy days |
+| `sample` | up to five rows, as they arrived |
+| `try_repair` | a repair on a copy: how many rows are usable, and what still looks off |
+| `read_notes` | the producer's change log |
+| `recall` | up to three past incidents that set off similar sensors |
+
+It may ask four questions in each of two rounds, keeps a list of suspects, and closes each one with the tests that speak for or against it. Then it answers: up to three repairs, "the data is right", or "a person has to decide". An answer that isn't in this form is refused, and if none is left the pipeline hands over.
+
+`try_repair` counts as clean if at least half of the rows are usable and no group of rows looks unusual. It compares averages and spread in 32 groups. So it can be wrong: a repair may bring the averages back and spoil the rows. That is why a clean copy only earns a trial.
+
+## The search without AI
+
+The opponent of the AI is a beam search. It looks at the same 32 groups, derives the next actions from what is off (a factor, a number of hours, a new label), scores each plan by how far the repaired rows are from healthy ones, and keeps the three best plans of each length. After a rejection it keeps only plans that fit the checked rows, and takes exact factors from them. It never fills in values, because a made-up value can only be right by chance.
+
+## The memory
+
+A repair that passed its trial is stored with the names of the sensors that had fired. If a later incident sets off similar sensors, the search tries the old repair on a copy and keeps it only if the result is clean. The AI has to ask for past incidents, and gets them as repairs to test. A case whose repair fails two trials is dropped.
 
 ## Putting held rows back
 

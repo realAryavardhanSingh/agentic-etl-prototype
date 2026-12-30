@@ -113,9 +113,11 @@ export function sentence({ probe, found }) {
     }
     case "read_notes":
       return ["Read the shop’s change log:", ...found.notes.map((n) => `${n.author}: ${n.text}`)];
-    default: {
+    case "recall": {
       const past = found.cases.map((c) => describe(c.plan));
       return [past.length ? `Looked for past incidents like this one. Then it helped to ${list(past)}.` : "Looked for past incidents like this one: none."];
     }
+    default:
+      return ["Asked for something that isn't allowed, and got no answer."];
   }
 }

@@ -1,24 +1,28 @@
-# What if the AI's repair is wrong?
+# Self-Healing Data Pipeline with an AI Repair Agent and Human Handoff
 
 [![CI](https://github.com/realAryavardhanSingh/agentic-etl-prototype/actions/workflows/ci.yml/badge.svg)](https://github.com/realAryavardhanSingh/agentic-etl-prototype/actions/workflows/ci.yml)
 
-A data pipeline that repairs itself: an AI agent proposes the repair, and a **harm budget** limits how many wrong rows can reach anyone while that repair is on trial.
+A data pipeline that repairs itself: an AI agent investigates and proposes the repair, and a **harm budget** limits how many wrong rows can reach anyone while that repair is on trial. When the agent is stuck, a person takes over.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/demo-dark.png">
-  <img src="docs/img/demo.png" alt="The demo after a run. On the left, the harm budget let 66 wrong rows through, drawn as crosses inside an outlined block of 100. On the right, one test on a copy let 620 through, which fills the block and spills over into six more.">
+  <img src="docs/img/demo.png" alt="The demo after a run with an agent that is always wrong. On the left, the harm budget let 66 wrong rows through, drawn as crosses inside an outlined block of 100. On the right, one test on a copy let 620 through, which fills the block and spills over into six more.">
 </picture>
 
-## What happens in the demo
+## What it does
 
-A shop starts to send its amounts in cents instead of dollars, and tells nobody.
+A shop changes something in its data and tells nobody. Say, old accounts are suddenly billed in pesos.
 
-1. **Sensors** notice that the numbers look wrong and stop the stream.
-2. An **agent** gets the evidence and proposes up to three repairs from a short, fixed list. It never writes code.
-3. The **controller** lets a few repaired rows through, has a random sample of rows checked, and opens further only as fast as the checks allow. A bad repair is thrown out and its rows are taken back.
-4. If all three repairs fail, a person takes over.
+1. **Notice.** Sensors see that the numbers look wrong and stop the stream. Every row is held.
+2. **Investigate.** The agent asks a few typed questions about the held rows, keeps a list of suspects and rules them out with tests. Then it picks a repair from a short, fixed list. It never writes code.
+3. **Try a little.** The controller lets a few repaired rows through, has a random sample checked, and opens further only as fast as the checks allow. A bad repair is thrown out and its rows are taken back.
+4. **Learn or hand over.** After a rejection the agent looks again at the rows that were checked. If three repairs fail, or there is none, a person gets a report and decides. The person's repair goes on trial too.
+5. **Remember.** A repair that passed its trial is remembered. Next time it is one more suspect to check, not an answer.
 
-In the picture the agent is wrong on purpose, every time. You can pick another fault, change how often the agent is wrong, use recorded answers of a real AI model, and compare the harm budget with five other ways of handling a repair.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/case-dark.png">
+  <img src="docs/img/case.png" alt="The case board of one recorded investigation. Accounts 1000 to 3999 are at 17 to 19 times the usual amount. After 4 tests one suspect is supported, a foreign currency for a group of users, and two are ruled out. The answer: multiply amount by 0.057971 where user_id is below 4000.">
+</picture>
 
 The site isn't switched on yet; run it locally with these two commands (after the [set-up](#run-it-yourself)):
 
@@ -27,29 +31,11 @@ uv run python scripts/build_site.py --out dist
 python3 -m http.server 8000 --directory dist
 ```
 
-Then open <http://localhost:8000>. The page runs the same Python code as the tests, in your browser.
-
-## How it fits together
-
-```mermaid
-flowchart LR
-  G[Event source and<br>fault injector] --> S[Sensors:<br>contract and drift]
-  S -->|healthy| T[(Released rows)]
-  S -->|incident| Q[(Held rows)]
-  S -->|evidence| A[Agent: up to<br>3 typed repairs]
-  A --> C{Harm budget<br>controller}
-  Q --> C
-  C -->|a few rows,<br>then more| T
-  C -->|rejected| H[Next repair,<br>or a person]
-  T --> U[Checks on a<br>random sample]
-  U -->|3 batches late| C
-  C --> L[(Log with<br>chained hashes)]
-  Q -->|replay loop with<br>a gain limit| T
-```
-
-The controller works with the highest share of wrong rows that the checks still allow, and releases only as many rows as fit the budget at that share. [How it works](docs/how-it-works.md) has the maths, the proof sketch and the assumptions.
+Then open <http://localhost:8000>. It starts with three stories: the AI works it out, the agent is wrong on purpose, and you're on call. The page runs the same Python code as the tests, in your browser.
 
 ## Results
+
+### Does the harm budget hold?
 
 <!-- results:start -->
 An agent that is wrong half of the time, 5,000 incidents of up to 30,000 rows, the same ones for every line:
@@ -118,10 +104,21 @@ The agents:
 
 ## What is new, and what isn't
 
-Spotting broken data, asking a language model for a repair, testing a repair on a copy, holding rows back, rolling back and keeping a log are all common. So are statistical tests during staged software releases.
+Most of the parts are known. Agents that repair data pipelines and test their patches on a copy exist [[4](#references)], and so do products that investigate, test on a copy and ask a person for approval [[5](#references)]. Watching a staged release with statistics that may be read at any time is common for software [[2](#references), [3](#references)], and there is a risk budget for the actions of AI agents [[6](#references)]. Past incidents have been used as evidence for new ones [[7](#references)].
 
-- **A harm budget for data repairs.** I found no data-repair system among the ones I read that puts a numeric limit on wrong rows while a repair is on trial.
-- **A benchmark that turns the agent bad on purpose.** The question isn't how often the agent is right. It is what reaches people when it is wrong.
+- **A harm budget for data repairs.** I found no data-repair system among the ones I read that puts a numeric limit on wrong rows while a repair is on trial. The bound behind it is a confidence sequence [[1](#references)].
+- **Investigation, memory and handoff under one limit.** Whatever the agent finds, remembers or learns, and whatever the person decides, goes through the same kind of trial.
+- **A benchmark that turns the agent bad on purpose,** and an opponent without AI. The question isn't only how often the agent is right. It is what reaches people when it is wrong.
+
+These works shaped the design:
+
+- An investigation goes from suspects to tests, as engineers are taught to do it [[8](#references)]. Language models tend to stall or to stick to an early guess [[9](#references)], so there are only two rounds, and a suspect is closed with a test. A right diagnosis without evidence is a known problem [[10](#references)], so the evaluation counts it.
+- A search looks several plans ahead, as others have done with a model's own thoughts [[11](#references)]. Here it is the opponent without AI.
+- Testing and repairing are both ways to learn what is broken [[12](#references)]. A trial does both.
+- The memory follows the cycle of case-based reasoning [[13](#references)]. Agents tend to repeat what a similar memory says [[14](#references)], and a memory can be poisoned [[15](#references)], so a remembered repair has to pass the tests again.
+- Models differ in when they hand over [[16](#references)], so the pipeline hands over after three failures whatever the model thinks. The report has the form of a blameless postmortem [[17](#references)]. The suggestion stays hidden until you ask for it, because people follow a machine's advice less blindly if they have to think before they see it [[18](#references)].
+- Each action has a contract: what it needs and what it may touch [[19](#references)]. The scorecard uses an error budget policy [[20](#references)].
+- Text in the data can carry orders, and agents can fall for them [[21](#references)]. An agent that can only choose from a fixed list has little to misuse [[22](#references)].
 
 ## What can break it
 
@@ -129,7 +126,8 @@ Spotting broken data, asking a language model for a repair, testing a repair on 
 - **Wrong rows have to be spread evenly.** The limit assumes that a wrong repair spoils rows independently, at a steady rate.
 - **The checks have to be right** and pick rows at random. In a real pipeline somebody has to provide a source of truth for a few rows per batch.
 - **Some damage is outside the budget:** rows that got out before the sensors noticed anything, and rows after a repair was accepted. A separate alarm watches the second kind.
-- **Some faults stay invisible.** A fault that touches fewer than 1% of the rows is below the line the sensors look for. One of the 13 faults is there to show it.
+- **A person's decision opens a second budget.** One incident can then cost up to 200 wrong rows.
+- **Some faults stay invisible.** A fault that touches fewer than 1% of the rows is below the line the sensors look for. One of the 13 simpler faults is there to show it.
 
 All data here is generated. Nothing was run against AWS, Databricks or a live model: [`adapters/s3.py`](src/agentic_etl/adapters/s3.py) is tested with a stand-in only.
 
@@ -140,9 +138,12 @@ You need [uv](https://docs.astral.sh/uv/), and [Node.js](https://nodejs.org) for
 ```sh
 uv sync                          # set up Python
 uv run etl run                   # break the pipeline once, in the terminal
-uv run etl run --fault clock_shift --agent recorded
+uv run etl run --fault pesos_old_accounts --agent recorded
+uv run etl run --fault most_missing --agent search
 uv run pytest                    # the tests
-uv run etl bench                 # measure everything again (a few minutes)
+uv run etl bench                 # measure the harm budget again (a few minutes)
+uv run etl bench --agents        # and the agents (about ten minutes)
+uv run etl scorecard --all
 
 npm ci                           # for the website
 uv run python scripts/build_site.py --out dist
@@ -156,21 +157,46 @@ Every decision in the log and on the site carries a label:
 
 | Label | Meaning |
 | --- | --- |
-| `Recorded AI answer` | A language model answered once, and [the raw answer](recordings/answers) is stored with hashes of the question. Nothing is called when you run it. |
-| `Rule-based, no AI` | Plain rules, written with the faults in view, so their score says little. |
+| `Recorded AI answer` | A language model answered once, and the raw answer is stored with hashes of the question ([one look](recordings/answers), [investigations](recordings/investigations)). Nothing is called when you run it. |
+| `Search, no AI` | A beam search over repairs, guided by statistics of the rows. |
+| `Rule-based, no AI` | Plain rules, written with the simpler faults in view, so their score says little. |
 | `Simulated agent` | A random choice between right and wrong repairs, at the error rate you set. |
+| `Decided by a person` | What somebody chose after a handoff. |
 | `Live AI answer` | Reserved for a live model. This version doesn't have one. |
 
-The recorded model saw [one evidence file](recordings/bundles) at a time, three times for each of the 12 faults the sensors can see. <!-- recorded:start -->Its top proposal was right in 36 of 36 answers. The evidence made that easy, and 12 faults are far too few to rate a model.<!-- recorded:end -->
+For the 12 simpler faults that the sensors can see, the recorded model saw [one evidence file](recordings/bundles) at a time, three times each. <!-- recorded:start -->Its top proposal was right in 36 of 36 answers. The evidence made that easy, and 12 faults are far too few to rate a model.<!-- recorded:end -->
 
-## History
+## How it is documented
 
-The first version of this project (January 2026) had the idea of a pipeline as a control loop, but it was a sketch. Its agent printed ready-made answers and applied nothing, it needed an AWS bucket, and one of its quality rules checked a column that didn't exist. This version keeps the idea, the event data and the "chaos monkey" that breaks it. The old code is in the git history.
+- [How it works](docs/how-it-works.md): the maths, the proof sketch, the assumptions, and how the agent, the memory and the search work.
+- [Architecture](docs/architecture.md): the parts, the states and one incident, as diagrams.
+- [Evaluation](docs/evaluation.md): how good the agents are, and what the numbers can't show.
+- [Decisions](docs/adr/README.md): eight of them, each with what was given up.
+- [Threat model](docs/threat-model.md): what an attacker could write into the data, and what happens then.
 
-## Sources
+This is the second version of the project. The one from January 2026 was a sketch: its agent printed ready-made answers and applied nothing. The idea of a pipeline as a control loop, the event data and the "chaos monkey" that breaks it come from there, and the old code is in the git history. The website runs on [Pyodide](https://pyodide.org) (Mozilla Public License 2.0).
 
-- S. R. Howard, A. Ramdas, J. McAuliffe, J. Sekhon, [Time-uniform, nonparametric, nonasymptotic confidence sequences](https://arxiv.org/abs/1810.08240): bounds that stay valid however often you look.
-- Z. Zhao, M. Liu, A. Deb, [Safely and quickly deploying new features with a staged rollout framework](https://arxiv.org/abs/1905.10493), and M. Lindon, C. Sanden, V. Shirikian, [Rapid regression detection in software deployments through sequential testing](https://arxiv.org/abs/2205.14762): the same worry, for software releases.
-- [AegisFlow](https://arxiv.org/abs/2610.06971): agents that repair data pipelines and test their patches on a copy.
-- [G-CARB](https://arxiv.org/abs/2610.05563): a risk budget for the actions of AI agents.
-- The website runs on [Pyodide](https://pyodide.org) (Mozilla Public License 2.0).
+## References
+
+1. S. R. Howard, A. Ramdas, J. McAuliffe, J. Sekhon, [Time-uniform, nonparametric, nonasymptotic confidence sequences](https://arxiv.org/abs/1810.08240), 2018.
+2. Z. Zhao, M. Liu, A. Deb, [Safely and Quickly Deploying New Features with a Staged Rollout Framework Using Sequential Test and Adaptive Experimental Design](https://arxiv.org/abs/1905.10493), 2019.
+3. M. Lindon, C. Sanden, V. Shirikian, [Rapid Regression Detection in Software Deployments through Sequential Testing](https://arxiv.org/abs/2205.14762), 2022.
+4. M. B. Awan, Z. Hussain, A. Shahid, [AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems](https://arxiv.org/abs/2610.06971), 2026.
+5. A. Monahan, [Your Data Pipelines Should Fix Themselves](https://motherduck.com/blog/your-data-pipelines-should-fix-themselves/), MotherDuck blog, 2026.
+6. Z. Yu, V. Partovi Nia, Y. Gu, M. Asgharian, [G-CARB: Graph-Localized Conformal Agent Risk Budget for Compositional Harm](https://arxiv.org/abs/2610.05563), 2026.
+7. Y. Chen et al., [Automatic Root Cause Analysis via Large Language Models for Cloud Incidents](https://arxiv.org/abs/2305.15778), 2023.
+8. C. Jones, [Effective Troubleshooting](https://sre.google/sre-book/effective-troubleshooting/), in *Site Reliability Engineering*, O'Reilly, 2016.
+9. E. Riddell et al., [Stalled, Biased, and Confused: Uncovering Reasoning Failures in LLMs for Cloud-Based Root Cause Analysis](https://arxiv.org/abs/2601.22208), 2026.
+10. T. S. T. Kwok, X. Lin, Y. Luo, [DataTrace: Benchmarking Data Agents for Evidence-Grounded Root-Cause Localization](https://arxiv.org/abs/2611.18926), 2026.
+11. S. Yao et al., [Tree of Thoughts: Deliberate Problem Solving with Large Language Models](https://arxiv.org/abs/2305.10601), 2023.
+12. J. S. Breese, D. Heckerman, [Decision-Theoretic Troubleshooting: A Framework for Repair and Experiment](https://arxiv.org/abs/1302.3563), 1996.
+13. A. Aamodt, E. Plaza, [Case-Based Reasoning: Foundational Issues, Methodological Variations, and System Approaches](https://doi.org/10.3233/AIC-1994-7104), *AI Communications* 7(1), 1994.
+14. Z. Xiong et al., [How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior](https://arxiv.org/abs/2505.16067), 2025.
+15. S. S. Srivastava, H. He, [MemoryGraft: Persistent Compromise of LLM Agents via Poisoned Experience Retrieval](https://arxiv.org/abs/2512.16962), 2025.
+16. M. DosSantos DiSorbo, H. Ju, [Act or Escalate? Evaluating Escalation Behavior in Automation with Language Models](https://arxiv.org/abs/2604.08588), 2026.
+17. J. Lunney, S. Lueder, [Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/), in *Site Reliability Engineering*, O'Reilly, 2016.
+18. Z. Buçinca, M. B. Malaya, K. Z. Gajos, [To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-assisted Decision-making](https://arxiv.org/abs/2102.09692), 2021.
+19. B. Meyer, [Applying "Design by Contract"](https://doi.org/10.1109/2.161279), *IEEE Computer* 25(10), 1992.
+20. S. Thurgood, [Example Error Budget Policy](https://sre.google/workbook/error-budget-policy/), in *The Site Reliability Workbook*, O'Reilly, 2018.
+21. Q. Zhan, Z. Liang, Z. Ying, D. Kang, [InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents](https://arxiv.org/abs/2403.02691), 2024.
+22. L. Beurer-Kellner et al., [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837), 2025.

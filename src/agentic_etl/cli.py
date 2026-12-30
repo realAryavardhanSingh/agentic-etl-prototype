@@ -10,7 +10,7 @@ from typing import Any
 from agentic_etl import bench, bench_agents, scorecard
 from agentic_etl.engine import Scenario, run
 from agentic_etl.faults import FAULTS
-from agentic_etl.hard_faults import HARD
+from agentic_etl.hard_faults import HARD, every_fault
 from agentic_etl.params import Params
 from agentic_etl.policies import POLICIES
 from agentic_etl.recordings import FOLDER, RUNS, SEED, save_answer, save_step, sha256, to_text
@@ -36,10 +36,17 @@ def write_json(path: Path, data: Any) -> None:
 def run_command(args: argparse.Namespace) -> None:
     seed = args.seed or (SEED if args.agent == "recorded" else "demo")
     scenario = Scenario(
-        args.fault, args.policy, args.agent, args.error, seed, revert_at=args.revert_at
+        args.fault,
+        args.policy,
+        args.agent,
+        args.error,
+        seed,
+        revert_at=args.revert_at,
+        learn=args.policy == "harm_budget",
     )
     trace = run(scenario, Params())
-    print(f"{FAULTS[args.fault].title}. {FAULTS[args.fault].story}\n")
+    fault = every_fault(args.fault)
+    print(f"{fault.title}. {fault.story}\n")
     for entry in trace.ledger.entries:
         label = f"  [{entry.label}]" if entry.label else ""
         print(f"batch {entry.data['k']:>2}  {entry.text}{label}")
@@ -50,6 +57,8 @@ def run_command(args: argparse.Namespace) -> None:
         f"Rows held on arrival: {t.held:,} of {trace.rows_in:,}. "
         f"Log intact: {trace.ledger.verify()}."
     )
+    if trace.handoff:
+        print(f"\n# For the person on call\n\n{trace.handoff.to_markdown()}")
 
 
 def bench_command(args: argparse.Namespace) -> None:
@@ -176,9 +185,9 @@ def parser() -> argparse.ArgumentParser:
     commands = top.add_subparsers(required=True, metavar="command")
 
     one = commands.add_parser("run", help="break the pipeline once and watch it")
-    one.add_argument("--fault", choices=FAULTS, default="cents")
+    one.add_argument("--fault", choices=(*FAULTS, *HARD), default="cents")
     one.add_argument("--policy", choices=POLICIES, default="harm_budget")
-    one.add_argument("--agent", choices=("dial", "rules", "recorded"), default="dial")
+    one.add_argument("--agent", choices=("dial", "rules", "recorded", "search"), default="dial")
     one.add_argument("--error", type=float, default=0.5, help="how often the dial agent is wrong")
     one.add_argument("--seed")
     one.add_argument("--revert-at", type=int, help="batch where the producer goes back to normal")

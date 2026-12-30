@@ -73,6 +73,23 @@ def test_no_big_words(page):
         assert word not in text
 
 
+def test_every_reference_is_cited_and_every_citation_has_one():
+    text, references = README.split("\n## References\n")
+    cited = [int(n) for n in re.findall(r"\[(\d+)\]\(#references\)", text)]
+    listed = [int(n) for n in re.findall(r"^(\d+)\. .+\]\(https://", references, re.M)]
+    assert listed == list(range(1, len(listed) + 1))
+    assert set(cited) == set(listed)
+
+
+def test_the_case_board_is_described_with_its_own_numbers():
+    lanes = read("site/traces/pesos_old_accounts-recorded.json")["lanes"]
+    found = lanes[0]["investigations"][0]
+    states = [s["state"] for s in found["suspects"]]
+    text = README.split("alt=")[2].split(">")[0]
+    assert f"After {len(found['tests'])} tests" in text
+    assert (states.count("supported"), states.count("ruled_out")) == (1, 2)
+
+
 @pytest.mark.parametrize("page", PAGES, ids=lambda p: str(p.relative_to(ROOT)))
 def test_every_link_inside_the_repository_works(page):
     text = page.read_text(encoding="utf-8")
