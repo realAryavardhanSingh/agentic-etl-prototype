@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "a5f860fe70711266f67e09a0f62d0228adb36b361af05b092d3ffd91218f20f1",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"mobile clock 5 hours ahead\", \"claim\": \"Only mobile rows carry timestamps about 5 hours too late, perhaps a time zone change in the mobile producer; at a 0.606 share this gives the 3.0 hour average.\", \"state\": \"open\", \"because\": []}, {\"name\": \"all rows shifted 3 hours\", \"claim\": \"Every row is shifted by the same 3 hours, as the sensor message suggests; the sample rows speak against it.\", \"state\": \"open\", \"because\": []}, {\"name\": \"shift limited to another group\", \"claim\": \"The shift follows only part of the mobile rows, or another field such as user_id or event_type, rather than all mobile rows.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"compare\", \"column\": \"event_timestamp\", \"by\": \"device\", \"where\": null}, {\"probe\": \"compare\", \"column\": \"event_timestamp\", \"by\": \"user_id\", \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"mobile\"}}, {\"probe\": \"try_repair\", \"plan\": [{\"action\": \"ShiftTime\", \"col\": \"event_timestamp\", \"hours\": -5, \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"mobile\"}}]}, {\"probe\": \"read_notes\"}]}"
+}

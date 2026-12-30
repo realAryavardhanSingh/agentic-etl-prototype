@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "ea1a9ae25beb834377a7f117c35b3954c35d0751dcddfbdfde64fbcf91fc5234",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"amount sent as currency text\", \"claim\": \"The producer now writes amount as text with a dollar sign and four decimals, probably since the export service moved to a new library, while the values themselves are still dollars.\", \"state\": \"supported\", \"because\": [\"p1\"]}, {\"name\": \"hidden change of value or scale\", \"claim\": \"Besides the new text format, the amounts of all rows or of one group were also scaled; the few sample values look a little low but are in the normal dollar range, and no test has checked this.\", \"state\": \"open\", \"because\": []}], \"verdict\": \"repair\", \"why\": \"Every amount is text like $29.9600 instead of a number, and the change log notes a new export library on the same day, which fits a pure format change. The sample values are plausible dollar amounts and the other columns look close to healthy, but the parsed amounts have not been checked by group, so the trial on live rows must confirm the values.\", \"proposals\": [{\"plan\": [{\"action\": \"CastColumn\", \"col\": \"amount\", \"how\": \"strip_currency\"}], \"reason\": \"Removing the dollar sign and reading the text as a decimal number restores the contract type and keeps the full value, whereas strip_currency_int would lose the cents.\", \"cites\": [\"p1\"]}]}"
+}

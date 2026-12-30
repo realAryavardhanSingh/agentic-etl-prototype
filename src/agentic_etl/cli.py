@@ -7,12 +7,12 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from agentic_etl import bench
+from agentic_etl import bench, bench_agents
 from agentic_etl.engine import Scenario, run
 from agentic_etl.faults import FAULTS
 from agentic_etl.params import Params
 from agentic_etl.policies import POLICIES
-from agentic_etl.recordings import FOLDER, RUNS, SEED, save_answer, to_text
+from agentic_etl.recordings import FOLDER, RUNS, SEED, save_answer, save_step, sha256, to_text
 from agentic_etl.report import fill_front_page, front_page_parts, results_readme
 from agentic_etl.web_api import handle
 
@@ -82,6 +82,12 @@ def trace_requests(fault: str) -> dict[str, dict[str, Any]]:
 
 
 def record_command(args: argparse.Namespace) -> None:
+    if args.next:
+        next_questions(args.asked, args.runs)
+        return
+    if args.take:
+        take_answer(args.asked, args.take, args.answer, args.date)
+        return
     if args.bundles:
         for fault in bench.VISIBLE:
             path = FOLDER / "bundles" / f"{fault}.json"
@@ -93,6 +99,36 @@ def record_command(args: argparse.Namespace) -> None:
         save_answer(FOLDER, args.fault, args.run, raw, args.date)
     if args.score:
         write_json(ROOT / "results" / "recorded_agent.json", bench.recorded_score())
+
+
+def next_questions(folder: Path, runs: int) -> None:
+    """Writes every open question to a file whose name says nothing about the fault."""
+    folder.mkdir(parents=True, exist_ok=True)
+    prompt = (FOLDER / "investigate.md").read_text(encoding="utf-8")
+    wanted = [item for item in bench_agents.recordings() if item.run <= runs]
+    found = bench.in_parallel(bench_agents.open_step, wanted)
+    index = {}
+    for item, step in zip(wanted, found, strict=True):
+        if step is None:
+            continue
+        number, question = step
+        name = sha256(f"{item.kind}/{item.key}/{number}")[:10]
+        index[name] = {"kind": item.kind, "key": item.key, "step": number}
+        (folder / f"{name}.md").write_text(f"{prompt}\n{question}", encoding="utf-8")
+        (folder / f"{name}.question").write_text(question, encoding="utf-8")
+    write_json(folder / ".index.json", index)
+    print(f"{len(index)} open questions: {' '.join(index)}")
+
+
+def take_answer(folder: Path, name: str, answer: Path, day: str) -> None:
+    item = json.loads((folder / ".index.json").read_text(encoding="utf-8")).get(name)
+    if item is None:
+        raise ValueError(f"there is no open question {name!r}")
+    prompt = (FOLDER / "investigate.md").read_text(encoding="utf-8")
+    question = (folder / f"{name}.question").read_text(encoding="utf-8")
+    raw = answer.read_text(encoding="utf-8")
+    where = FOLDER / item["kind"]
+    print(f"wrote {save_step(where, prompt, item['key'], item['step'], question, raw, day)}")
 
 
 def parser() -> argparse.ArgumentParser:
@@ -124,6 +160,10 @@ def parser() -> argparse.ArgumentParser:
     record.add_argument("--fault", choices=bench.VISIBLE)
     record.add_argument("--run", type=int, choices=range(1, RUNS + 1))
     record.add_argument("--date", help="day of the recording, YYYY-MM-DD")
+    record.add_argument("--next", action="store_true", help="write the questions still open")
+    record.add_argument("--runs", type=int, default=bench_agents.RUNS, help="only runs up to this")
+    record.add_argument("--take", metavar="KEY", help="store --answer for this open question")
+    record.add_argument("--asked", type=Path, default=FOLDER / "_ask", help="folder of questions")
     record.add_argument("--score", action="store_true", help="write results/recorded_agent.json")
     record.set_defaults(do=record_command)
     return top

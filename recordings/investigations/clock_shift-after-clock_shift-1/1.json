@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "197a37092bfc67af961c95ec10a6e97ec396e9a3f13bea65177744ab11ec1bb0",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"timestamps in another time zone\", \"claim\": \"The producer began writing event_timestamp in a zone 5 hours ahead of the usual one, so every row needs exactly -5 hours.\", \"state\": \"open\", \"because\": []}, {\"name\": \"only some groups shifted, or by different amounts\", \"claim\": \"The 5 hour average hides groups with a different offset, so one shift for all rows would be wrong for some of them.\", \"state\": \"open\", \"because\": []}, {\"name\": \"arrival clock is wrong\", \"claim\": \"The event times are right and the pipeline's own arrival clock is 5 hours behind, so the data should not be changed.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"try_repair\", \"plan\": [{\"action\": \"ShiftTime\", \"col\": \"event_timestamp\", \"hours\": -5, \"where\": null}]}, {\"probe\": \"compare\", \"column\": \"event_timestamp\", \"by\": \"device\", \"where\": null}, {\"probe\": \"read_notes\"}, {\"probe\": \"recall\"}]}"
+}

@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "a682fc7e7c4e7df6178a4ad8b7281dc7830e53ed2ab7e3065230bd667726b2d8",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"currency text format\", \"claim\": \"The producer now sends amount as text with a dollar sign and six decimals, and the values themselves are still correct dollars.\", \"state\": \"open\", \"because\": []}, {\"name\": \"format change plus hidden value change\", \"claim\": \"Besides the text format, the amounts of some group of rows (a device, event type or user band) are also in another unit or scale.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"try_repair\", \"plan\": [{\"action\": \"CastColumn\", \"col\": \"amount\", \"how\": \"strip_currency\"}]}, {\"probe\": \"read_notes\"}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"user_id\", \"where\": null}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"event_type\", \"where\": null}]}"
+}

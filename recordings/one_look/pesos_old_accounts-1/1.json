@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "a6b7fa41467cb918cddcd3a96e9dff1c03c74f52b91cbca88340d4048a62b2c5",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"pesos for accounts below 4000\", \"claim\": \"Accounts with user_id below 4000 now report amount in Mexican pesos at 17.25 to the dollar instead of in dollars.\", \"state\": \"supported\", \"because\": [\"p1\"]}, {\"name\": \"all amounts scaled\", \"claim\": \"Every amount was multiplied by the same factor.\", \"state\": \"ruled_out\", \"because\": []}, {\"name\": \"real price rise\", \"claim\": \"Amounts really went up and the data is right as it is.\", \"state\": \"ruled_out\", \"because\": [\"p1\"]}], \"verdict\": \"repair\", \"why\": \"The change log says accounts below 4000 moved to a system that reports in pesos at 17.25 to the dollar. The sample rows agree: all four oversized amounts have user_id below 4000 and divide by 17.25 to exact cents (1054.4925 to 61.13, 1028.2725 to 59.61, 1272.1875 to 73.75, 1376.0325 to 79.77), while the rows with user_id above 4000 look normal. No group test or trial on a copy was run, so the live trial must confirm the boundary.\", \"proposals\": [{\"plan\": [{\"action\": \"ScaleColumn\", \"col\": \"amount\", \"factor\": 0.05797101449275362, \"where\": {\"col\": \"user_id\", \"op\": \"<\", \"value\": 4000}}], \"reason\": \"Dividing by the documented rate of 17.25 turns the peso amounts of accounts below 4000 back into dollars and leaves all other rows alone.\", \"cites\": [\"p1\"]}]}"
+}

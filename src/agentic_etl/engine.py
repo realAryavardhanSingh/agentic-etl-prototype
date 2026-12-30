@@ -14,7 +14,7 @@ from typing import Any
 
 from agentic_etl.desk import Desk
 from agentic_etl.events import CONTRACT, Row, same_row, true_batch
-from agentic_etl.faults import broken_batch
+from agentic_etl.faults import FAULTS, broken_batch
 from agentic_etl.handoff import (
     EXAMPLES,
     PERSON,
@@ -31,7 +31,7 @@ from agentic_etl.memory import CaseFile
 from agentic_etl.params import Params
 from agentic_etl.policies import POLICIES
 from agentic_etl.proposers import RECORDED, RULES, DialProposer, Proposal, RuleProposer, bundle
-from agentic_etl.recordings import FOLDER, RecordedProposer
+from agentic_etl.recordings import FOLDER, RecordedInvestigator, RecordedProposer
 from agentic_etl.repairs import Plan, allowed_columns, apply_each, describe, plan_to_json
 from agentic_etl.replay import ReplayLoop, gain_limit
 from agentic_etl.search import SearchInvestigator, fit_rows
@@ -40,7 +40,7 @@ from agentic_etl.watch import AuditWatch
 
 USABLE = 0.5  # share of a batch that a repair must bring back before it may go on trial
 
-PROPOSERS = ("dial", "rules", "recorded", "search")
+PROPOSERS = ("dial", "rules", "recorded", "one_look", "search")
 MOST_BATCHES = 200
 AFTER_DECISION = 60  # batches that a person's decision adds
 NO_CASES = CaseFile()
@@ -161,12 +161,27 @@ def _many(count: int, what: str) -> str:
     return f"{count} {what}{'' if count == 1 else 's'}"
 
 
-def run(s: Scenario, p: Params, recordings: Path = FOLDER) -> Trace:
-    return _Run(s, p, recordings).play()
+def run(
+    s: Scenario, p: Params, recordings: Path = FOLDER, investigator: Investigator | None = None
+) -> Trace:
+    return _Run(s, p, recordings, investigator).play()
+
+
+def find_investigator(s: Scenario, recordings: Path) -> Investigator | None:
+    if s.proposer == "search":
+        return SearchInvestigator()
+    if s.proposer == "one_look":
+        return RecordedInvestigator(recordings / "one_look", s.recording, rounds=0)
+    # the faults of round one were answered in one go, from a bundle of evidence
+    if s.proposer == "recorded" and (s.fault not in FAULTS or s.cases.cases):
+        return RecordedInvestigator(recordings / "investigations", s.recording)
+    return None
 
 
 class _Run:
-    def __init__(self, s: Scenario, p: Params, recordings: Path) -> None:
+    def __init__(
+        self, s: Scenario, p: Params, recordings: Path, investigator: Investigator | None
+    ) -> None:
         self.s, self.p, self.recordings = s, p, recordings
         self.trace = Trace(s, cases=s.cases)
         self.batches = s.batches
@@ -184,7 +199,7 @@ class _Run:
         self.backlog: list[Repaired] = []
         self.widest = 0
         self.findings: list[Finding] = []
-        self.investigator = self.find_investigator()
+        self.investigator = investigator or find_investigator(s, recordings)
         self.checked: list[CheckedRow] = []  # of the repair on trial, newest batch first
         self.failed: list[Failed] = []
         self.tried: list[Tried] = []
@@ -398,9 +413,6 @@ class _Run:
             text = "The answer holds no valid proposal."
             self.trace.ledger.add("refused", text, {"k": k}, RECORDED)
         return proposals
-
-    def find_investigator(self) -> Investigator | None:
-        return SearchInvestigator() if self.s.proposer == "search" else None
 
     def investigate(self, k: int) -> list[Proposal]:
         assert self.investigator is not None

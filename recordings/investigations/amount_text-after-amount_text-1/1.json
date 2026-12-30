@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "8eba713156f002ab5551a301fd8e9f65c7946ba0b9a7fcca45b001e641efb564",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"currency text format\", \"claim\": \"The producer now sends amount as text with a dollar sign, and the values themselves are still correct dollars.\", \"state\": \"open\", \"because\": []}, {\"name\": \"format change plus wrong values in a group\", \"claim\": \"Besides the dollar sign, some group of rows (for example one device, event type or user band) also has amounts in another unit or scale, hidden while amount is text.\", \"state\": \"open\", \"because\": []}, {\"name\": \"mixed text formats\", \"claim\": \"Some amounts carry another currency or layout that stripping the dollar sign would misread or not read.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"try_repair\", \"plan\": [{\"action\": \"CastColumn\", \"col\": \"amount\", \"how\": \"strip_currency\"}]}, {\"probe\": \"read_notes\"}, {\"probe\": \"sample\", \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"tablet\"}, \"count\": 5}, {\"probe\": \"recall\"}]}"
+}

@@ -6,10 +6,14 @@ answer, and the proposer says so instead of guessing which one might fit.
 
 import hashlib
 import json
+from collections.abc import Sequence
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from agentic_etl.desk import Desk, probe_from_json
 from agentic_etl.events import CONTRACT
+from agentic_etl.investigation import MAX_ROUNDS, Failed, Investigation, Suspect, Test, converse
 from agentic_etl.proposers import MAX_PROPOSALS, RECORDED, Proposal
 from agentic_etl.repairs import BadPlan, plan_from_json, plan_to_json
 
@@ -79,3 +83,71 @@ def save_answer(folder: Path, fault: str, run: int, raw: str, recorded_on: str) 
     }
     path = folder / "answers" / f"{fault}-{run}.json"
     path.write_text(to_text(answer), encoding="utf-8")
+
+
+# --- investigations: one answer for each step -------------------------------------
+
+
+@lru_cache(8)
+def _steps(folder: Path) -> dict[tuple[str, str], str]:
+    """Raw answers by run number and by the hash of the question."""
+    out = {}
+    for path in sorted(folder.glob("*/*.json")):
+        answer = json.loads(path.read_text(encoding="utf-8"))
+        run = path.parent.name.rsplit("-", 1)[-1]
+        out[run, answer["transcript_sha256"]] = answer["raw_text"]
+    return out
+
+
+class RecordedInvestigator:
+    """Replays a recorded investigation step by step. A step that nobody answered hands over."""
+
+    label = RECORDED
+
+    def __init__(self, folder: Path, run: int = 1, rounds: int = MAX_ROUNDS) -> None:
+        self.folder, self.run, self.rounds = folder, run, rounds
+        self.tests: tuple[Test, ...] = ()
+        self.suspects: tuple[Suspect, ...] = ()
+        self.step = 1  # number of the next question
+        self.unanswered: str | None = None  # a question without a recorded answer
+
+    def investigate(self, desk: Desk, failed: Sequence[Failed] = ()) -> Investigation:
+        if not self.rounds and not self.tests:
+            # one look means one file with all the evidence, and the notes are evidence
+            probe = probe_from_json({"probe": "read_notes"})
+            self.tests = (Test("p1", probe, desk.ask(probe)),)
+        found = converse(
+            desk, failed, self._reply, self.label, self.rounds, self.tests, self.suspects
+        )
+        self.tests, self.suspects = found.tests, found.suspects
+        return found
+
+    def _reply(self, transcript: dict[str, Any]) -> str | None:
+        text = to_text(transcript)
+        raw = _steps(self.folder).get((str(self.run), sha256(text)))
+        if raw is None:
+            self.unanswered = text
+        else:
+            self.step += 1
+        return raw
+
+
+def save_step(
+    folder: Path, prompt: str, key: str, step: int, question: str, raw: str, recorded_on: str
+) -> Path:
+    """Stores a raw answer next to the hash of its question. Never replaces one."""
+    path = folder / key / f"{step}.json"
+    if path.exists():
+        raise ValueError(f"{path} is already recorded")
+    answer = {
+        "transcript_sha256": sha256(question),
+        "prompt_sha256": sha256(prompt),
+        "recorded_on": recorded_on,
+        "recorded_by": "a language model",
+        "run": int(key.rsplit("-", 1)[-1]),
+        "raw_text": raw,
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(to_text(answer), encoding="utf-8")
+    _steps.cache_clear()
+    return path

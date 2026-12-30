@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "0af4e35089688915760e32752d0b4e240a62fc40f58f5d66cebbacb911028678",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"currency text only\", \"claim\": \"The producer now sends amount as text with a dollar sign and four decimals, and the values themselves are still right.\", \"state\": \"open\", \"because\": []}, {\"name\": \"text plus changed value\", \"claim\": \"Besides the text format, amounts were also multiplied by a factor (such as a currency, tax or discount change), which would explain the four decimals and sample values that look lower than the usual median.\", \"state\": \"open\", \"because\": []}, {\"name\": \"changed value in one group\", \"claim\": \"Only some rows, such as one device, event type or user band, have a changed amount, hidden behind the text format.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"try_repair\", \"plan\": [{\"action\": \"CastColumn\", \"col\": \"amount\", \"how\": \"strip_currency\"}]}, {\"probe\": \"read_notes\"}, {\"probe\": \"recall\"}, {\"probe\": \"sample\", \"where\": null, \"count\": 5}]}"
+}

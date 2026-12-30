@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "ae6d84f57b187e8ae1d250f6d0c30a5515569cf477e860fd7c0ac340e7881fb3",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"winter sale\", \"claim\": \"A real 40% off sale that started on 2026-01-05 lowered amounts and raised the share of purchases.\", \"state\": \"supported\", \"because\": [\"p1\"]}, {\"name\": \"amount scaling fault\", \"claim\": \"A producer bug multiplies amounts by about 0.6 although the true prices did not change.\", \"state\": \"open\", \"because\": []}, {\"name\": \"event_type mislabelling\", \"claim\": \"Some views are wrongly labelled as purchases, which raises the purchase share.\", \"state\": \"open\", \"because\": []}], \"verdict\": \"data_is_right\", \"why\": \"The change log says a 40% off everything sale started on 2026-01-05, the day of the held rows. The typical amount fell to about 0.6 of normal (19.92 against 33.12) and purchases rose from 5% to 14%, which is what such a sale would cause, while the profiled formats, fill rates, ids and arrival delay look normal. No test checked the rows against the source system, so a fault is not strictly excluded, but nothing points to one and rescaling would damage true prices.\", \"cites\": [\"p1\"]}"
+}
