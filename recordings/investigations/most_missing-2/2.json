@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "56a99fac9e39462622a0057bb4fdba366af79f0a4d62be5fe67469c3593a87c7",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"suspects\": [{\"name\": \"amount lost at source\", \"claim\": \"The producer's export drops the amount for many rows, possibly since the new export library, and the true value does not arrive anywhere in the row.\", \"state\": \"open\", \"because\": [\"p1\", \"p2\"]}, {\"name\": \"amount moved to another field\", \"claim\": \"Part of the producers send the amount under a new column name; the sampled rows with a missing amount show no extra field.\", \"state\": \"ruled_out\", \"because\": [\"p1\"]}, {\"name\": \"loss limited to a user group\", \"claim\": \"The missing amounts are concentrated in a band of user ids; device and event type are already known to be affected about evenly.\", \"state\": \"open\", \"because\": [\"p3\", \"p4\"]}, {\"name\": \"intended change\", \"claim\": \"The producer deliberately stopped sending an amount for some events; the change log does not mention this and all event types are affected, including purchases.\", \"state\": \"open\", \"because\": [\"p2\", \"p4\"]}], \"probes\": [{\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"user_id\", \"where\": null}, {\"probe\": \"recall\"}, {\"probe\": \"try_repair\", \"plan\": [{\"action\": \"Quarantine\", \"where\": {\"col\": \"amount\", \"op\": \"missing\", \"value\": null}}]}, {\"probe\": \"sample\", \"where\": {\"all\": [{\"col\": \"amount\", \"op\": \"missing\", \"value\": null}, {\"col\": \"event_type\", \"op\": \"==\", \"value\": \"purchase\"}]}, \"count\": 5}]}"
+}

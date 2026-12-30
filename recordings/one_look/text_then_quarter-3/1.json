@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "ea1a9ae25beb834377a7f117c35b3954c35d0751dcddfbdfde64fbcf91fc5234",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 3,
+ "raw_text": "{\"suspects\": [{\"name\": \"amount sent as currency text\", \"claim\": \"The producer's export now writes amount as text with a dollar sign and four decimals, possibly because of the new export library, and the values themselves are unchanged.\", \"state\": \"open\", \"because\": [\"p1\"]}, {\"name\": \"amount values also changed\", \"claim\": \"Besides the new format, the amounts themselves were changed, for example by a discount or a per-unit price: all eight sample amounts are below the healthy median of 33.29 and some have fractions of a cent.\", \"state\": \"open\", \"because\": []}], \"verdict\": \"repair\", \"why\": \"Every amount is now text such as $29.9600, and the change log notes a new export library on the same day, so reading the text as a number is the only repair the evidence supports. It is not proven: the eight sample amounts are all below the healthy median and three have fractions of a cent, so the values may have changed too, but no exact factor is known and I propose none; if the live trial rejects this plan, keep the rows held and get the true amounts from the source.\", \"proposals\": [{\"plan\": [{\"action\": \"CastColumn\", \"col\": \"amount\", \"how\": \"strip_currency\"}], \"reason\": \"Removes the dollar sign and keeps the decimals exactly as they arrived, without inventing a scale factor.\", \"cites\": [\"p1\"]}]}"
+}

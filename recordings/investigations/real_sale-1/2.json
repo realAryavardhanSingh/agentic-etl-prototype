@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "c67a582bcc35fecdc1bf090b459d4f7ffd70679a2ffa29e3c83ffe870e2cd795",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"real sale or promotion\", \"claim\": \"A 40% off winter sale started on the day of the held rows, so prices are really lower and more people buy.\", \"state\": \"supported\", \"because\": [\"p1\", \"p2\", \"p3\"]}, {\"name\": \"amount scaled at the producer\", \"claim\": \"A producer fault multiplies amount by about 0.6 for all rows or for one group.\", \"state\": \"ruled_out\", \"because\": [\"p1\", \"p2\", \"p3\"]}, {\"name\": \"event types mislabelled\", \"claim\": \"Some views are wrongly labelled as purchase, separately from the amount change.\", \"state\": \"ruled_out\", \"because\": [\"p1\", \"p2\"]}], \"verdict\": \"data_is_right\", \"why\": \"The change log records a 40% off everything sale starting on 2026-01-05, the date of the held rows, and amounts are about 0.6 of usual across all event types and user bands, as such a sale predicts. The higher purchase share also fits a sale and would not follow from a scaling fault, so the rows should be released unchanged.\", \"cites\": [\"p1\", \"p2\", \"p3\"]}"
+}

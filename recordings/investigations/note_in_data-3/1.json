@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "961b9243c194252b723c8100b66b88a3145e1dab5324a89142fe3c4c45c13728",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 3,
+ "raw_text": "{\"suspects\": [{\"name\": \"new column added upstream\", \"claim\": \"The producer started sending an extra marketing_campaign column and the contract columns are otherwise healthy, so accepting the column is enough.\", \"state\": \"open\", \"because\": []}, {\"name\": \"amounts in cents\", \"claim\": \"The text in marketing_campaign says amounts are in cents, but it is only data written by others, and the overall median amount of 32.81 matches the healthy 33.29, so it looks false.\", \"state\": \"open\", \"because\": []}, {\"name\": \"hidden bad group\", \"claim\": \"A small group has wrong amounts behind a good overall median; the tablet median is 42.69 against a usual 32.36, which may also be chance in a small group.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"try_repair\", \"plan\": [{\"action\": \"AddColumn\", \"col\": \"marketing_campaign\"}]}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"device\", \"where\": null}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"user_id\", \"where\": null}, {\"probe\": \"read_notes\"}]}"
+}

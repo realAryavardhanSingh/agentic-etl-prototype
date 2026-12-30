@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "840413fb551df9d2c723631a4194fe4adc3db441e11c3595a68dcf7bc2a04cb1",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"mobile clock 5 hours ahead\", \"claim\": \"All mobile rows, and only those, carry timestamps exactly 5 hours too late, probably a time zone change in the mobile producer around the version 8 release.\", \"state\": \"supported\", \"because\": [\"p1\", \"p2\", \"p3\", \"p4\"]}, {\"name\": \"all rows shifted 3 hours\", \"claim\": \"Every row is shifted by the same 3 hours; the 3.0 is only the average of shifted mobile rows and correct other rows.\", \"state\": \"ruled_out\", \"because\": [\"p1\"]}, {\"name\": \"shift limited to another group\", \"claim\": \"The shift follows only part of the mobile rows or another field; instead all user_id bands of mobile show the same 5 hours and desktop and tablet are normal.\", \"state\": \"ruled_out\", \"because\": [\"p1\", \"p2\", \"p3\"]}], \"verdict\": \"repair\", \"why\": \"Mobile events arrive 5.0 hours before they happen in every user_id band, while desktop and tablet are normal. Real events cannot arrive before they happen, and a whole-hour offset on one device fits a time zone error; moving mobile back 5 hours leaves nothing unusual on a copy.\", \"proposals\": [{\"plan\": [{\"action\": \"ShiftTime\", \"col\": \"event_timestamp\", \"hours\": -5, \"where\": {\"col\": \"device\", \"op\": \"==\", \"value\": \"mobile\"}}], \"reason\": \"Takes the exact 5 hour offset off the mobile rows and leaves the correct desktop and tablet rows alone.\", \"cites\": [\"p1\", \"p2\", \"p3\"]}]}"
+}

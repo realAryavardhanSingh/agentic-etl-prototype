@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "c23a0e40e17b99dd659d32ea0bb80e44cb16f8c97b54a28501f9f02327ffb0ea",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 2,
+ "raw_text": "{\"suspects\": [{\"name\": \"currency factor for low user_ids\", \"claim\": \"Amounts for user_id below 4000 arrive in Mexican pesos, exactly 17.25 times the dollar value, since those accounts moved to another billing system.\", \"state\": \"supported\", \"because\": [\"p1\", \"p2\", \"p3\", \"p4\"]}, {\"name\": \"factor applied to another group\", \"claim\": \"The 17.25 factor hits a group set by something other than user_id, such as device or event_type.\", \"state\": \"ruled_out\", \"because\": [\"p1\", \"p3\", \"p4\"]}, {\"name\": \"real change in prices\", \"claim\": \"The amounts are really higher for some rows and the data is right as it is.\", \"state\": \"ruled_out\", \"because\": [\"p1\", \"p2\", \"p3\"]}], \"verdict\": \"repair\", \"why\": \"Only the three user_id bands below 4000 are about 17 times too high, and the billing note gives the exact cause and rate: pesos at 17.25 to the dollar. The sampled amounts divide by 17.25 to whole cents, and dividing those rows by 17.25 on a copy left nothing unusual.\", \"proposals\": [{\"plan\": [{\"action\": \"ScaleColumn\", \"col\": \"amount\", \"factor\": 0.057971014492753624, \"where\": {\"col\": \"user_id\", \"op\": \"<\", \"value\": 4000}}], \"reason\": \"Converts pesos back to dollars with the exact factor 1/17.25, only for the accounts below 4000 that moved to the Mexican billing system.\", \"cites\": [\"p1\", \"p2\", \"p3\", \"p4\"]}]}"
+}

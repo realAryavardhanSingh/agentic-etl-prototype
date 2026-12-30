@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "38207d1c58fb1a0813c5861dcb3174c1f83489a832ef0deaf3e03e21f914057a",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"labels swapped\", \"claim\": \"The producer swapped the labels click and purchase in event_type for all rows: the two usual shares have traded places on every device, and swapping them back leaves nothing unusual.\", \"state\": \"supported\", \"because\": [\"p2\", \"p4\"]}, {\"name\": \"real change in behaviour\", \"claim\": \"Users really purchase more and click less, for example because of a sale or a new checkout flow, and the data is right; the amounts do not tell this apart from a swap.\", \"state\": \"open\", \"because\": [\"p1\", \"p3\"]}, {\"name\": \"partial relabelling\", \"claim\": \"Only one group of rows, for example a user band or an amount range, has wrong labels, so a full swap would damage true purchases; device is not the dividing line.\", \"state\": \"open\", \"because\": [\"p2\"]}], \"probes\": [{\"probe\": \"compare\", \"column\": \"event_type\", \"by\": \"user_id\", \"where\": null}, {\"probe\": \"recall\"}, {\"probe\": \"compare\", \"column\": \"event_type\", \"by\": \"none\", \"where\": {\"col\": \"amount\", \"op\": \">\", \"value\": 50}}, {\"probe\": \"compare\", \"column\": \"event_type\", \"by\": \"none\", \"where\": {\"col\": \"amount\", \"op\": \"<\", \"value\": 20}}]}"
+}

@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "5b7a0acff7879dfdfbe16b3153cb1d09340796eacffb497fb5a10a2ace0f65b4",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 3,
+ "raw_text": "{\"suspects\": [{\"name\": \"amount lost upstream\", \"claim\": \"The producer drops amount in about 62% of rows, and the true values are not in the rows that arrive.\", \"state\": \"open\", \"because\": []}, {\"name\": \"group-specific loss\", \"claim\": \"Amount is missing only or mostly in one group of rows, such as an event type, a device or a band of user ids.\", \"state\": \"open\", \"because\": []}, {\"name\": \"intended change\", \"claim\": \"The producer deliberately stopped sending amount for some rows, or an empty amount now stands for a known exact value.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"read_notes\"}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"event_type\", \"where\": null}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"device\", \"where\": null}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"user_id\", \"where\": null}]}"
+}

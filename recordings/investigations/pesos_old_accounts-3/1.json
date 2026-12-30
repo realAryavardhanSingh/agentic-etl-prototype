@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "a381f048989c8762c24e1caad8463c8718494bbf4bfa2b29307c021da870926f",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 3,
+ "raw_text": "{\"suspects\": [{\"name\": \"amount scaled for low user ids\", \"claim\": \"Rows with a low user_id (the four out-of-range samples are all below 4000, the four normal ones all above 4900) had amount multiplied by a constant; the four-decimal values fit an exact factor such as 17.25 or 5.75.\", \"state\": \"open\", \"because\": []}, {\"name\": \"amount scaled by device or a mix\", \"claim\": \"The scaling depends on device, alone or together with user_id, since the tablet median rose most.\", \"state\": \"open\", \"because\": []}, {\"name\": \"currency or unit change at the producer\", \"claim\": \"Some of the producers started to send amount in another currency or unit, and the change log may give the exact rate and scope.\", \"state\": \"open\", \"because\": []}, {\"name\": \"real change in prices\", \"claim\": \"The amounts are truly higher and the data is right as it is.\", \"state\": \"open\", \"because\": []}], \"probes\": [{\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"user_id\", \"where\": null}, {\"probe\": \"compare\", \"column\": \"amount\", \"by\": \"device\", \"where\": {\"col\": \"user_id\", \"op\": \"<\", \"value\": 4000}}, {\"probe\": \"sample\", \"where\": {\"col\": \"user_id\", \"op\": \"<\", \"value\": 4000}, \"count\": 5}, {\"probe\": \"read_notes\"}]}"
+}

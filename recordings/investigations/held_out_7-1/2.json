@@ -1,0 +1,8 @@
+{
+ "transcript_sha256": "0f2bf1f5513590108697d57d7fda9ba3f4c3324bf83f869e8554780b5fa3c16f",
+ "prompt_sha256": "8fb3be46d5119fe9b3bf4d30af338fc9ad28c067475572f7f409be13174bd815",
+ "recorded_on": "2026-12-28",
+ "recorded_by": "a language model",
+ "run": 1,
+ "raw_text": "{\"suspects\": [{\"name\": \"amount sent as currency text\", \"claim\": \"The producer now writes amount as text with a dollar sign and six decimals, while the dollar values themselves are unchanged.\", \"state\": \"supported\", \"because\": [\"p1\", \"p4\"]}, {\"name\": \"format change hides a wrong group\", \"claim\": \"Besides the text format, the amounts of one group of rows (a device, event type or user band) are also in another unit or currency.\", \"state\": \"ruled_out\", \"because\": [\"p1\"]}], \"verdict\": \"repair\", \"why\": \"Every amount arrives as text such as $32.720000, and reading that text as a number makes all held rows usable with no group left looking unusual. The sampled values are ordinary dollar amounts with exact cents, so only the format changed and no scaling is needed.\", \"proposals\": [{\"plan\": [{\"action\": \"CastColumn\", \"col\": \"amount\", \"how\": \"strip_currency\"}], \"reason\": \"Removing the dollar sign and reading the text as a decimal number restores the exact amount, cents included.\", \"cites\": [\"p1\", \"p4\"]}]}"
+}
