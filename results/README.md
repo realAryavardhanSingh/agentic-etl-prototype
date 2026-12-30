@@ -139,3 +139,34 @@ the harm budget for the same audit delay, so they now decide after 12 batches in
 Audits that are still on their way when a repair is promoted now count for the audit watch, which
 stops bad repairs sooner. And all policies now get the same audit results, not only the same
 repairs.
+
+## A longer look: the scorecard
+
+```
+uv run etl scorecard --all
+```
+
+A window is 600 batches, or 300,000 rows, with 4 incidents on average. Two levels are wanted: at least 99.9% of the rows are right, which leaves an error budget of 300 wrong rows, and at least 90% of the rows go out no more than 3 batches late. Every row that is held on arrival counts as late, which is a little too strict. When the error budget is spent, every further repair needs a person first: 6 more batches of waiting, and the person is wrong in 5% of cases. An incident that spends more than 20% of the error budget needs a written postmortem.
+
+Over a longer time, with 4 incidents in 300,000 rows and an agent that is wrong half of the time, the harm budget keeps the wrong rows below 300 in 100% of windows. But it **misses the freshness level**, 90% of rows without a delay, in 67% of them. The strict test on a copy meets the two levels in 91% and 36% of windows, shadow only in 100% and 17%.
+
+| Agent wrong | Policy | Windows with enough right rows | Windows with enough fresh rows | Both | Mean wrong rows | Incidents that needed a person first | Incidents that need a postmortem |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 10% | Apply at once | 75.3% | 86.2% | 75.2% | 222.9 | 12.7% | 9.1% |
+| 10% | One test on a copy | 86.1% | 67.2% | 64.1% | 96.9 | 7.2% | 5.2% |
+| 10% | One strict test on a copy | 98.7% | 71.2% | 71.0% | 7.6 | 0.8% | 0.3% |
+| 10% | Fixed 10% canary | 91.0% | 70.8% | 68.0% | 78.8 | 4.3% | 5.4% |
+| 10% | Shadow only | 100.0% | 23.6% | 23.6% | 0.0 | 0.0% | 0.0% |
+| 10% | Harm budget | 100.0% | 76.4% | 76.4% | 7.2 | 0.0% | 0.2% |
+| 50% | Apply at once | 21.4% | 48.9% | 21.2% | 673.3 | 47.8% | 28.2% |
+| 50% | One test on a copy | 35.5% | 35.0% | 20.4% | 418.9 | 36.7% | 21.9% |
+| 50% | One strict test on a copy | 91.1% | 35.8% | 33.9% | 51.4 | 4.8% | 2.3% |
+| 50% | Fixed 10% canary | 42.5% | 36.9% | 28.6% | 448.8 | 31.3% | 25.4% |
+| 50% | Shadow only | 100.0% | 17.0% | 17.0% | 0.0 | 0.0% | 0.0% |
+| 50% | Harm budget | 100.0% | 32.7% | 32.7% | 46.3 | 0.0% | 1.2% |
+| 100% | Apply at once | 4.0% | 30.8% | 4.0% | 851.3 | 68.7% | 34.3% |
+| 100% | One test on a copy | 5.7% | 20.7% | 4.0% | 600.3 | 65.3% | 31.7% |
+| 100% | One strict test on a copy | 70.7% | 11.5% | 7.6% | 164.8 | 15.3% | 7.6% |
+| 100% | Fixed 10% canary | 4.8% | 11.5% | 4.0% | 792.6 | 66.2% | 34.7% |
+| 100% | Shadow only | 100.0% | 8.5% | 8.5% | 0.0 | 0.0% | 0.0% |
+| 100% | Harm budget | 98.7% | 8.5% | 8.5% | 121.5 | 0.3% | 2.9% |

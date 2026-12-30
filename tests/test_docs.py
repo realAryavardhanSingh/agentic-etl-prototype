@@ -7,9 +7,10 @@ from pathlib import Path
 import pytest
 
 from agentic_etl.report import fill_front_page, front_page_parts
+from agentic_etl.report_agents import agent_parts, evaluation_parts
 
 ROOT = Path(__file__).parent.parent
-PAGES = [ROOT / "README.md", ROOT / "docs" / "how-it-works.md", ROOT / "results" / "README.md"]
+PAGES = [ROOT / "README.md", *sorted((ROOT / "docs").rglob("*.md")), ROOT / "results" / "README.md"]
 README = PAGES[0].read_text(encoding="utf-8")
 
 
@@ -25,6 +26,13 @@ def anchors(text):
 def test_the_numbers_in_the_readme_are_the_committed_results():
     parts = front_page_parts(read("results/benchmark.json"), read("results/recorded_agent.json"))
     assert fill_front_page(README, parts) == README, "run `uv run etl bench`"
+
+
+def test_the_numbers_about_the_agents_are_the_committed_results():
+    data = read("results/agents.json")
+    assert fill_front_page(README, agent_parts(data)) == README, "run `uv run etl bench --agents`"
+    page = (ROOT / "docs" / "evaluation.md").read_text(encoding="utf-8")
+    assert fill_front_page(page, evaluation_parts(data)) == page
 
 
 def test_the_results_table_matches_the_benchmark():

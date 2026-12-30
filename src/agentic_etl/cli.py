@@ -7,13 +7,19 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from agentic_etl import bench, bench_agents
+from agentic_etl import bench, bench_agents, scorecard
 from agentic_etl.engine import Scenario, run
 from agentic_etl.faults import FAULTS
 from agentic_etl.params import Params
 from agentic_etl.policies import POLICIES
 from agentic_etl.recordings import FOLDER, RUNS, SEED, save_answer, save_step, sha256, to_text
 from agentic_etl.report import fill_front_page, front_page_parts, results_readme
+from agentic_etl.report_agents import (
+    agent_parts,
+    evaluation_parts,
+    scorecard_section,
+    scorecard_sentence,
+)
 from agentic_etl.web_api import handle
 
 ROOT = Path.cwd()
@@ -46,6 +52,9 @@ def run_command(args: argparse.Namespace) -> None:
 
 def bench_command(args: argparse.Namespace) -> None:
     out = args.out
+    if args.agents:
+        bench_agents_command(out)
+        return
     write_json(out / "repair_truth.json", bench.repair_truth())
     write_json(out / "detection.json", bench.detection())
     write_json(out / "rules.json", bench.rules_score())
@@ -53,14 +62,43 @@ def bench_command(args: argparse.Namespace) -> None:
     write_json(out / "rows.json", rows)
     data = bench.benchmark(args.incidents, rows)
     write_json(out / "benchmark.json", data)
-    (out / "README.md").write_text(results_readme(data, args.incidents), encoding="utf-8")
-    print(f"wrote {out / 'README.md'}")
+    write_results_readme(out)
     if out == ROOT / "results":
         recorded = json.loads((out / "recorded_agent.json").read_text(encoding="utf-8"))
-        page = ROOT / "README.md"
-        parts = front_page_parts(data, recorded)
-        page.write_text(fill_front_page(page.read_text(encoding="utf-8"), parts), encoding="utf-8")
-        print(f"updated {page}")
+        fill(ROOT / "README.md", front_page_parts(data, recorded))
+
+
+def write_results_readme(out: Path) -> None:
+    data = json.loads((out / "benchmark.json").read_text(encoding="utf-8"))
+    text, scores = results_readme(data, data["mixed"][0]["incidents"]), out / "scorecard.json"
+    if scores.exists():
+        text += scorecard_section(json.loads(scores.read_text(encoding="utf-8")))
+    (out / "README.md").write_text(text, encoding="utf-8")
+    print(f"wrote {out / 'README.md'}")
+
+
+def scorecard_command(args: argparse.Namespace) -> None:
+    if not args.all:
+        found = scorecard.window(args.policy, args.error, args.seed, Params())
+        print(scorecard.describe(args.policy, args.error, found))
+        return
+    data = scorecard.scorecard()
+    write_json(ROOT / "results" / "scorecard.json", data)
+    write_results_readme(ROOT / "results")
+    fill(ROOT / "README.md", {"scorecard": f"\n{scorecard_sentence(data)}\n"})
+
+
+def bench_agents_command(out: Path) -> None:
+    data = bench_agents.evaluation()
+    write_json(out / "agents.json", data)
+    if out == ROOT / "results":
+        fill(ROOT / "docs" / "evaluation.md", evaluation_parts(data))
+        fill(ROOT / "README.md", agent_parts(data))
+
+
+def fill(page: Path, parts: dict[str, str]) -> None:
+    page.write_text(fill_front_page(page.read_text(encoding="utf-8"), parts), encoding="utf-8")
+    print(f"updated {page}")
 
 
 def trace_command(args: argparse.Namespace) -> None:
@@ -148,7 +186,15 @@ def parser() -> argparse.ArgumentParser:
     many.add_argument("--incidents", type=int, default=5000)
     many.add_argument("--row-seeds", type=int, default=5)
     many.add_argument("--out", type=Path, default=ROOT / "results")
+    many.add_argument("--agents", action="store_true", help="only results/agents.json")
     many.set_defaults(do=bench_command)
+
+    window = commands.add_parser("scorecard", help="service levels over many incidents")
+    window.add_argument("--policy", choices=POLICIES, default="harm_budget")
+    window.add_argument("--error", type=float, default=0.5, help="how often the agent is wrong")
+    window.add_argument("--seed", default="window/0")
+    window.add_argument("--all", action="store_true", help="make results/scorecard.json again")
+    window.set_defaults(do=scorecard_command)
 
     trace = commands.add_parser("trace", help="make the recorded runs of the website again")
     trace.add_argument("--out", type=Path, default=ROOT / "site" / "traces")

@@ -49,7 +49,11 @@ def committed(name):
 def test_the_committed_tables_come_from_the_committed_numbers():
     data = committed("benchmark.json")
     incidents = data["mixed"][0]["incidents"]
-    assert (RESULTS / "README.md").read_text(encoding="utf-8") == results_readme(data, incidents)
+    assert (
+        (RESULTS / "README.md")
+        .read_text(encoding="utf-8")
+        .startswith(results_readme(data, incidents))
+    )
     assert len(losing_results(data)) == 7
 
 

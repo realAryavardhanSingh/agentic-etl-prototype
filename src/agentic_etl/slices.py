@@ -109,9 +109,20 @@ def pick(rows: Sequence[Measured], where: Condition | None) -> Sequence[Measured
     return rows if where is None else [r for r in rows if where.holds(r[0])]
 
 
+@lru_cache(20_000, typed=True)
+def _slices_of(device: object, event_type: object, user_id: object) -> tuple[int, ...]:
+    """Numbers of the slices that such a row is in. A search asks for the same rows often."""
+    row = {"device": device, "event_type": event_type, "user_id": user_id}
+    return tuple(i for i, where in enumerate(SLICES) if where is None or where.holds(row))
+
+
 def slice_stats(rows: Sequence[Row], k: int) -> dict[Condition | None, SliceStat]:
-    ready = measured(rows, k)
-    return {where: stat(pick(ready, where)) for where in SLICES}
+    parts: list[list[Measured]] = [[] for _ in SLICES]
+    for one in measured(rows, k):
+        row = one[0]
+        for i in _slices_of(row.get("device"), row.get("event_type"), row.get("user_id")):
+            parts[i].append(one)
+    return {where: stat(part) for where, part in zip(SLICES, parts, strict=True)}
 
 
 @lru_cache(1)

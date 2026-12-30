@@ -68,9 +68,34 @@ In most incidents the strict test lets fewer wrong rows through than the harm bu
 The promise is that at most 5% of trials let more than 100 wrong rows out, as long as the fault stays the same. The highest share measured was 0.08%, and 0.10% over a grid of 54 settings. Every number comes from generated data, and `uv run etl bench --incidents 5000` makes them again.
 <!-- results:end -->
 
+<!-- scorecard:start -->
+Over a longer time, with 4 incidents in 300,000 rows and an agent that is wrong half of the time, the harm budget keeps the wrong rows below 300 in 100% of windows. But it **misses the freshness level**, 90% of rows without a delay, in 67% of them. The strict test on a copy meets the two levels in 91% and 36% of windows, shadow only in 100% and 17%.
+<!-- scorecard:end -->
+
 [All tables](results/README.md), including repairs that are only slightly wrong, a producer that changes its mind, and runs that repair generated rows one by one.
 
+### How good are the agents?
+
+<!-- agents:start -->
+Seven faults that one look at the numbers doesn't settle, such as amounts in pesos for some accounts only, a real sale, or a text in the data that gives orders:
+
+| Who proposes the repair | Recorded incidents: right at once | Right in the end | 20 more of each fault: right at once | 200 faults made at random: right at once |
+| --- | --- | --- | --- | --- |
+| Fixed rules | 2 of 7 | 3 of 7 | 38 of 140 | 92 of 200 |
+| Search, no AI | 4 of 7 | 7 of 7 | 100 of 140 | 191 of 200 |
+| Search that also reads numbers in the notes | 5 of 7 | 7 of 7 | 119 of 140 | not run |
+| Recorded AI, one look | 18 of 21 | 21 of 21 | not recorded | not recorded |
+| Recorded AI, investigates | 21 of 21 | 21 of 21 | not recorded | not recorded |
+| Always ask a person | 1 of 7 | 1 of 7 | 20 of 140 | 0 of 200 |
+
+The AI that investigates was right at once in 21 of 21 answers and cited a test that backs its answer in 21 of them. With one look it was right in 18 of 21. These are 21 answers each to seven handmade incidents, so they are counts and not a score for a model.
+<!-- agents:end -->
+
+[How this was measured](docs/evaluation.md): fault by fault, with a memory, and with parts taken out.
+
 ## What speaks against it
+
+The harm budget:
 
 <!-- losing:start -->
 - A good repair takes 24 batches to reach every row. One test on a copy needs 12.
@@ -81,6 +106,15 @@ The promise is that at most 5% of trials let more than 100 wrong rows out, as lo
 - If the change comes after a good repair was promoted, about 1,500 wrong rows go out before the audit watch stops them. That holds for every policy here.
 - A repair that is 0.5% wrong would be acceptable, but only 14.1% of such repairs are promoted within 60 batches.
 <!-- losing:end -->
+
+The agents:
+
+<!-- agents-losing:start -->
+- **In the end the search without AI gets there too.** On the 7 recorded incidents it is right at once in 4, and in all 7 once it may learn from failed trials. In 140 more incidents with the same faults it ends right in 140. What the AI saves is the failed trial.
+- On the 8 recorded faults that were made at random, the AI and the search are both right at once, in 8 of 8 and 8 of 8. Of 200 such faults the search alone gets 191.
+- Investigating instead of one look moves the AI from 18 of 21 to 21 of 21 at once. Both end at 21 of 21.
+- Memory finds no repair that the search doesn't find without it. When a fault comes back it only saves work: 1 test instead of 65. Repeating the last repair without a look needs none and is right in 60 of 60 repeats. On look-alikes it is right in 0 of 60.
+<!-- agents-losing:end -->
 
 ## What is new, and what isn't
 
