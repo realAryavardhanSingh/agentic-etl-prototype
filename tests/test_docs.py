@@ -6,6 +6,9 @@ from pathlib import Path
 
 import pytest
 
+from agentic_etl.engine import Scenario, run
+from agentic_etl.look_alikes import LATER, PAIRS, memory_of
+from agentic_etl.params import Params
 from agentic_etl.report import fill_front_page, front_page_parts
 from agentic_etl.report_agents import agent_parts, evaluation_parts
 
@@ -104,3 +107,19 @@ def test_every_link_inside_the_repository_works(page):
         assert target.exists(), link
         if anchor:
             assert anchor in anchors(target.read_text(encoding="utf-8")), link
+
+
+def test_how_often_the_recorded_agent_asked_its_memory():
+    asked = [
+        any(t.probe.name == "recall" for found in trace.investigations for t in found.tests)
+        for first, alike in PAIRS
+        for fault in (first, alike)
+        for trace in [
+            run(
+                Scenario(fault, "harm_budget", "recorded", 0, LATER, cases=memory_of(first)),
+                Params(),
+            )
+        ]
+    ]
+    text = f"in only {sum(asked)} of its {len(asked)} runs"
+    assert text in (ROOT / "docs" / "evaluation.md").read_text(encoding="utf-8")

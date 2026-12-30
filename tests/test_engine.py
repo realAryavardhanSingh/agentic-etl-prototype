@@ -165,3 +165,9 @@ def test_no_valid_plan_can_crash_the_engine(fault, monkeypatch):
         assert run(scenario, Params()).ledger.verify()
         measure(plan, FAULTS[fault], "odd", 50)
     assert tried > 10
+
+
+def test_an_alarm_after_a_promotion_counts_against_the_memory():
+    trace = go(revert_at=45)
+    assert "alarm" in [e.kind for e in trace.ledger.entries]
+    assert [case.misled for case in trace.cases.cases] == [1]

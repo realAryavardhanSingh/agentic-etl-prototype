@@ -125,6 +125,8 @@ Three pairs of faults set off the same sensors and need different repairs. One o
 | A look-alike | Recorded AI, investigates | checks the last repair on the held rows | 3 of 3 | 3 of 3 | 8 | 0.0 |
 <!-- memory:end -->
 
+The recorded AI could ask for past incidents, but did so in only 3 of its 6 runs here. In the other 3 it found the repair without looking, so these runs say little about what a memory does for it.
+
 ## What each part brings
 
 The same incidents with one part changed or taken out.

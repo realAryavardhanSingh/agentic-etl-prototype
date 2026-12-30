@@ -96,7 +96,7 @@ The opponent of the AI is a beam search. It looks at the same 32 groups, derives
 
 ## The memory
 
-A repair that passed its trial is stored with the names of the sensors that had fired. If a later incident sets off similar sensors, the search tries the old repair on a copy and keeps it only if the result is clean. The AI has to ask for past incidents, and gets them as repairs to test. A case whose repair fails two trials is dropped.
+A repair that passed its trial is stored with the names of the sensors that had fired. If a later incident sets off similar sensors, the search tries the old repair on a copy and keeps it only if the result is clean. The AI has to ask for past incidents, and gets them as repairs to test. A repair that fails its trial, or sets off the audit watch later, counts against its case. After two of these the case is dropped.
 
 ## Putting held rows back
 

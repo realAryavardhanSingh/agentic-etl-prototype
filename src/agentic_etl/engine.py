@@ -357,7 +357,7 @@ class _Run:
         )
         self.failed.append(Failed(plan, tuple(rows)))
         self.checked = []
-        for case in self.s.cases.recall(self.findings):
+        for case in self.trace.cases.recall(self.findings):
             if case.plan == plan:
                 self.trace.cases = self.trace.cases.blame(case.number)
 
